@@ -11,7 +11,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | # | Deliverable-I item (official order) | Owner | Status | Branch |
 |---|---|---|---|---|
 | 0 | Project Proposal (Markdown + platform addendum) | Team | ✅ | `docs/project-structure` |
-| 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` |
+| 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` (single commit) · `docs/chapter1-iqra-kiran-parts` (one commit per part) |
 | 2 | Chapter 2: Software Requirement Specification | Atiqa | ⏳ | – |
 | 3 | Chapter 3: Analysis | Samreen | ⏳ | – |
 | 4 | Chapter 4: Design | Mariyam | ⏳ | – |
