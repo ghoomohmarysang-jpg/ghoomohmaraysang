@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph Needs["Identified user needs"]
+        N1["N1 One place for all<br/>travel information"]
+        N2["N2 Know total cost &<br/>stay within budget"]
+        N3["N3 Ready-made day-wise plan"]
+        N4["N4 Identify unknown<br/>heritage sites"]
+        N5["N5 Quick answers<br/>to travel questions"]
+        N6["N6 Information in Urdu"]
+        N7["N7 Safety & emergency info"]
+        N8["N8 Use on phone while<br/>travelling & on PC at home"]
+    end
+    subgraph Modules["System modules"]
+        M2["MOD-02 Places"]
+        M5["MOD-05 Restaurants/Activities/<br/>Rentals/Packages"]
+        M6["MOD-06 Maps & Nearby"]
+        M4["MOD-04 Budget & Expenses"]
+        M3["MOD-03 Trip Planner"]
+        M9["MOD-09 Recommendations"]
+        M7["MOD-07 AI Camera"]
+        M8["MOD-08 AI Chatbot"]
+        M11["MOD-11 Safety/Weather/Language"]
+        P["Web App + Mobile App<br/>(TD-01)"]
+    end
+    N1 --> M2 & M5 & M6
+    N2 --> M4
+    N3 --> M3 & M9
+    N4 --> M7
+    N5 --> M8
+    N6 --> M11
+    N7 --> M11
+    N8 --> P

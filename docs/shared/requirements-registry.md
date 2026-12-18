@@ -1,0 +1,142 @@
+# Requirements & ID Registry (Single Source of Truth)
+
+> **Rule for all four students:** every ID used in any chapter **must** be defined here first. To add or change an ID, edit this file in the same commit and record the change in the changelog at the bottom. `tools/check_consistency.py` checks this automatically.
+>
+> **Owners:** OBJ/MOD were fixed from the proposal by the project lead. The FR/NFR baseline comes from **Chapter 1 (Iqra Kiran)** findings and is formalized by **Chapter 2 (Atiqa)**. UC IDs belong to **Chapter 3 (Samreen)**. Entity names belong to **Chapter 4 (Mariyam)**.
+
+## 1. ID conventions
+
+| Item | Format | Example |
+|---|---|---|
+| Objective | `OBJ-n` | OBJ-3 |
+| Module | `MOD-nn` | MOD-07 |
+| Functional requirement | `FR-nn-nn` (module-sequence) | FR-07-02 |
+| Non-functional requirement | `NFR-nn` | NFR-02 |
+| Use case | `UC-nn` | UC-12 |
+| Actor | `ACT-n` | ACT-2 |
+| Technical decision | `TD-nn` | TD-02 |
+| Open question | `OQ-nn` | OQ-01 |
+| Entity (database / class) | PascalCase singular | `Place`, `Trip` |
+
+**Platform codes:** **B** = Both (Web + Mobile), **W** = Web only, **M** = Mobile only, **A** = Admin console (Web).
+**Priority (MoSCoW):** **M** = Must, **S** = Should, **C** = Could.
+
+## 2. Objectives (from proposal §P.4)
+
+| ID | Objective (short form) |
+|---|---|
+| OBJ-1 | Smart budget planning: cost estimation (transport, accommodation, food, activities) and budget-based travel packages |
+| OBJ-2 | Personalized day-by-day itinerary from destination, time, budget and preferences |
+| OBJ-3 | AI photo recognition of supported landmarks, with verified historical and cultural information |
+| OBJ-4 | Tourism information in English and Urdu |
+| OBJ-5 | Essential travel information: attractions, activities, estimated costs, safety and emergency details |
+
+## 3. Actors
+
+| ID | Actor | Description | Platforms |
+|---|---|---|---|
+| ACT-1 | Guest | Unregistered visitor who can browse public tourism information | Web, Mobile |
+| ACT-2 | Registered User (Tourist) | Signed-up traveler who uses all planning, AI and personal features | Web, Mobile |
+| ACT-3 | Admin | Team or content manager who maintains the verified tourism and heritage database (proposal Gantt task 4, "Admin Module") | Web (Admin console) |
+| ACT-4 | Map Service | OpenStreetMap tiles and routing (external system) | – |
+| ACT-5 | Weather Service | Free weather API (external system) | – |
+| ACT-6 | AI Services | Landmark recognition model, chatbot (RAG) and recommendation engine (internal subsystem) | – |
+
+## 4. Modules
+
+| ID | Module | Main objectives | Proposal source |
+|---|---|---|---|
+| MOD-01 | Account & Profile Management | OBJ-2, OBJ-4 | Scope: "register, log in, manage profiles"; intro: "age and travel interests" |
+| MOD-02 | Destinations & Places | OBJ-5 | Scope: "information about tourist and historical places … search and filter by interest" |
+| MOD-03 | Trip Planner (Itinerary) | OBJ-2 | OBJ-2; scope: "plan their trips according to interests and budget" |
+| MOD-04 | Budget Planner & Expense Tracker | OBJ-1 | OBJ-1; scope: "manage travel budget and track expenses" |
+| MOD-05 | Restaurants, Activities, Rentals & Tour Packages | OBJ-1, OBJ-5 | Intro and problem description |
+| MOD-06 | Maps & Nearby Places | OBJ-5 | Scope: "display maps, nearby places"; methodology: "Maps & Routes" |
+| MOD-07 | AI Camera: Heritage Recognition | OBJ-3 | OBJ-3; scope: "AI camera for selected landmarks" |
+| MOD-08 | AI Tourism Chatbot | OBJ-2, OBJ-4, OBJ-5 | Scope: "AI tourism chatbot will answer questions and offer recommendations" |
+| MOD-09 | Personalized Recommendations | OBJ-1, OBJ-2 | Intro: "personalized suggestions based on budget, destination, duration, interests" |
+| MOD-10 | Guide Videos, Reviews/Ratings & Booking Records | OBJ-5 | Intro: "guide videos, booking records, reviews, and ratings" |
+| MOD-11 | Safety, Emergency, Weather & Language | OBJ-4, OBJ-5 | OBJ-4, OBJ-5; methodology: "Weather" |
+| MOD-12 | Admin Content Management | OBJ-3, OBJ-5 | Gantt task 4, "Admin Module"; "prepared and verified database" |
+
+## 5. Functional requirements baseline
+
+> Chapter 1 gathered this baseline and Chapter 2 formalizes it into detailed SRS statements. Each FR traces to the proposal; see the Source column in Chapter 1 §1.8.
+
+| ID | Requirement (short) | Platform | Priority | OBJ |
+|---|---|---|---|---|
+| FR-01-01 | Register an account (name, email, password, age, travel interests) | B | M | OBJ-2 |
+| FR-01-02 | Log in and log out with the shared account on web and mobile | B | M | – |
+| FR-01-03 | Reset a forgotten password through email | B | S | – |
+| FR-01-04 | View and update profile, interests and preferred language (EN/UR) | B | M | OBJ-2, OBJ-4 |
+| FR-01-05 | Browse public tourism information as a guest without logging in | B | S | OBJ-5 |
+| FR-02-01 | Search destinations and places by keyword | B | M | OBJ-5 |
+| FR-02-02 | Filter places by interest/category and city | B | M | OBJ-5 |
+| FR-02-03 | View place details (description, images, location, timings, estimated entry cost) | B | M | OBJ-5 |
+| FR-02-04 | Save and remove favorite places | B | M | – |
+| FR-03-01 | Create a trip (destination, dates/duration, budget, interests) | B | M | OBJ-2 |
+| FR-03-02 | Automatically generate a day-by-day itinerary | B | M | OBJ-2 |
+| FR-03-03 | Edit an itinerary (add, remove, reorder stops) | B | S | OBJ-2 |
+| FR-03-04 | View, save and delete planned trips ("My Trips") | B | M | OBJ-2 |
+| FR-04-01 | Estimate trip cost by category (transport, accommodation, food, activities) | B | M | OBJ-1 |
+| FR-04-02 | Set a budget for a trip | B | M | OBJ-1 |
+| FR-04-03 | Record expenses and track spending against the budget, with an overspend alert | B | M | OBJ-1 |
+| FR-04-04 | Generate budget-based travel packages / options | B | S | OBJ-1 |
+| FR-05-01 | Browse restaurants, cafés and local food at a destination | B | M | OBJ-5 |
+| FR-05-02 | Browse fun activities at a destination | B | M | OBJ-5 |
+| FR-05-03 | View vehicle rental options (type, estimated price, contact) | B | S | OBJ-1 |
+| FR-05-04 | View tour packages (details and estimated price) | B | S | OBJ-1 |
+| FR-06-01 | Show places and services on an interactive map | B | M | OBJ-5 |
+| FR-06-02 | Show nearby places, restaurants and activities based on location (device GPS on mobile, browser location or chosen point on web) | B | M | OBJ-5 |
+| FR-06-03 | Show the route between the user and a place, or between itinerary stops | B | S | OBJ-2 |
+| FR-07-01 | Capture a photo (native camera on mobile, webcam on web) or upload an image | B | M | OBJ-3 |
+| FR-07-02 | Identify a supported landmark and return a confidence score | B | M | OBJ-3 |
+| FR-07-03 | Show verified heritage information (name, location, history, significance, key facts) from the database | B | M | OBJ-3 |
+| FR-07-04 | Clearly inform the user when the image is not recognized or the landmark is unsupported | B | M | OBJ-3 |
+| FR-07-05 | Open the place details and map from a recognition result | B | S | OBJ-3 |
+| FR-08-01 | Ask travel questions to the chatbot in natural language (English/Urdu) | B | M | OBJ-4 |
+| FR-08-02 | Chatbot answers grounded in the system's tourism database (RAG), not invented facts | B | M | OBJ-5 |
+| FR-08-03 | Chatbot helps with trip planning using budget, destination, duration and interests | B | S | OBJ-2 |
+| FR-08-04 | Keep chat history for the logged-in user | B | C | – |
+| FR-09-01 | Personalized recommendations of places and activities from interests, budget, destination and duration | B | M | OBJ-2 |
+| FR-09-02 | Show recommendations on the home/dashboard screen | B | S | OBJ-2 |
+| FR-10-01 | Watch guide videos for destinations and places | B | S | OBJ-5 |
+| FR-10-02 | Rate and review places and services | B | S | – |
+| FR-10-03 | View reviews and average ratings | B | M | OBJ-5 |
+| FR-10-04 | Create and view booking records (reservation records only, no real payment) | B | S | OBJ-1 |
+| FR-11-01 | View safety and emergency information for a destination (helplines, hospitals, police) | B | M | OBJ-5 |
+| FR-11-02 | View weather information for a destination | B | S | OBJ-5 |
+| FR-11-03 | Switch the interface and content language between English and Urdu | B | M | OBJ-4 |
+| FR-12-01 | Admin logs in to the Admin console with role-based access | A | M | – |
+| FR-12-02 | Admin manages places and heritage records (create, update, delete, verify) | A | M | OBJ-3, OBJ-5 |
+| FR-12-03 | Admin manages restaurants, activities, rentals, tour packages and cost data | A | M | OBJ-1, OBJ-5 |
+| FR-12-04 | Admin manages guide videos and safety information | A | S | OBJ-5 |
+| FR-12-05 | Admin moderates reviews and manages user accounts (activate/block) | A | S | – |
+| FR-12-06 | Admin manages landmark reference images and refreshes the chatbot knowledge index | A | S | OBJ-3 |
+
+## 6. Non-functional requirements baseline
+
+| ID | Category | Requirement (short) |
+|---|---|---|
+| NFR-01 | Performance | Normal pages and API calls respond within 3 s; AI Camera results within 10 s; chatbot first response within 8 s (typical conditions) |
+| NFR-02 | Security | Passwords hashed (bcrypt/argon2); JWT access/refresh tokens; HTTPS only; role-based access (User/Admin) |
+| NFR-03 | Usability | A first-time user can plan a trip without training; responsive web layout; touch-friendly mobile UI |
+| NFR-04 | Localization | Full English and Urdu support, including right-to-left (RTL) layout for Urdu |
+| NFR-05 | Reliability of information | Heritage and historical facts are shown only from admin-verified records; AI must not invent facts |
+| NFR-06 | Availability | Target 99% uptime during evaluation; graceful error messages when AI or external services are down |
+| NFR-07 | Scalability | Stateless API containers that scale horizontally; Redis caching of frequent queries |
+| NFR-08 | Portability / Compatibility | Web: latest Chrome, Edge, Firefox, Safari. Mobile: Android 10+ and iOS 15+ |
+| NFR-09 | Maintainability | Modular services, shared TypeScript types/API client for web and mobile, documented REST API (OpenAPI) |
+| NFR-10 | Privacy | Uploaded photos are used only for recognition and are not stored without consent; personal data is not shared |
+| NFR-11 | Cost constraint | Only open-source tools and free-tier services; no costly commercial APIs (proposal out-of-scope) |
+
+## 7. Use cases
+*Reserved for Chapter 3 (Samreen). Define them as `UC-nn` and map each one to FR IDs.*
+
+## 8. Candidate entities
+*Preliminary list from Chapter 1; Chapter 4 (Mariyam) finalizes it:* `User`, `UserInterest`, `Place`, `Category`, `HeritageInfo`, `PlaceImage`, `Favorite`, `Trip`, `ItineraryItem`, `Budget`, `Expense`, `Service` (restaurant/café/activity/rental), `TourPackage`, `BookingRecord`, `Review`, `GuideVideo`, `SafetyInfo`, `ChatSession`, `ChatMessage`, `RecognitionLog`, `LandmarkReferenceImage`.
+
+## Changelog
+| Date | Change | By |
+|---|---|---|
+| 2026-12-19 | Initial registry: OBJ, ACT, MOD, FR/NFR baseline from the proposal | Project lead (Claude) for Iqra Kiran / Ch1 |
