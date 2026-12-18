@@ -15,7 +15,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 2 | Chapter 2: Software Requirement Specification | Atiqa | ⏳ | – |
 | 3 | Chapter 3: Analysis | Samreen | ⏳ | – |
 | 4 | Chapter 4: Design | Mariyam | ⏳ | – |
-| 5 | Compiled DOCX | Team | ⏳ | – |
+| 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 | `tools/docx-build` |
 
 ## Foundation
 | Item | Status |
@@ -27,6 +27,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | Glossary | ✅ |
 | Open questions log (OQ-01..06) | ✅ |
 | Work distribution + 4 student checklists | ✅ |
+| Tools: render_diagrams / check_consistency / build_docx | ✅ |
 
 ## Chapter 1: Iqra Kiran
 | Section | Status |
@@ -46,5 +47,6 @@ See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-0
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-19 | Added tooling; consistency check 0 errors; built DOCX (Proposal + Ch1). See docs/progress/progress-report-01.md |
 | 2026-12-19 | Chapter 1 drafted: stakeholders, techniques, literature, existing systems, needs N1–N11 → 48 FR / 11 NFR, platform analysis, feasibility, appendices |
 | 2026-12-19 | Created the documentation structure, registry, decisions, team plan and proposal conversion |
