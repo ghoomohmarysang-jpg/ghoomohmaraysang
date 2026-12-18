@@ -180,3 +180,81 @@ Four complementary techniques were selected so that the information would cover 
 
 ---
 
+## 1.7 Analysis of Gathered Information
+
+The information from the proposal's problem description, the literature (§1.5) and the existing-system study (§1.6) was consolidated into **pain points** and then into **user needs**. The interview and questionnaire instruments (Appendix 1-A/B) are designed to confirm or adjust each item; the question numbers shown are the ones that test it.
+
+**Table 1.5: Pain points → user needs**
+
+| Need ID | Pain point (current situation) | User need | Source | Validated by |
+|---|---|---|---|---|
+| N1 | Travelers search several sites and apps for places, food, activities and transport | One place for all essential travel information | Proposal §P.3; G1 | Q6, Q7 |
+| N2 | Total trip cost is hard to estimate; budget travelers overspend | Category-wise cost estimate; set a budget; track expenses; budget-fitting packages | Proposal §P.3, OBJ-1; L1; G2 | Q9–Q11 |
+| N3 | Making a day-by-day plan is slow | Automatically generated, editable day-wise itinerary based on interests, time and budget | OBJ-2; L1, L4 | Q8, Q15 |
+| N4 | Visitors cannot identify unfamiliar monuments or trust random web information | Identify a landmark from a photo and show verified history | Proposal §P.3, OBJ-3; L5; G3 | Q12, Q13 |
+| N5 | Common travel questions need many searches | A chatbot that answers travel questions and helps plan | Proposal §P.1; Layla; L2 | Q14 |
+| N6 | Many local users prefer Urdu | Content and interface in English and Urdu | OBJ-4; G5 | Q17 |
+| N7 | Tourists lack safety and emergency details for unfamiliar places | Safety and emergency info, plus weather | OBJ-5 | Q16 |
+| N8 | Planning happens on a PC; exploring happens on a phone | The same account and data on a web app and a mobile app | TD-01; L3; G6 | Q18 |
+| N9 | Choosing between options without feedback from others | Reviews, ratings and guide videos | Proposal §P.1; TripAdvisor | Q7 |
+| N10 | Plans and favorites are lost or scattered | Save favorites, trips and booking records in an account | Proposal §P.6 | Q8 |
+| N11 | Tourism and heritage data must stay accurate | An admin role to maintain and verify content | Proposal "verified database"; Gantt task 4 | Interview (tour operator/guide) |
+
+![Figure 1.3: Mapping of identified user needs to system modules](../diagrams/rendered/ch1-needs-to-modules.png)
+
+### 1.7.1 Prioritization
+
+Needs were prioritized with **MoSCoW**, using the proposal's objectives as the main criterion (anything directly required by OBJ-1..5 is *Must*). Feasibility within the 7-month plan was the second criterion.
+
+| Priority | Needs |
+|---|---|
+| Must | N1, N2, N3, N4, N6, N7, N8, N11 |
+| Should | N5 (chatbot), N9, N10 |
+| Could | Chat history, advanced route optimization |
+| Won't (this release) | Real payments, real-time availability, recognition of all world landmarks, professional travel-agent services, paid commercial APIs (proposal out-of-scope) |
+
+> The chatbot is listed as *Should*, not *Must*, because the core objectives (OBJ-1..5) can be met without it. It remains fully in scope, as in the proposal.
+
+---
+
+## 1.8 Requirement Baseline (Output of Analysis)
+
+The user needs were converted into **12 modules**, **48 functional requirements** and **11 non-functional requirements**. The complete baseline, with IDs, platform (Web/Mobile/Both/Admin) and priority, is kept in `docs/shared/requirements-registry.md` §4–§6, which is the single source for all chapters. The table below shows the traceability from needs to modules and requirements.
+
+**Table 1.6: Needs → modules → requirements traceability**
+
+| Need | Module(s) | Functional requirements | Related NFR | Objective |
+|---|---|---|---|---|
+| N1 | MOD-02, MOD-05, MOD-06 | FR-02-01..04, FR-05-01..04, FR-06-01..03 | NFR-01, NFR-03 | OBJ-5 |
+| N2 | MOD-04, MOD-05 | FR-04-01..04, FR-05-03, FR-05-04 | NFR-01 | OBJ-1 |
+| N3 | MOD-03, MOD-09 | FR-03-01..04, FR-09-01, FR-09-02 | NFR-01, NFR-03 | OBJ-2 |
+| N4 | MOD-07 | FR-07-01..05 | NFR-01, NFR-05, NFR-10 | OBJ-3 |
+| N5 | MOD-08 | FR-08-01..04 | NFR-01, NFR-05 | OBJ-2, OBJ-5 |
+| N6 | MOD-11, MOD-01 | FR-11-03, FR-01-04 | NFR-04 | OBJ-4 |
+| N7 | MOD-11 | FR-11-01, FR-11-02 | NFR-06 | OBJ-5 |
+| N8 | MOD-01 (all modules) | FR-01-01..03, FR-01-05 | NFR-08, NFR-09, NFR-02 | – |
+| N9 | MOD-10 | FR-10-01..03 | NFR-03 | OBJ-5 |
+| N10 | MOD-02, MOD-03, MOD-10 | FR-02-04, FR-03-04, FR-10-04 | NFR-02 | – |
+| N11 | MOD-12 | FR-12-01..06 | NFR-02, NFR-05 | OBJ-3, OBJ-5 |
+| Constraints | – | – | NFR-07, NFR-11 | – |
+
+**Summary of the functional baseline by module**
+
+| Module | No. of FRs | Platform |
+|---|---|---|
+| MOD-01 Account & Profile | 5 | Both |
+| MOD-02 Destinations & Places | 4 | Both |
+| MOD-03 Trip Planner | 4 | Both |
+| MOD-04 Budget & Expenses | 4 | Both |
+| MOD-05 Restaurants/Activities/Rentals/Packages | 4 | Both |
+| MOD-06 Maps & Nearby | 3 | Both |
+| MOD-07 AI Camera | 5 | Both (camera capture optimized on Mobile) |
+| MOD-08 AI Chatbot | 4 | Both |
+| MOD-09 Recommendations | 2 | Both |
+| MOD-10 Videos/Reviews/Bookings | 4 | Both |
+| MOD-11 Safety/Weather/Language | 3 | Both |
+| MOD-12 Admin Content Management | 6 | Web (Admin console) |
+| **Total** | **48** | |
+
+---
+
