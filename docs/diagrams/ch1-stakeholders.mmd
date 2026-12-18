@@ -1,0 +1,23 @@
+flowchart TB
+    SYS(("Ghoomo Hamary Sang<br/>Web + Mobile"))
+    subgraph Primary["Primary stakeholders (direct users)"]
+        T1["Domestic tourists"]
+        T2["Students / budget travelers"]
+        T3["Families & group travelers"]
+        T4["Heritage & culture enthusiasts"]
+    end
+    subgraph Secondary["Secondary stakeholders"]
+        A1["Admin / content managers"]
+        S1["Restaurants, cafés, rental &<br/>tour operators (listed data)"]
+        S2["Local guides & tourism offices<br/>(information sources)"]
+    end
+    subgraph Key["Key / project stakeholders"]
+        K1["FYP supervisor & evaluators"]
+        K2["Development team (4 students)"]
+    end
+    T1 & T2 & T3 & T4 --> SYS
+    A1 --> SYS
+    S1 -.data.-> SYS
+    S2 -.verified heritage facts.-> SYS
+    K1 -.requirements & evaluation.-> SYS
+    K2 -.build & maintain.-> SYS
