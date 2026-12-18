@@ -52,7 +52,7 @@ Pending. Scheduled for later rounds. See the checklists in `docs/team/`.
 | `docs/chapter1-iqra-kiran` | `docs/project-structure` | Chapter 1 as one commit + FR-01-03 traceability fix | Pushed |
 | `docs/chapter1-iqra-kiran-parts` | `docs/project-structure` | **Same Chapter 1 content** split into 7 commits (diagrams, 1.1–1.4, 1.5–1.6, 1.7–1.8, 1.9–1.12, appendices, tracker) | Pushed |
 | `tools/docx-build` | `docs/chapter1-iqra-kiran` | Diagram renderer, consistency checker, DOCX builder, rendered PNGs, compiled DOCX, progress report 01 | Pushed |
-| `docs/update-progress` | `tools/docx-build` | This tracker/progress update | Local → push |
+| `docs/update-progress` | `tools/docx-build` | This tracker/progress update | Pushed |
 
 **Suggested merge order into `main`:** (1) `docs/source-files`, then (2) `docs/update-progress`, which already contains `docs/project-structure`, Chapter 1 and the tools. The two Chapter 1 branches hold identical content, so keep **one** (the parts branch if you want the history split by section) and delete the other after merging.
 **Naming for next rounds:** `docs/chapter2-atiqa`, `docs/chapter3-samreen`, `docs/chapter4-mariyam`, each built from the latest merged state.
