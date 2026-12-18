@@ -49,4 +49,5 @@ flowchart LR
 4. Put unresolved items in `docs/shared/open-questions.md`. Never invent data such as survey results.
 5. Diagrams are Mermaid sources in `docs/diagrams/` named `chN-<name>.mmd`, and they are referenced from the chapter.
 6. Update `MASTER_PROGRESS.md` and your own checklist when you finish a task.
-7. Each part of the work is committed on its own Git branch (e.g. `docs/chapter2-atiqa`).
+7. Each part of the work is committed on its own Git branch (e.g. `docs/chapter2-atiqa`), split into one commit per section group, and pushed to GitHub. Branches are merged into `main` through pull requests (see the branch map in `MASTER_PROGRESS.md`).
+8. Before committing, run `python tools/check_consistency.py`; it must report 0 errors.

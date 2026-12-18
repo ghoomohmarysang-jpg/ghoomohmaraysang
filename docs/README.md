@@ -13,7 +13,9 @@
 
 **Diagrams:** Mermaid sources live in `diagrams/*.mmd`, with rendered PNGs in `diagrams/rendered/`. Inside a chapter, a diagram is referenced as `![Figure x: caption](../diagrams/rendered/name.png)`, and its source sits next to it in `diagrams/name.mmd`.
 
-**Build the DOCX** (once the tools branch is merged):
+**Git workflow:** one branch per part (`docs/chapterN-<student>`), one commit per section group, pushed to GitHub, merged into `main` by pull request. The branch map is in `MASTER_PROGRESS.md`.
+
+**Build the DOCX** (the tools are in `tools/`):
 ```
 pip install python-docx
 python tools/render_diagrams.py

@@ -14,6 +14,12 @@
 - `python tools/render_diagrams.py` → 4/4 Chapter 1 diagrams rendered.
 - `python tools/build_docx.py` → DOCX with title page, TOC field, Proposal + Chapter 1, 6 figures, 20 tables; heading order matches the official structure.
 
+## Repository status (updated 2026-12-19)
+- Chapter 1 also committed in 7 parts on `docs/chapter1-iqra-kiran-parts` (content identical to `docs/chapter1-iqra-kiran`).
+- Updated proposal docx and Deliverable-I image committed on `docs/source-files`.
+- Diagrams re-rendered; output identical to the committed PNGs.
+- All branches pushed to `origin` (GitHub). Nothing merged into `main` yet; see the branch map and merge order in `MASTER_PROGRESS.md`.
+
 ## Team actions required
 1. **OQ-03:** run the questionnaire (≥ 30 responses) and 3–5 interviews, then fill in Appendix 1-C.
 2. **OQ-02:** confirm the destinations and the AI Camera landmark list.
