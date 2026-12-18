@@ -258,3 +258,108 @@ The user needs were converted into **12 modules**, **48 functional requirements*
 
 ---
 
+## 1.9 Platform Analysis: Why Web and Mobile
+
+The analysis showed that the trip lifecycle has two distinct contexts (need N8, gap G6):
+
+| Trip phase | Typical context | Best platform | Reason |
+|---|---|---|---|
+| Before the trip: research, itinerary, budget | Home or office, large screen, long sessions | **Web application** | Large screen for comparing places, editing day plans side by side with the map, viewing budget charts |
+| During the trip: navigation, nearby, AI Camera, expenses | On the move, outdoors, one hand | **Mobile application** | Native camera for landmark photos, GPS for nearby places and routes, quick expense entry, one-tap emergency calls |
+| After the trip: reviews, ratings | Either | Both | – |
+| Content administration | Office | **Web (Admin console)** | Data tables, uploads and verification work need a desktop (TD-04) |
+
+**Decision (TD-01, TD-02):** build a **Next.js web application** and a **React Native (Expo) mobile application for Android and iOS**. Both use **one FastAPI backend, one PostgreSQL/PostGIS database, one JWT-based authentication system and the same AI services**. A user's trips, budget, favorites and bookings are therefore available on both devices. Both clients are written in TypeScript, so the team can share data types and the API client, which reduces duplicated work. The feature-by-feature comparison is in `docs/shared/platform-matrix.md`.
+
+**Geographic scope:** the first release targets selected Pakistani tourist and heritage destinations. The AI Camera supports a defined list of landmarks (TD-08). The exact list is to be confirmed by the team (OQ-02).
+
+---
+
+## 1.10 Feasibility Study
+
+### 1.10.1 Technical feasibility
+
+| Requirement area | Technology (from proposal + TD-02) | Feasibility assessment |
+|---|---|---|
+| Web client | Next.js, TypeScript, Tailwind CSS | Mature, well-documented, free; the team has web development skills |
+| Mobile client | React Native + Expo (TypeScript) | One codebase for Android and iOS; Expo Camera/Location cover the AI Camera and GPS needs; shares the language with the web client |
+| Backend | Python, FastAPI | High-performance async API; automatic OpenAPI documentation; same language as the AI stack |
+| Data & GIS | PostgreSQL + PostGIS, Redis | Free; PostGIS supports "nearby" radius queries and distances; Redis caches frequent queries |
+| Maps | OpenStreetMap, MapLibre GL | Free and open data and libraries, with web and React Native bindings |
+| Landmark recognition | Hugging Face Transformers, PyTorch | Fine-tuning a pre-trained vision model (e.g. ViT / EfficientNet) on a small curated dataset of selected landmarks is practical on free GPU resources (e.g. Google Colab / Kaggle). A limited landmark list keeps accuracy achievable |
+| Chatbot | LangGraph-style agent, embeddings + FAISS (RAG), open-source LLM | RAG over the system's own data limits invented answers; open-source models avoid paid APIs. *Risk:* running an LLM on the server needs compute, which is mitigated by using a small open model or a free-tier inference endpoint |
+| Recommendations | Scikit-learn, Pandas, NumPy | Content-based filtering with budget and interest constraints is straightforward |
+| Deployment | Docker, Docker Compose, AWS/GCP | Reproducible environments; student credits and free tiers available |
+
+**Technical risks and mitigations**
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Low recognition accuracy | AI Camera unreliable | Limit to selected landmarks; collect varied training photos; confidence threshold with a "not recognized" message (TD-06) |
+| Limited compute for LLM | Slow chatbot | Small open model, caching (Redis), answer length limits |
+| Two client apps double the UI work | Schedule slip | Shared TypeScript types and API client (monorepo, TD-03); the admin console is web-only |
+| Incomplete tourism and cost data | Weak estimates | Admin console for data entry; manually collected and verified dataset for selected destinations |
+
+**Conclusion:** technically feasible.
+
+### 1.10.2 Operational feasibility
+
+- The system addresses real, recurring problems (N1–N11) with familiar interaction patterns: search, maps, chat and camera.
+- Users need no training. The mobile app follows standard Android/iOS navigation and the web app follows common website layouts (NFR-03).
+- Urdu support (NFR-04) widens acceptance among local users.
+- Admins maintain content through a web console, so no technical skills are needed to update places or heritage facts.
+
+**Conclusion:** operationally feasible.
+
+### 1.10.3 Economic feasibility
+
+| Cost item | Estimate | Note |
+|---|---|---|
+| Development tools & frameworks | Free | All open source (proposal stack) |
+| Maps & map data | Free | OpenStreetMap / MapLibre |
+| Model training | Free | Free GPU notebooks (Colab/Kaggle) |
+| Cloud hosting | Free tier / student credits | AWS/GCP education credits; Docker keeps the deployment portable |
+| Android distribution | One-time Google Play developer fee (optional) | For the FYP demo the APK can be installed directly or run with Expo Go |
+| iOS distribution | Annual Apple Developer fee (optional) | For the FYP demo the app can be run with Expo Go; store publishing is optional |
+| Domain name | Low annual cost (optional) | A free subdomain can be used |
+
+No paid commercial APIs are used (NFR-11). **Conclusion:** economically feasible at near-zero cost for the FYP scope.
+
+### 1.10.4 Schedule feasibility
+
+The proposal's Gantt chart (Figure P-2) plans the work over **7 months (M1–M7)**. Requirements and design are in M1–M2, core modules in M2–M5, AI Camera, chatbot and recommendations in M5–M6, integration and testing in M6–M7, and documentation and the demo in M7. Mobile development runs in parallel with the web tasks on the same backend. With four team members and a shared backend, this is achievable.
+
+**Conclusion:** feasible, provided the landmark list is kept limited (OQ-02).
+
+### 1.10.5 Legal and ethical feasibility
+
+- **Privacy:** uploaded photos are used only for recognition and are not stored without consent. Personal data is protected with hashed passwords and HTTPS (NFR-02, NFR-10).
+- **Data licensing:** OpenStreetMap data is used under its open license, with attribution. Training images will come from the team's own photos or openly licensed sources.
+- **Accuracy:** heritage facts come from verified sources and are reviewed by an admin before publication (NFR-05).
+- **No financial transactions:** booking records are informational only, which avoids payment regulations.
+
+**Conclusion:** legally and ethically feasible.
+
+---
+
+## 1.11 Proposed Solution Overview
+
+Based on the analysis, the proposed solution is a single tourism platform with two client applications on a shared backend and shared AI services:
+
+![Figure 1.4: High-level overview of the proposed solution (Web + Mobile on a shared backend)](../diagrams/rendered/ch1-proposed-solution.png)
+
+- **Web Application (Next.js):** detailed trip planning, budgets, maps, chatbot and AI Camera (upload or webcam), plus the **Admin console** for maintaining verified data.
+- **Mobile Application (React Native/Expo, Android & iOS):** all tourist features, optimized for travelling: native camera for the AI Camera, GPS-based nearby places and routes, quick expense entry, and one-tap emergency contacts.
+- **Shared backend (FastAPI):** one REST API, one authentication system and one PostgreSQL/PostGIS database, used by both apps.
+- **AI services:** landmark recognition (Hugging Face/PyTorch), a RAG chatbot (LangGraph-style agent + FAISS) and recommendations with budget optimization (scikit-learn).
+
+Chapter 2 specifies these requirements in detail, Chapter 3 analyzes them with UML, and Chapter 4 designs the architecture, database and interfaces.
+
+---
+
+## 1.12 Summary
+
+This chapter documented the information-gathering process (questionnaire, interviews, observation of existing systems and literature review), and it identified the stakeholders and actors. It reviewed five research studies and five existing systems and showed that **no current solution combines** budget-constrained trip planning, expense tracking, a grounded chatbot, verified heritage recognition, Urdu support and both web and mobile access. The analysis produced eleven user needs, which were prioritized and mapped to **12 modules, 48 functional requirements and 11 non-functional requirements**. The feasibility study found the project technically, operationally, economically, schedule-wise and legally feasible. The questionnaire and interview data still have to be collected by the team (Appendix 1-C) to validate the priorities.
+
+---
+
