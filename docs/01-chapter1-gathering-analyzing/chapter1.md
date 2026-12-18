@@ -363,3 +363,101 @@ This chapter documented the information-gathering process (questionnaire, interv
 
 ---
 
+## References
+
+1. Pawar et al. (2026). *AI-Based Itinerary and Route Optimization*.
+2. Murali and P. (2026). *Multi-Agent Tourism Frameworks*.
+3. Smirnov, A., et al. (2015). *Intelligent Mobile Tourist Guide for e-Tourism*.
+4. Chakraborty and Biswal (2026). *AI-Driven Smart Tourism Systems for Automated Digital Itinerary Planning*.
+5. Zhang et al. (2025). *Multi-Dimensional Perceptual Recognition of Tourist Destinations*.
+6. Layla: AI travel agent (Jeremy Jauncey, Saad Saeed), as cited in Barline (2026). *(citation to be verified, OQ-05)*
+7. Mindtrip: AI travel platform (Andy Moss, 2024). *(citation to be verified, OQ-05)*
+8. Google Maps, TripAdvisor, Google Lens: product features as publicly available at the time of writing.
+9. IEEE Std 830-1998, *IEEE Recommended Practice for Software Requirements Specifications*.
+
+> Full bibliographic details (journal or conference, volume, pages, DOI) for references 1–5 should be completed from the original papers before final submission.
+
+---
+
+## Appendix 1-A: Questionnaire
+
+*Ghoomo Hamary Sang: Travel Planning Survey (Google Forms; English with Urdu translation). Estimated time: 5 minutes. Responses are anonymous.*
+
+**Section A: About you**
+1. Age group: under 18 / 18–24 / 25–34 / 35–49 / 50+
+2. Occupation: student / employed / self-employed / other
+3. How often do you travel for leisure? Rarely / once a year / 2–3 times a year / more than 3 times a year
+
+**Section B: Current planning habits**
+4. Which device do you mainly use to **plan** a trip? Mobile / laptop or PC / both
+5. Which apps or websites do you use for trip planning? (multiple choice: Google Maps, TripAdvisor, Instagram/TikTok, YouTube, Facebook groups, AI chatbots, travel agent, other)
+6. How many different apps or websites do you usually use to plan one trip? 1 / 2–3 / 4–5 / more than 5
+7. Which information is hardest to find? (multiple choice: tourist places, restaurants/local food, activities, transport/rentals, tour packages, total cost, reviews, safety/emergency info)
+8. How long does planning a 3-day trip usually take you? Under 1 hour / 1–3 hours / 3–6 hours / more than a day
+
+**Section C: Budget**
+9. Do you set a fixed budget before travelling? Always / sometimes / never
+10. How often do you spend more than you planned? Never / sometimes / often / always
+11. How useful would an automatic trip cost estimate with expense tracking be? (1 = not useful … 5 = very useful)
+
+**Section D: Heritage sites and AI features**
+12. Have you visited a historical place without knowing its history or name? Yes / no
+13. How useful would it be to take a photo of a monument and instantly see verified information about it? (1–5)
+14. Would you use an AI chatbot to answer travel questions and help plan? Yes / maybe / no
+15. How useful would an automatically generated day-by-day plan within your budget be? (1–5)
+16. How important is safety and emergency information (helplines, hospitals) for a destination? (1–5)
+
+**Section E: Platform and language**
+17. Preferred language for a tourism app: English / Urdu / both
+18. Where would you prefer to use such a system? Mobile app / website / both (website for planning, app while travelling)
+
+**Open questions**
+- What is the biggest problem you face when planning a trip?
+- Which feature would make you use a travel planning app regularly?
+
+## Appendix 1-B: Interview Guide
+
+*Semi-structured, 15–20 minutes. Consent will be requested before notes are taken.*
+
+**For travelers / students**
+1. Describe how you planned your last trip, step by step.
+2. Which tools did you use, and what frustrated you about them?
+3. How did you estimate and control your trip budget? Did you overspend? Why?
+4. At historical sites, how did you learn about what you were seeing? Was the information reliable?
+5. Would you trust an AI that identifies a monument from a photo? What would make you trust it?
+6. When would you use a phone app and when a website during a trip?
+7. Do you prefer Urdu or English for travel information?
+
+**For a tour operator**
+1. How do you calculate the cost of a trip package (transport, stay, food, entry tickets)?
+2. What questions do tourists ask most often before and during trips?
+3. What safety and emergency information should every tourist have?
+4. What mistakes do self-planning travelers commonly make?
+
+**For a local guide**
+1. Which landmarks do tourists most often ask about? (input for the AI Camera landmark list, OQ-02)
+2. Which historical facts do tourists want to know about each landmark?
+3. Where can verified historical information about these sites be obtained?
+
+## Appendix 1-C: Results Template *(to be filled in by the team, OQ-03)*
+
+| Item | Value |
+|---|---|
+| Survey period | [TO BE FILLED] |
+| Number of respondents | [TO BE FILLED] |
+| Interviews conducted (role, date) | [TO BE FILLED] |
+
+| Question | Key result (e.g. % or mean score) | Supports need | Effect on priority |
+|---|---|---|---|
+| Q6 – apps per trip | [TO BE FILLED] | N1 | [confirm / raise / lower] |
+| Q7 – hardest information to find | [TO BE FILLED] | N1, N9 | |
+| Q8 – planning time | [TO BE FILLED] | N3 | |
+| Q9–Q11 – budget behaviour | [TO BE FILLED] | N2 | |
+| Q12–Q13 – heritage recognition | [TO BE FILLED] | N4 | |
+| Q14 – chatbot | [TO BE FILLED] | N5 | |
+| Q15 – itinerary | [TO BE FILLED] | N3 | |
+| Q16 – safety | [TO BE FILLED] | N7 | |
+| Q17 – language | [TO BE FILLED] | N6 | |
+| Q18 – platform | [TO BE FILLED] | N8 | |
+
+**Interview key findings:** [TO BE FILLED]
