@@ -11,7 +11,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | # | Deliverable-I item (official order) | Owner | Status | Branch |
 |---|---|---|---|---|
 | 0 | Project Proposal (Markdown + platform addendum) | Team | ✅ | `docs/project-structure` |
-| 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | 🟡 | `docs/chapter1-iqra-kiran` |
+| 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` |
 | 2 | Chapter 2: Software Requirement Specification | Atiqa | ⏳ | – |
 | 3 | Chapter 3: Analysis | Samreen | ⏳ | – |
 | 4 | Chapter 4: Design | Mariyam | ⏳ | – |
@@ -31,8 +31,10 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 ## Chapter 1: Iqra Kiran
 | Section | Status |
 |---|---|
-| 1.1–1.12 chapter sections | ⏳ |
-| Appendices (questionnaire, interview guide, results template) | ⏳ |
+| 1.1–1.12 chapter sections (4 diagrams, 6 tables + comparison) | ✅ |
+| Appendices (questionnaire, interview guide, results template) | ✅ |
+| Verify Layla/Mindtrip citations, complete paper bibliographic details | 👥 OQ-05 |
+| Peer review by Atiqa | ⏳ |
 | Real survey/interview results | 👥 OQ-03 |
 
 ## Chapter 2: Atiqa · Chapter 3: Samreen · Chapter 4: Mariyam
@@ -44,4 +46,5 @@ See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-0
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-19 | Chapter 1 drafted: stakeholders, techniques, literature, existing systems, needs N1–N11 → 48 FR / 11 NFR, platform analysis, feasibility, appendices |
 | 2026-12-19 | Created the documentation structure, registry, decisions, team plan and proposal conversion |

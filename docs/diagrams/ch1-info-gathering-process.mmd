@@ -1,0 +1,10 @@
+flowchart LR
+    A["Define information<br/>needs (OBJ-1..5)"] --> B["Select techniques"]
+    B --> C1["Online questionnaire<br/>(travelers & students)"]
+    B --> C2["Semi-structured interviews<br/>(travelers, guide, tour operator)"]
+    B --> C3["Observation of existing<br/>systems (5 apps)"]
+    B --> C4["Literature & document<br/>review (5 papers)"]
+    C1 & C2 & C3 & C4 --> D["Consolidate findings<br/>(pain points & needs)"]
+    D --> E["Analyze & prioritize<br/>(MoSCoW)"]
+    E --> F["Requirement baseline<br/>MOD / FR / NFR"]
+    F --> G["Hand-off to Ch2 SRS"]
