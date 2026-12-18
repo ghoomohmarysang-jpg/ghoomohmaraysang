@@ -115,3 +115,68 @@ Four complementary techniques were selected so that the information would cover 
 
 ---
 
+## 1.5 Literature Review
+
+**Table 1.3: Summary of reviewed literature**
+
+| # | Study | Focus | Key technique | Relevance to our system | Limitation / gap we address |
+|---|---|---|---|---|---|
+| L1 | Pawar et al. (2026): *AI-Based Itinerary and Route Optimization* | Intelligent itinerary planning | Automatic itinerary generation with **multi-constraint budget filtering** | Basis for the Trip Planner (MOD-03) and Budget Planner (MOD-04): itineraries generated under budget and time constraints | No heritage recognition; no bilingual local support |
+| L2 | Murali & P. (2026): *Multi-Agent Tourism Frameworks* | AI-driven multi-agent tourism architecture | Separate agents for **destination recommendation, cost estimation and trip planning** in one architecture | Supports our LangGraph-style orchestration, where chatbot, planner and recommender cooperate (MOD-08, MOD-09) | Framework-level; does not combine computer vision or mobile field use |
+| L3 | Smirnov et al. (2015): *Intelligent Mobile Tourist Guide for e-Tourism* | Mobile and web tourist guide | **Mapping + location-based points of interest + user preferences** on one platform | Supports delivering features on both web and mobile, and location-based "nearby" (MOD-06) | Predates modern deep-learning recognition and LLM chatbots |
+| L4 | Chakraborty & Biswal (2026): *AI-driven smart tourism for automated digital itinerary planning* | Effect of AI travel apps | AI itinerary planning improves **decision-making, engagement and personalization** | Justifies personalized recommendations and automatic day-by-day plans (MOD-03, MOD-09) | Does not address budget tracking or heritage information reliability |
+| L5 | Zhang et al. (2025): *Multi-Dimensional Perceptual Recognition of Tourist Destinations* | Destination and heritage recognition | **Deep learning + GIS** for spatial analysis and retrieval of heritage information | Supports the AI Camera (MOD-07): recognizing a landmark and linking it to geo-referenced heritage records in PostGIS | Research framework; not a consumer application with planning features |
+
+### 1.5.1 Synthesis
+
+1. **Budget-aware itinerary generation** (L1, L4) is feasible and valued by users. Our system combines it with **expense tracking**, so the plan and the real spending stay connected.
+2. **Multi-agent / orchestrated AI** (L2) suits tourism, where planning, cost estimation and recommendation are separate but related tasks. We adopt a LangGraph-style agent that calls these services.
+3. **Location-aware mobile guides** (L3) improve on-site discovery. This supports a mobile app with GPS-based nearby search, alongside the web app for detailed planning.
+4. **Deep learning with GIS for heritage** (L5) makes landmark recognition practical. To keep the information reliable, our system shows facts **only from a verified database** (TD-06). The AI identifies the landmark; it does not write the history.
+5. **No single reviewed work combines** budget planning, itinerary generation, expense tracking, a grounded chatbot, landmark recognition, bilingual (English/Urdu) support and both web and mobile clients. This gap defines the contribution of Ghoomo Hamary Sang.
+
+---
+
+## 1.6 Study of Existing Systems
+
+### 1.6.1 Description of existing systems
+
+- **Layla:** a conversational AI travel agent. The user describes the destination, dates, budget and interests in chat, and Layla suggests plans together with maps, hotels and activities. *Adopted idea:* the conversational chatbot for trip planning (as stated in the proposal).
+- **Mindtrip:** an AI travel platform that offers personalized suggestions through conversation, together with itineraries, interactive maps, reviews and trip-organization tools. *Adopted idea:* a single place for planning, with maps alongside the itinerary.
+- **Google Maps:** a general-purpose map, navigation and local search service with business listings, reviews and photos. *Adopted idea:* nearby search and routes on a map.
+- **TripAdvisor:** a review platform for attractions, restaurants and accommodation, with ratings and traveler reviews. *Adopted idea:* reviews and ratings for places and services.
+- **Google Lens:** a visual search tool that can recognize many objects and landmarks from photos and link to web search results. *Adopted idea:* photo-based identification of places, but with **verified** content instead of open web results.
+
+### 1.6.2 Comparison
+
+**Table 1.4: Feature comparison of existing systems with the proposed system**
+(✔ available · ◐ partial / limited · ✘ not available, based on the publicly available features of each product at the time of writing)
+
+| Criterion | Layla | Mindtrip | Google Maps | TripAdvisor | Google Lens | **Ghoomo Hamary Sang** |
+|---|---|---|---|---|---|---|
+| Destination & place information | ✔ | ✔ | ✔ | ✔ | ◐ | ✔ |
+| AI chatbot for travel questions | ✔ | ✔ | ◐ | ◐ | ✘ | ✔ (RAG, grounded) |
+| Day-by-day itinerary generation | ✔ | ✔ | ✘ | ◐ | ✘ | ✔ |
+| Trip **budget estimation** by category | ◐ | ◐ | ✘ | ✘ | ✘ | ✔ |
+| **Expense tracking** against budget | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ |
+| Restaurants, activities, rentals, packages in one place | ◐ | ◐ | ◐ | ◐ | ✘ | ✔ |
+| Maps & nearby places | ✔ | ✔ | ✔ | ◐ | ✘ | ✔ |
+| Landmark recognition from photo | ✘ | ✘ | ◐ | ✘ | ✔ | ✔ (selected landmarks) |
+| Heritage information from a **verified** database | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ |
+| Urdu-language tourism content | ✘ | ✘ | ◐ | ◐ | ◐ | ✔ |
+| Focus on local (Pakistani) destinations & safety/emergency info | ✘ | ✘ | ◐ | ◐ | ✘ | ✔ |
+| Both web and mobile clients | ✔ | ✔ | ✔ | ✔ | ◐ | ✔ |
+
+### 1.6.3 Gap analysis
+
+| Gap | Observed in | How the proposed system closes it | Module |
+|---|---|---|---|
+| G1: Information spread over several apps | All | One platform for places, services, maps, planning and AI | MOD-02, 05, 06 |
+| G2: No end-to-end budget (estimate → plan → track) | All | Category-wise cost estimation, budget-based packages, expense tracking with overspend alerts | MOD-04 |
+| G3: Photo recognition linked to unverified web content | Google Lens | Recognition of selected landmarks, with facts shown only from the admin-verified heritage DB | MOD-07, MOD-12 |
+| G4: Chatbots may produce invented ("hallucinated") facts | General LLM chat | Retrieval-augmented chatbot grounded in the system's own data | MOD-08 |
+| G5: Little Urdu support or local focus | Layla, Mindtrip | English/Urdu interface and content, local destinations, safety and emergency info | MOD-11 |
+| G6: Planning tools and on-site tools are separate | – | Web for detailed planning; mobile for camera, GPS and on-the-go tracking; one shared account and data | TD-01 |
+
+---
+
