@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph Clients["Client applications"]
+        W["Web Application<br/>Next.js · TypeScript · Tailwind<br/>(Tourist features + Admin console)"]
+        M["Mobile Application<br/>React Native · Expo · TypeScript<br/>(Android & iOS)"]
+    end
+    API["Shared Backend API<br/>Python · FastAPI · JWT auth"]
+    subgraph AI["AI services"]
+        R["Landmark recognition<br/>HF Transformers / PyTorch"]
+        C["Tourism chatbot<br/>LangGraph-style agent + RAG"]
+        Rec["Recommendations &<br/>budget optimization<br/>scikit-learn"]
+    end
+    subgraph Data["Data layer"]
+        DB[("PostgreSQL + PostGIS<br/>verified tourism & heritage data")]
+        RD[("Redis cache")]
+        F[("FAISS vector index")]
+    end
+    EXT["OpenStreetMap / MapLibre ·<br/>Weather API (free)"]
+    W -- HTTPS/JSON --> API
+    M -- HTTPS/JSON --> API
+    API --> R & C & Rec
+    API --> DB & RD
+    C --> F
+    R --> DB
+    W & M -.map tiles.-> EXT
+    API -.weather/routing.-> EXT
