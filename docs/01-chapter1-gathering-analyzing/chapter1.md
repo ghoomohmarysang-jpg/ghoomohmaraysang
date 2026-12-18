@@ -232,7 +232,7 @@ The user needs were converted into **12 modules**, **48 functional requirements*
 | N5 | MOD-08 | FR-08-01..04 | NFR-01, NFR-05 | OBJ-2, OBJ-5 |
 | N6 | MOD-11, MOD-01 | FR-11-03, FR-01-04 | NFR-04 | OBJ-4 |
 | N7 | MOD-11 | FR-11-01, FR-11-02 | NFR-06 | OBJ-5 |
-| N8 | MOD-01 (all modules) | FR-01-01, FR-01-02, FR-01-05 | NFR-08, NFR-09, NFR-02 | – |
+| N8 | MOD-01 (all modules) | FR-01-01..03, FR-01-05 | NFR-08, NFR-09, NFR-02 | – |
 | N9 | MOD-10 | FR-10-01..03 | NFR-03 | OBJ-5 |
 | N10 | MOD-02, MOD-03, MOD-10 | FR-02-04, FR-03-04, FR-10-04 | NFR-02 | – |
 | N11 | MOD-12 | FR-12-01..06 | NFR-02, NFR-05 | OBJ-3, OBJ-5 |
