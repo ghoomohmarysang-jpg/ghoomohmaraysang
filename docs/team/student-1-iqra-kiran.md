@@ -1,6 +1,6 @@
 # Student 1: Iqra Kiran · Chapter 1: Gathering & Analyzing Information
 
-**File:** `docs/01-chapter1-gathering-analyzing/chapter1.md` · **Branch:** `docs/chapter1-iqra-kiran`
+**File:** `docs/01-chapter1-gathering-analyzing/chapter1.md` · **Branch:** `docs/chapter1-iqra-kiran` (single commit) or `docs/chapter1-iqra-kiran-parts` (one commit per section)
 **Goal:** Show *how* the requirements were gathered, *what* was learned from users, literature and existing systems, and *why* the proposed web + mobile system is feasible.
 
 ## Responsibilities
