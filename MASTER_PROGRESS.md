@@ -35,7 +35,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 |---|---|
 | 1.1–1.12 chapter sections (4 diagrams, 6 tables + comparison) | ✅ |
 | Appendices (questionnaire, interview guide, results template) | ✅ |
-| Verify Layla/Mindtrip citations, complete paper bibliographic details | 👥 OQ-05 |
+| Verify Layla/Mindtrip citations, complete paper bibliographic details | 🟡 Layla, Mindtrip, Zhang verified; refs 1, 2, 4 not found online, ref 3 year differs: 👥 OQ-05 |
 | Peer review by Atiqa | ✅ accepted with 3 small corrections (`docs/progress/peer-review-ch1-atiqa.md`) |
 | Real survey/interview results | 👥 OQ-03 |
 
@@ -117,6 +117,7 @@ See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list: shor
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Iqra Kiran’s remaining items: OQ-05 citations checked: Layla and Mindtrip verified and re-cited, Zhang et al. (2025) completed with DOI, Smirnov et al. matched to a 2013 chapter; Pawar, Murali, Chakraborty & Biswal not found online (still open). Survey/interviews (OQ-03) still need real responses from the team |
 | 2026-12-21 | Mariyam’s remaining items: supervisor approved Open-Meteo + OSRM (TD-13 Accepted, OQ-04 closed); AI Camera shortlist of 20 landmarks and dataset size added to Ch4 §4.8.1 (TD-21 Proposed, OQ-02 awaiting team confirmation); OQ-08 answered: reviews post-moderated (TD-22), schema and Ch4 updated; Ch2 v1.2 |
 | 2026-12-21 | Iqra Kiran peer-reviewed Chapter 4: `heritage_info` status/pending_content/rejection_reason (Ch3 §3.7.3), DELETE `/users/me` and chat sessions, heritage reject endpoint, booking *Completed* derived, recommendation reason; ERD and class diagram re-rendered. All four peer reviews are now done |
 | 2026-12-21 | Samreen peer-reviewed Chapter 2: age range and trip duration aligned with the Ch4 schema (Ch2 v1.1); Ch3 UC-04/09/13/16/20 updated; §3.8 re-checked (no change); OQ-08 raised on review moderation timing |

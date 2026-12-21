@@ -367,17 +367,17 @@ This chapter documented the information-gathering process (questionnaire, interv
 
 ## References
 
-1. Pawar et al. (2026). *AI-Based Itinerary and Route Optimization*.
-2. Murali and P. (2026). *Multi-Agent Tourism Frameworks*.
-3. Smirnov, A., et al. (2015). *Intelligent Mobile Tourist Guide for e-Tourism*.
-4. Chakraborty and Biswal (2026). *AI-Driven Smart Tourism Systems for Automated Digital Itinerary Planning*.
-5. Zhang et al. (2025). *Multi-Dimensional Perceptual Recognition of Tourist Destinations*.
-6. Layla: AI travel agent (Jeremy Jauncey, Saad Saeed), as cited in Barline (2026). *(citation to be verified, OQ-05)*
-7. Mindtrip: AI travel platform (Andy Moss, 2024). *(citation to be verified, OQ-05)*
+1. Pawar et al. (2026). *AI-Based Itinerary and Route Optimization*. *(Not found in an online search on 2026-12-21; full details must be taken from the paper used for the proposal, OQ-05.)*
+2. Murali and P. (2026). *Multi-Agent Tourism Frameworks*. *(Not found in an online search on 2026-12-21; see OQ-05.)*
+3. Smirnov, A., Kashevnik, A., Balandin, S. and Laizane, S. (2013). Intelligent Mobile Tourist Guide. In *Internet of Things, Smart Spaces, and Next Generation Networking* (ruSMART 2013), Lecture Notes in Computer Science, Springer. https://doi.org/10.1007/978-3-642-40316-3_9 *(The proposal gives 2015 and the title "Intelligent Mobile Tourist Guide for e-Tourism"; the closest published work found is this 2013 chapter by the same group. Confirm which version the team used, OQ-05.)*
+4. Chakraborty and Biswal (2026). *AI-Driven Smart Tourism Systems for Automated Digital Itinerary Planning*. *(Not found in an online search on 2026-12-21; see OQ-05.)*
+5. Zhang et al. (2025). Multi-dimensional perceptual recognition of tourist destination using deep learning model and geographic information system. *PLoS ONE*, 20(2), e0318846. https://doi.org/10.1371/journal.pone.0318846 *(verified)*
+6. Layla: AI travel agent, founded in 2023 by Jeremy Jauncey (founder of Beautiful Destinations) and Saad Saeed (co-founder of Flink), launched in November 2023. Sources: TechCrunch (29 Nov 2023), "Layla taps into AI and creator content to build a travel recommendation app"; TechCrunch (12 Feb 2024), "Travel startup Layla acquires AI itinerary-building bot". *(Verified 2026-12-21. The "Barline (2026)" source cited in the proposal could not be found and is replaced by these articles.)*
+7. Mindtrip: AI travel platform, founded in 2023 in San Francisco; co-founder and CEO Andy Moss. Public launch announced 1 May 2024 (PR Newswire, "Mindtrip ushers in the future of travel planning with the launch of new AI-powered platform"); see also TechCrunch (7 Sep 2023), "Mindtrip AI travel agent". *(Verified 2026-12-21.)*
 8. Google Maps, TripAdvisor, Google Lens: product features as publicly available at the time of writing.
 9. IEEE Std 830-1998, *IEEE Recommended Practice for Software Requirements Specifications*.
 
-> Full bibliographic details (journal or conference, volume, pages, DOI) for references 1–5 should be completed from the original papers before final submission.
+> References 5–7 were verified on 2026-12-21. References 1, 2 and 4 could not be found online and reference 3 differs in year and title from the proposal, so their full details (journal or conference, volume, pages, DOI) must be completed from the original papers before final submission (OQ-05).
 
 ---
 
