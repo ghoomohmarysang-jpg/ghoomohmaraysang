@@ -2,11 +2,7 @@
 
 **Project:** Ghoomo Hamary Sang: AI Tourism and Travel Planning System With AI Heritage Recognition
 **Platforms:** Web (Next.js) + Mobile (React Native/Expo) · shared FastAPI backend, PostgreSQL/PostGIS, JWT auth, AI services
-<<<<<<< HEAD
 **Last updated:** 2026-12-21
-=======
-**Last updated:** 2026-12-19
->>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3
 
 Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 
@@ -17,15 +13,9 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 0 | Project Proposal (Markdown + platform addendum; source docx updated) | Team | ✅ | `docs/project-structure`, `docs/source-files` |
 | 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` / `docs/chapter1-iqra-kiran-parts` |
 | 2 | Chapter 2: Software Requirement Specification | Atiqa | ⏳ | – |
-<<<<<<< HEAD
 | 3 | Chapter 3: Analysis | Samreen | ✅ (awaiting peer review by Mariyam) | `docs/chapter3-samreen` |
-| 4 | Chapter 4: Design | Mariyam | ⏳ | – |
-| 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch3: run `python tools/build_docx.py`) | `tools/docx-build` |
-=======
-| 3 | Chapter 3: Analysis | Samreen | ⏳ | – |
-| 4 | Chapter 4: Design | Mariyam | ⏳ | – |
-| 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 | `tools/docx-build` |
->>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3
+| 4 | Chapter 4: Design | Mariyam | ✅ drafted (awaiting review; UC column to map against Ch3) | `docs/chapter4-mariyam` |
+| 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch3 + Ch4: run `python tools/build_docx.py`) | `tools/docx-build` |
 
 ## Foundation
 | Item | Status |
@@ -33,9 +23,9 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | Documentation folder structure | ✅ |
 | Requirements & ID registry (OBJ, ACT, MOD, FR/NFR baseline) | ✅ |
 | Platform matrix (web vs mobile) | ✅ |
-| Technical decisions log (TD-01..12) | ✅ |
+| Technical decisions log (TD-01..19) | ✅ |
 | Glossary | ✅ |
-| Open questions log (OQ-01..06) | ✅ |
+| Open questions log (OQ-01..07) | ✅ |
 | Work distribution + 4 student checklists | ✅ |
 | Tools: render_diagrams / check_consistency / build_docx | ✅ |
 | All branches pushed to GitHub | ✅ |
@@ -49,7 +39,6 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | Peer review by Atiqa | ⏳ |
 | Real survey/interview results | 👥 OQ-03 |
 
-<<<<<<< HEAD
 ## Chapter 3: Samreen
 | Section | Status |
 |---|---|
@@ -60,28 +49,37 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 3.6 Domain model (21 conceptual classes) | ✅ |
 | 3.7 State diagrams (Trip, BookingRecord, HeritageInfo) | ✅ |
 | 3.8 Traceability FR → UC (48/48) | ✅ |
-| Confirm TD-13 (guest AI access), answer OQ-07 (second-admin verification) | 👥 |
+| Confirm TD-19 (guest AI access; was TD-13 before merge with Ch4), answer OQ-07 (second-admin verification) | 👥 |
 | Re-check §3.8 against final Chapter 2 | ⏳ |
 | Peer review by Mariyam | ⏳ |
 
-## Chapter 2: Atiqa · Chapter 4: Mariyam
+## Chapter 4: Mariyam
+| Section | Status |
+|---|---|
+| 4.1 Architecture · 4.2 Components/monorepo (TD-03 accepted) · 4.3 Deployment | ✅ |
+| 4.4 Domain + service class diagrams · 4.5 Four design sequence diagrams | ✅ |
+| 4.6 ERD, data dictionary, `schema.sql` (26 tables); registry §8 finalized | ✅ |
+| 4.7 REST API (42 endpoints) · 4.8 AI/algorithm design · 4.9 Security (TD-05 accepted) | ✅ |
+| 4.10 Web site map, mobile navigation map, 8 low-fidelity wireframes | ✅ |
+| 4.11 Traceability (modules/NFR → design) | ✅ |
+| Peer review by Iqra Kiran | ⏳ |
+| UC column against Chapter 3 (now merged) | ⏳ |
+| Weather/routing approval | 👥 OQ-04 (TD-13 proposed) |
+| Rebuild DOCX with Ch4 | ⏳ (run `python tools/build_docx.py`; Python was not available on the drafting machine) |
+
+## Chapter 2: Atiqa
 Pending. Scheduled for later rounds. See the checklists in `docs/team/`.
 
 ## Git branches
-**All branches are merged into `main`:** `docs/source-files` and `docs/update-progress` (PR #1, PR #2; the latter contains `docs/project-structure`, Chapter 1 and the tools), `docs/chapter1-iqra-kiran-parts` (merged by Iqra Kiran, no file changes), and the Chapter 3 branches below.
+**All branches are merged into `main`:** `docs/source-files` and `docs/update-progress` (PR #1, PR #2; the latter contains `docs/project-structure`, Chapter 1 and the tools), `docs/chapter1-iqra-kiran-parts` (merged by Iqra Kiran, no file changes), and the Chapter 3 and Chapter 4 branches below.
 
 | Branch | Built from | Contents | Status |
 |---|---|---|---|
-| `docs/chapter3-samreen` | `main` | Chapter 3 in 5 commits (diagrams, 3.0–3.3, 3.4–3.5, 3.6–3.7, 3.8) + registry §7, TD-13, OQ-07 | Merged into `main` |
+| `docs/chapter3-samreen` | `main` | Chapter 3 in 5 commits (diagrams, 3.0–3.3, 3.4–3.5, 3.6–3.7, 3.8) + registry §7, TD-19 (first numbered TD-13), OQ-07 | Merged into `main` |
 | `docs/update-progress-ch3` | `docs/chapter3-samreen` | This tracker, Samreen's checklist, progress report 02 | Merged into `main` |
+| `docs/chapter4-mariyam` | `main` | Chapter 4 in 6 commits: diagrams, 4.1–4.3, 4.4–4.5, 4.6 + schema, 4.7–4.9, 4.10–4.12 + tracker | Merged into `main` |
 
 ### Earlier branches
-=======
-## Chapter 2: Atiqa · Chapter 3: Samreen · Chapter 4: Mariyam
-Pending. Scheduled for later rounds. See the checklists in `docs/team/`.
-
-## Git branches (all pushed to `origin`, none merged into `main` yet)
->>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3
 
 | Branch | Built from | Contents | Status |
 |---|---|---|---|
@@ -97,19 +95,14 @@ Pending. Scheduled for later rounds. See the checklists in `docs/team/`.
 **Naming for next rounds:** `docs/chapter2-atiqa`, `docs/chapter3-samreen`, `docs/chapter4-mariyam`, each built from the latest merged state.
 
 ## Open questions needing your input
-<<<<<<< HEAD
 See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-03 survey results, OQ-04 weather/routing API, OQ-05 citations, OQ-06 title-page details, OQ-07 second-admin heritage verification).
-=======
-See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-03 survey results, OQ-04 weather/routing API, OQ-05 citations, OQ-06 title-page details).
->>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3
 
 ## Change log
 | Date | Change |
 |---|---|
-<<<<<<< HEAD
-| 2026-12-21 | Chapter 3 (Samreen) drafted: 34 use cases, 23 diagrams, FR → UC 48/48; TD-13 and OQ-07 added; consistency check 0 errors. See docs/progress/progress-report-02.md |
-=======
->>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3
+| 2026-12-21 | Merged Chapter 4 into `main` with Chapter 3; removed conflict markers committed by the "docs update" merge; Ch3's guest-AI decision renumbered TD-13 → TD-19 (Ch4 had also used TD-13) |
+| 2026-12-21 | Chapter 4 drafted by Mariyam: 12 diagrams, schema.sql (26 tables), 42 endpoints, AI/security/UI design; registry §8 finalized; TD-03/TD-05 accepted; TD-13..18 added |
+| 2026-12-21 | Chapter 3 (Samreen) drafted: 34 use cases, 23 diagrams, FR → UC 48/48; TD-13 (now TD-19) and OQ-07 added; consistency check 0 errors. See docs/progress/progress-report-02.md |
 | 2026-12-19 | Added a branch map and merge order; recorded the Chapter 1 parts branch, the source-files commit and the push to GitHub |
 | 2026-12-19 | Re-rendered Chapter 1 diagrams (output identical to the committed images) |
 | 2026-12-19 | Committed Chapter 1 again in 7 parts on `docs/chapter1-iqra-kiran-parts`; committed the updated proposal docx + Deliverable-I image on `docs/source-files`; pushed all branches |

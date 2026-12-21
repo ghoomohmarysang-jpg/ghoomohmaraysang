@@ -5,10 +5,7 @@
 | OQ-01 | The Deliverable-I sheet says the SRS should follow a "Sample Attached". Can the team add the university's SRS sample to the repo so Chapter 2 can be remapped to it? (IEEE 830 is used until then, TD-10.) | Ch2 | Atiqa / Supervisor | Open |
 | OQ-02 | Which cities/destinations, and which **landmarks for the AI Camera** (suggested 15–25), are in scope for the first release? | Ch1 §1.9, Ch2, Ch4 dataset | Whole team | Open |
 | OQ-03 | **Survey and interview results:** Chapter 1 includes the questionnaire and interview guide, but real responses must be collected by the team. No results have been invented. Please run the survey (target ≥ 30 respondents) and fill in Appendix 1-C. | Ch1 §1.4 and Appendix | Iqra Kiran | Open |
-| OQ-04 | Which weather API (e.g. Open-Meteo, free, no key) and which routing service (e.g. OSRM public demo / self-hosted) are acceptable to the supervisor? | Ch2 interfaces, Ch4 | Mariyam | Open |
+| OQ-04 | Which weather API (e.g. Open-Meteo, free, no key) and which routing service (e.g. OSRM public demo / self-hosted) are acceptable to the supervisor? **Ch4 proposes Open-Meteo + OSRM (TD-13); supervisor approval still needed.** | Ch2 interfaces, Ch4 | Mariyam | Open (proposal made) |
 | OQ-05 | The citation details in the proposal for Layla ("Barline 2026") and Mindtrip ("Andy Moss, 2024") should be checked against the original sources before final submission. | Ch1 §1.5 references | Iqra Kiran | Open |
 | OQ-06 | Supervisor name, university/department name and session year for the title page. | DOCX title page | Team | Open |
-<<<<<<< HEAD
 | OQ-07 | Heritage verification: may the admin who wrote a heritage record also verify it, or must a **second admin** verify it (four-eyes check)? Chapter 3 models one Admin role and leaves this open (UC-30, HeritageInfo state diagram). | Ch3 §3.3, §3.7; Ch4 RBAC | Samreen / Mariyam / Supervisor | Open |
-=======
->>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3

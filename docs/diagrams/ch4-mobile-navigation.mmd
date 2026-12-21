@@ -1,0 +1,24 @@
+flowchart TB
+    SPL["Splash / language choice (first run)"] --> AUTHS["Auth stack<br/>Welcome · Login · Register · Forgot password<br/>(skip = continue as guest)"]
+    AUTHS --> TABS
+    subgraph TABS["Bottom tab navigator"]
+        direction LR
+        T1["Home"]
+        T2["Explore"]
+        T3["AI Camera<br/>(centre button)"]
+        T4["Trips"]
+        T5["Profile"]
+    end
+    T1 --> H1["Recommendations carousel · weather card · quick actions"]
+    T1 --> CHAT["Chat screen"]
+    T1 --> SAFE["Safety screen<br/>one-tap call"]
+    T2 --> E1["Search + filter chips"] --> E2["Place detail<br/>gallery · map · reviews · video"]
+    T2 --> E3["Nearby map (GPS)"]
+    T2 --> E4["Services list<br/>call / open in maps"]
+    T3 --> C1["Camera view<br/>capture · gallery picker"] --> C2["Result card"] --> E2
+    T4 --> TR1["My Trips"] --> TR2["New trip wizard"]
+    TR1 --> TR3["Trip detail<br/>day tabs · route map"]
+    TR3 --> TR4["Budget<br/>progress bars · + Add expense"]
+    T5 --> P1["Profile · interests"]
+    T5 --> P2["Favorites · Bookings · Chat history"]
+    T5 --> P3["Settings<br/>EN / UR · logout"]

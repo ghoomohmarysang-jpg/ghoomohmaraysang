@@ -40,7 +40,7 @@ This chapter analyzes the functional requirements and describes **what** the sys
 | ACT-5 Weather Service | Supporting, external system | Supplies weather data | – |
 | ACT-6 AI Services | Supporting, internal subsystem | Landmark recognition, chatbot answers (RAG), recommendations | – |
 
-The **Registered User is a specialization of the Guest**: a registered user can do everything a guest can, plus the personal features. Guest access follows TD-12 and TD-13: planning, budgets, favorites, writing reviews, booking records and any saved history need an account.
+The **Registered User is a specialization of the Guest**: a registered user can do everything a guest can, plus the personal features. Guest access follows TD-12 and TD-19: planning, budgets, favorites, writing reviews, booking records and any saved history need an account.
 
 ### 3.1.2 Use case list
 
@@ -115,7 +115,7 @@ Generating an itinerary (UC-09) always *includes* the budget estimate (UC-12), b
 
 ![Figure 3.5: Use case diagram: AI Camera and chatbot](../diagrams/rendered/ch3-uc-ai.png)
 
-UC-18 includes capturing or uploading the photo. When the landmark is recognized, the user may continue to the place details (UC-07 extends UC-18). Guests can use the AI Camera and the chatbot, but only registered users get a saved chat history (UC-20) (TD-13).
+UC-18 includes capturing or uploading the photo. When the landmark is recognized, the user may continue to the place details (UC-07 extends UC-18). Guests can use the AI Camera and the chatbot, but only registered users get a saved chat history (UC-20) (TD-19).
 
 ### 3.2.5 Administration (MOD-12, web only)
 
@@ -581,7 +581,7 @@ The domain model is a **conceptual** class diagram. It shows the real-world conc
 - An `ItineraryItem` **visits** a `Place` or **uses** a `Service` (for example a restaurant stop).
 - A `Place` belongs to one `Category`, **shows** many `PlaceImage`s and is **described by** at most one `HeritageInfo`. A place that is a supported landmark has `LandmarkReferenceImage`s.
 - A `Review` is **about** either a `Place` or a `Service`. A `BookingRecord` is **for** a `Service` or a `TourPackage`, and may be **part of** a `Trip`.
-- A `ChatSession` and a `RecognitionLog` may belong to a `User` (0..1), because guests can use the chatbot and the AI Camera (TD-13). Guest chat sessions are not kept after the conversation ends.
+- A `ChatSession` and a `RecognitionLog` may belong to a `User` (0..1), because guests can use the chatbot and the AI Camera (TD-19). Guest chat sessions are not kept after the conversation ends.
 
 ### 3.6.3 Analysis notes for Chapter 4
 
@@ -736,7 +736,7 @@ Every one of the 48 functional requirements is realized by at least one use case
 
 ## 3.9 Summary
 
-This chapter analyzed the 48 functional requirements of Ghoomo Hamary Sang with object-oriented UML models. It defined **34 use cases** for three human actors (Guest, Registered User and Admin) and three supporting systems, drew a whole-system use case diagram and five detailed diagrams, and described the ten key goals in the fully dressed format and the rest in the brief format. **Six activity diagrams** and **seven system sequence diagrams** describe the main flows, including where the web and mobile clients differ. The **domain model** identifies 21 conceptual classes, and **three state diagrams** define the life cycles of Trip, BookingRecord and HeritageInfo. The traceability matrix shows that every functional requirement is covered by at least one use case. The use cases, system operations, domain classes and state models are handed over to Chapter 4 (Design). Two items are recorded for the team: TD-13 (guest use of the AI features) and OQ-07 (second-admin verification).
+This chapter analyzed the 48 functional requirements of Ghoomo Hamary Sang with object-oriented UML models. It defined **34 use cases** for three human actors (Guest, Registered User and Admin) and three supporting systems, drew a whole-system use case diagram and five detailed diagrams, and described the ten key goals in the fully dressed format and the rest in the brief format. **Six activity diagrams** and **seven system sequence diagrams** describe the main flows, including where the web and mobile clients differ. The **domain model** identifies 21 conceptual classes, and **three state diagrams** define the life cycles of Trip, BookingRecord and HeritageInfo. The traceability matrix shows that every functional requirement is covered by at least one use case. The use cases, system operations, domain classes and state models are handed over to Chapter 4 (Design). Two items are recorded for the team: TD-19 (guest use of the AI features) and OQ-07 (second-admin verification).
 
 ---
 

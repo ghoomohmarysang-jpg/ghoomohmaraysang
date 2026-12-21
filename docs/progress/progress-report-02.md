@@ -10,7 +10,7 @@
 | Chapter 3 sections 3.4–3.5: activity diagrams with web vs mobile notes, SSDs, system operations list | `docs/chapter3-samreen` | ✅ |
 | Chapter 3 sections 3.6–3.7: domain model (21 classes), state diagrams for Trip, BookingRecord, HeritageInfo | `docs/chapter3-samreen` | ✅ |
 | Chapter 3 section 3.8: FR → UC traceability (48/48), UC → actor/module matrix, NFR reflection, summary | `docs/chapter3-samreen` | ✅ |
-| Registry §7 (UC IDs), TD-13 (guest use of AI Camera/chatbot), OQ-07 (second-admin verification) | `docs/chapter3-samreen` | ✅ |
+| Registry §7 (UC IDs), TD-19 (guest use of AI Camera/chatbot), OQ-07 (second-admin verification) | `docs/chapter3-samreen` | ✅ |
 | Tracker, checklist and this report | `docs/update-progress-ch3` | ✅ |
 
 ## Verification
@@ -19,13 +19,13 @@
 - **Not done this round:** `tools/build_docx.py` was not run, because Python and python-docx are not installed on this machine. The tool and the checker were run as equivalent Node.js ports of the same logic. Run `python tools/build_docx.py` on a machine with Python to regenerate `output/Deliverable-I_Ghoomo_Hamary_Sang.docx` with Chapter 3 included.
 
 ## Decisions and questions raised
-- **TD-13 (Proposed):** guests may use the AI Camera and the chatbot, but nothing is saved for them.
+- **TD-19 (Proposed):** guests may use the AI Camera and the chatbot, but nothing is saved for them.
 - **OQ-07 (Open):** must a second admin verify a heritage record written by another admin?
 
 ## Team actions required
 1. **Mariyam:** peer-review Chapter 3 (domain classes and flows must be designable; nothing missing for the ERD/API).
 2. **Atiqa:** when Chapter 2 is written, tell Samreen about any FR change, so §3.8 and registry §7 can be updated.
-3. **Team / supervisor:** confirm TD-13 and answer OQ-07.
+3. **Team / supervisor:** confirm TD-19 and answer OQ-07.
 4. Earlier items still open: OQ-01 to OQ-06.
 
 ## Next round
