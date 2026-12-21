@@ -610,3 +610,214 @@ Implementation: a FastAPI dependency `require_role("admin")` protects every `/ad
 
 ---
 
+## 4.10 User Interface Design
+
+### 4.10.1 UI principles
+
+| Principle | Web Application | Mobile Application |
+|---|---|---|
+| Layout | Responsive grid (Tailwind breakpoints); planning screens use a two-pane layout (list + map) on wide screens | Single column; bottom tab bar; thumb-reachable primary buttons (NFR-03) |
+| Language | EN/UR toggle in the header; `dir="rtl"` on `<html>` for Urdu; Noto Nastaliq Urdu font | EN/UR in Settings and on first launch; `I18nManager.forceRTL` for Urdu; same font |
+| Shared look | Colours, spacing and type scale from `packages/ui-tokens` | Same tokens |
+| Accessibility | WCAG 2.1 AA contrast; keyboard navigation; alt text on images | Minimum 44 × 44 pt touch targets; screen-reader labels; dynamic font size |
+| Feedback | Skeleton loaders; toasts; inline form errors | Same, plus haptic feedback on capture and on the overspend alert |
+| Offline (mobile) | – | Saved trips and safety numbers cached on the device so they are visible without signal |
+
+### 4.10.2 Web site map
+
+![Figure 4.11: Web application site map, including the Admin console](../diagrams/rendered/ch4-web-sitemap.png)
+
+### 4.10.3 Mobile navigation map
+
+![Figure 4.12: Mobile application navigation map](../diagrams/rendered/ch4-mobile-navigation.png)
+
+The AI Camera sits in the centre of the tab bar because it is the feature used most on-site (platform matrix, MOD-07).
+
+### 4.10.4 Low-fidelity wireframes
+
+The wireframes show layout and content only; colours and final visuals come later in development.
+
+**W-1 Web: Home page (FR-02-01, FR-09-02, FR-11-03)**
+
+```
++----------------------------------------------------------------------------+
+| [Logo] Ghoomo Hamary Sang   Destinations  Map  AI Camera  Chat   EN|UR [Login]|
++----------------------------------------------------------------------------+
+|                  Plan your trip. Know every landmark.                      |
+|        [ Search places, cities, food ...                  ] [Search]       |
+|        [ Plan a new trip ]   [ Identify a landmark ]                       |
++----------------------------------------------------------------------------+
+| Recommended for you                                              See all > |
+| +----------+ +----------+ +----------+ +----------+                        |
+| | [image]  | | [image]  | | [image]  | | [image]  |                        |
+| | Name     | | Name     | | Name     | | Name     |                        |
+| | ★4.6 Rs0 | | ★4.2 Rs50| | ★4.8 Rs.. | | ★4.1 ... |                        |
+| +----------+ +----------+ +----------+ +----------+                        |
+| Popular destinations                 | Weather: Lahore 24°C ☀  | Safety >   |
++----------------------------------------------------------------------------+
+```
+
+**W-2 Web: Trip detail with itinerary and map (FR-03-02, FR-03-03, FR-06-03, FR-04-01)**
+
+```
++----------------------------------------------------------------------------+
+| < My Trips   Lahore weekend · 12–13 Mar · 2 travellers      [Edit] [Delete]|
++-------------------------------+--------------------------------------------+
+| [Day 1] [Day 2]               |                                            |
+| 09:00 ≡ Badshahi Mosque  Rs 0 |            [ interactive map ]             |
+| 10:30 ≡ Lahore Fort    Rs 1000|        1 ●──────● 2                        |
+| 13:00 ≡ Lunch: Food St. Rs 2k |                  \                         |
+| 15:00 ≡ Shalimar Gardens Rs 50|                   ● 3 ── ● 4               |
+| [+ Add stop]   (drag ≡ to reorder)                                         |
++-------------------------------+--------------------------------------------+
+| Budget: Rs 40,000   Estimated: Rs 36,400   [■■■■■■■■■□] 91%  [Budget >]    |
+| Transport 8,000 · Stay 12,000 · Food 9,600 · Activities 6,800              |
++----------------------------------------------------------------------------+
+```
+
+**W-3 Web: AI Camera result (FR-07-01..05)**
+
+```
++----------------------------------------------------------------------------+
+| AI Camera                                                                  |
+| +---------------------------+   Badshahi Mosque            Confidence 93% |
+| |                           |   Lahore, Punjab · 1671–1673 (Mughal era)    |
+| |   [uploaded photo]        |   History: ......................          |
+| |                           |   Significance: .................          |
+| +---------------------------+   Key facts: • ...  • ...                  |
+| [Upload image] [Use webcam]     Sources: ...                              |
+| [ ] Help improve recognition     [Open place page]  [Show on map]          |
++----------------------------------------------------------------------------+
+```
+
+**W-4 Web: Admin console, heritage verification (FR-12-02, FR-12-06)**
+
+```
++-------------+--------------------------------------------------------------+
+| ADMIN       | Heritage records                       [+ New]  [Rebuild index]|
+| Dashboard   | Search [..........]  Status [Unverified ▼]                   |
+| Destinations| +--------------------+-----------+----------+-------+-------+ |
+| Places      | | Landmark           | Label     | Images   | Status| Action| |
+| Heritage  < | | Badshahi Mosque    | badshahi_ | 182      | ✔     | Edit  | |
+| Services    | | Lahore Fort        | lahore_fo | 164      | ✖     |Verify | |
+| Packages    | | Faisal Mosque      | faisal_mo | 97 (low) | ✖     | Edit  | |
+| Reviews     | +--------------------+-----------+----------+-------+-------+ |
+| Users       |                                     < 1 2 3 >                |
++-------------+--------------------------------------------------------------+
+```
+
+**M-1 Mobile: Home (FR-09-02, FR-11-01, FR-11-02)**
+
+```
++------------------------+
+| Salaam!          EN|UR |
+| [ Search ...        🔍]|
+| Lahore 24°C ☀  Safety >|
+| For you                |
+| [img][img][img] →      |
+| Quick actions          |
+| [Plan trip][Chat][SOS] |
+| Your next trip         |
+| Lahore weekend · 12 Mar|
++------------------------+
+| ⌂  🔍  (📷)  🧳  👤    |
++------------------------+
+```
+
+**M-2 Mobile: AI Camera and result card (FR-07-01..05)**
+
+```
++------------------------+     +------------------------+
+|  ✕            ⚡ flash |     | [photo thumbnail]      |
+|                        |     | Badshahi Mosque   93%  |
+|   [ camera preview ]   |     | Lahore · 1671–1673     |
+|    ┌──────────────┐    |     | History ............   |
+|    │ frame the    │    |     | Significance .......   |
+|    │ landmark     │    |     | Key facts • ... • ...  |
+|    └──────────────┘    |     | [Open place] [Map]     |
+| [Gallery]  ( ◉ )       |     | [Try another photo]    |
++------------------------+     +------------------------+
+```
+
+**M-3 Mobile: Trip detail with day tabs (FR-03-02, FR-03-03, FR-06-03)**
+
+```
++------------------------+
+| < Lahore weekend    ⋮  |
+| [Day 1] [Day 2]        |
+| [   route map      ]   |
+| 09:00 Badshahi Mosque  |
+| 10:30 Lahore Fort      |
+| 13:00 Food Street      |
+| (long-press to reorder)|
+| Budget 91% [■■■■■■■■□] |
+| [ + Add expense ]      |
++------------------------+
+```
+
+**M-4 Mobile: Budget and add-expense sheet (FR-04-02, FR-04-03)**
+
+```
++------------------------+
+| < Budget               |
+| Rs 36,400 of 40,000    |
+| [■■■■■■■■■□] 91%       |
+| ⚠ You have used 91% of |
+|   your budget          |
+| Transport  ■■■■□ 8,000 |
+| Stay       ■■■■■ 12,000|
+| Food       ■■■□□ 9,600 |
+| Activities ■■□□□ 6,800 |
+| +--------------------+ |
+| | Add expense        | |
+| | Amount [ Rs ____ ] | |
+| | Category [Food ▼]  | |
+| | [ Save ]           | |
+| +--------------------+ |
++------------------------+
+```
+
+---
+
+## 4.11 Requirements Traceability (Design)
+
+**Table 4.14: Modules → design elements**
+
+| Module | Main classes / tables | Endpoints (Table 4.12) | Screens (web / mobile) | NFRs addressed |
+|---|---|---|---|---|
+| MOD-01 | `User`, `RefreshToken`, `PasswordResetToken`, `UserInterest` · `AuthService` | 1–7 | /login, /register, /profile · Auth stack, Profile | NFR-02, NFR-04 |
+| MOD-02 | `Destination`, `Place`, `PlaceImage`, `Category`, `Favorite` · `PlaceService` | 8–13 | /places, /places/:id · Explore, Place detail | NFR-01, NFR-03 |
+| MOD-03 | `Trip`, `TripInterest`, `ItineraryItem` · `TripService`, `ItineraryPlanner` | 16–21 | W-2 · M-3 | NFR-01, NFR-03 |
+| MOD-04 | `Budget`, `Expense`, `TransportFare` · `BudgetService` | 23–27 | /trips/:id/budget · M-4 | NFR-01 |
+| MOD-05 | `Service`, `TourPackage` | 14, 15 | /services · Services list | NFR-03 |
+| MOD-06 | PostGIS queries · `RoutingClient` | 12, 21, 22 | /map · Nearby map | NFR-01, NFR-11 |
+| MOD-07 | `HeritageInfo`, `LandmarkReferenceImage`, `RecognitionLog` · `RecognitionService`, `LandmarkClassifier` | 28 | W-3 · M-2 | NFR-01, NFR-05, NFR-10 |
+| MOD-08 | `ChatSession`, `ChatMessage` · `ChatService`, `ChatbotAgent`, `Retriever` | 29, 30 | /chat · Chat screen | NFR-01, NFR-04, NFR-05 |
+| MOD-09 | `Recommender` | 19, 31 | W-1 · M-1 | NFR-01 |
+| MOD-10 | `GuideVideo`, `Review`, `BookingRecord` | 32–34 | Place page, /bookings · Place detail, My Bookings | NFR-03 |
+| MOD-11 | `SafetyInfo` · `WeatherClient` · i18n | 35, 36, `Accept-Language` | /safety, header toggle · Safety, Settings | NFR-04, NFR-06 |
+| MOD-12 | All content tables · `AdminService` | 37–42 | W-4 (Admin console only) | NFR-02, NFR-05 |
+
+**Table 4.15: NFR → design decisions**
+
+| NFR | Design decision (section) |
+|---|---|
+| NFR-01 Performance | Redis cache, GiST/trigram indexes, AI in a separate service, client-side image resize, chat answer cache (§4.3, §4.6.4, §4.8) |
+| NFR-02 Security | Argon2id, RS256 JWT + refresh rotation, RBAC, HTTPS, CSRF, rate limits (§4.9) |
+| NFR-03 Usability | Wizard flows, two-pane web planner, bottom tabs on mobile, wireframes W-1..4 / M-1..4 (§4.10) |
+| NFR-04 Localization | `_en`/`_ur` columns, `Accept-Language`, RTL layout on both clients, multilingual embeddings (§4.6, §4.7, §4.8.2, §4.10) |
+| NFR-05 Reliability of information | `is_verified` gate for heritage, RAG grounding check, confidence + margin threshold (§4.5.1, §4.8) |
+| NFR-06 Availability | Health checks, restart policy, graceful 503s, cached weather/routes (§4.3, §4.9.3) |
+| NFR-07 Scalability | Stateless API replicas, Redis, internal AI service that can move to its own machine (§4.1, §4.3) |
+| NFR-08 Compatibility | Next.js for modern browsers; Expo targets Android 10+ / iOS 15+ (§4.3) |
+| NFR-09 Maintainability | Monorepo, layered API, OpenAPI-generated shared types and client (§4.2, §4.7) |
+| NFR-10 Privacy | In-memory photo processing, consent flag, EXIF stripping, account deletion cascade (§4.9.3) |
+| NFR-11 Cost | Open-source models and libraries, OSM/OSRM/Open-Meteo, one VM (§4.3, TD-13) |
+
+---
+
+## 4.12 Summary
+
+This chapter designed the complete system for both platforms. A **layered client–server architecture** connects the Next.js web application, the web-only Admin console and the Expo mobile application to one **stateless FastAPI backend**, with AI work isolated in an internal service. The **monorepo** (now accepted, TD-03) shares types and the API client between the two clients. The **class design** defines 26 entities and the service classes that implement them. Four **design sequence diagrams** detail the AI Camera, the RAG chatbot, itinerary-and-budget generation and token refresh. The **database** design (ERD, data dictionary and `schema.sql`) finalizes the entity names in the registry. **42 REST endpoints** cover all 48 functional requirements. The **AI design** specifies the recognition model and its confidence rule, the grounded RAG pipeline and the budget-constrained itinerary algorithm. The **security design** covers authentication, RBAC and data protection. The **UI design** provides a web site map, a mobile navigation map and eight low-fidelity wireframes.
+
+**Open items:** the landmark list and dataset size depend on OQ-02; the weather and routing choices (TD-13) await supervisor approval (OQ-04); a use-case column will be added to Tables 4.12 and 4.14 when Chapter 3 is available.
