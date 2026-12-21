@@ -1,7 +1,7 @@
 # Student 3: Samreen · Chapter 3: Analysis (Object-Oriented UML)
 
-**File:** `docs/03-chapter3-analysis/chapter3.md` · **Branch:** `docs/chapter3-samreen` · **Status:** ✅ Complete and peer-reviewed (re-check §3.8 when Ch2 is final)
-**Input:** Final FR list from Ch2, actors ACT-1..6. *Ch2 was not finalized yet, so the registry FR baseline (48 FRs) was used; re-check §3.8 when Ch2 is final.*
+**File:** `docs/03-chapter3-analysis/chapter3.md` · **Branch:** `docs/chapter3-samreen` · **Status:** ✅ Complete and peer-reviewed; §3.8 re-checked against the final Ch2 (2026-12-21)
+**Input:** Final FR list from Ch2, actors ACT-1..6. *Written from the registry FR baseline (48 FRs); re-checked against the final Ch2 on 2026-12-21, no mapping changed.*
 
 ## Task checklist
 - [x] 3.1 Use case diagram, whole system (web + mobile + admin console)
@@ -14,4 +14,4 @@
 - [x] 3.8 Traceability matrix FR → UC; UC IDs added to the registry §7 (UC-01..UC-34, 48/48 FRs covered)
 - [x] Peer review by Mariyam (done 2026-12-21)
 - [x] Team decisions: TD-19 (guest AI access) accepted; OQ-07 answered: a second admin must verify heritage records (TD-20). UC-30, §3.7.3, the heritage activity/SSD/state diagrams and the system operations updated
-- [ ] My own review duty: Ch2 (Atiqa) is written (2026-12-21): check every FR is realizable as a use case and the actors match; re-check §3.8 against Ch2 §2.6.4
+- [x] My own review duty: Ch2 (Atiqa): done 2026-12-21, accepted with two fixes and OQ-08 raised (`docs/progress/peer-review-ch2-samreen.md`); §3.8 re-checked, UC-04/09/13/16/20 updated

@@ -12,7 +12,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 |---|---|---|---|---|
 | 0 | Project Proposal (Markdown + platform addendum; source docx updated) | Team | ✅ | `docs/project-structure`, `docs/source-files` |
 | 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` / `docs/chapter1-iqra-kiran-parts` |
-| 2 | Chapter 2: Software Requirement Specification | Atiqa | ✅ complete (awaiting peer review by Samreen; OQ-01 remap if the sample arrives) | `docs/chapter2-atiqa` |
+| 2 | Chapter 2: Software Requirement Specification | Atiqa | ✅ complete, peer-reviewed by Samreen (OQ-01 remap if the sample arrives; OQ-08 open) | `docs/chapter2-atiqa`, `docs/chapter2-review-samreen` |
 | 3 | Chapter 3: Analysis | Samreen | ✅ complete, peer-reviewed by Mariyam (re-check §3.8 when Ch2 is final) | `docs/chapter3-samreen` |
 | 4 | Chapter 4: Design | Mariyam | ✅ drafted, traced to Ch3 use cases (awaiting peer review by Iqra Kiran) | `docs/chapter4-mariyam` |
 | 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch2, Ch3 + Ch4: run `python tools/build_docx.py`) | `tools/docx-build` |
@@ -50,7 +50,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 3.7 State diagrams (Trip, BookingRecord, HeritageInfo) | ✅ |
 | 3.8 Traceability FR → UC (48/48) | ✅ |
 | TD-19 (guest AI access; was TD-13 before merge with Ch4) accepted · OQ-07 answered: second admin verifies (TD-20) | ✅ |
-| Re-check §3.8 against final Chapter 2 | ⏳ (Ch2 is final; no FR ID changed, details to check in Ch2 §2.6.4) |
+| Re-check §3.8 against final Chapter 2 | ✅ no mapping changed; UC-04/09/13/16/20 updated with Ch2 details |
 | Peer review by Mariyam | ✅ |
 
 ## Chapter 4: Mariyam
@@ -78,7 +78,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 2.6 Traceability OBJ → FR, enabling FRs, NFR → OBJ, changes vs baseline · 2.7 summary | ✅ |
 | Registry §5–§6 final (no ID/priority/platform change; NFR fit criteria) | ✅ |
 | Peer review of Ch1 (Atiqa’s duty) | ✅ |
-| Peer review by Samreen | ⏳ |
+| Peer review by Samreen | ✅ two fixes (age range, trip duration); OQ-08 raised (review moderation) |
 | Remap to the university SRS sample | 👥 OQ-01 (sample not provided) |
 
 ## Git branches
@@ -90,6 +90,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | `docs/update-progress-ch3` | `docs/chapter3-samreen` | This tracker, Samreen's checklist, progress report 02 | Merged into `main` |
 | `docs/chapter4-mariyam` | `main` | Chapter 4 in 6 commits: diagrams, 4.1–4.3, 4.4–4.5, 4.6 + schema, 4.7–4.9, 4.10–4.12 + tracker | Merged into `main` |
 | `docs/chapter2-atiqa` | `main` | Chapter 2 in 5 commits (context diagram, 2.1–2.2, 2.3, 2.4–2.5, 2.6 + registry) + Ch1 peer review + trackers | Merged into `main` |
+| `docs/chapter2-review-samreen` | `main` | Samreen’s Ch2 peer review: Ch2 v1.1 fixes, Ch3 use case updates, OQ-08, review record, trackers | Merged into `main` |
 
 ### Earlier branches
 
@@ -107,11 +108,12 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 **Naming for next rounds:** `docs/chapter2-atiqa`, `docs/chapter3-samreen`, `docs/chapter4-mariyam`, each built from the latest merged state.
 
 ## Open questions needing your input
-See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-03 survey results, OQ-04 weather/routing API, OQ-05 citations, OQ-06 title-page details). OQ-07 is answered (TD-20).
+See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-03 survey results, OQ-04 weather/routing API, OQ-05 citations, OQ-06 title-page details, OQ-08 review moderation timing). OQ-07 is answered (TD-20).
 
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Samreen peer-reviewed Chapter 2: age range and trip duration aligned with the Ch4 schema (Ch2 v1.1); Ch3 UC-04/09/13/16/20 updated; §3.8 re-checked (no change); OQ-08 raised on review moderation timing |
 | 2026-12-21 | Chapter 2 (Atiqa) complete: SRS §2.1–2.7, context diagram, 48 FRs as shall-statements, NFR fit criteria, OBJ → FR traceability; registry §5–§6 final (no ID changes); Atiqa’s peer review of Chapter 1 done (3 small fixes). See docs/progress/progress-report-03.md |
 | 2026-12-21 | Chapter 4: added a UC (Ch3) column to Table 4.12 (42 endpoints) and Table 4.14 (12 modules), covering all 34 use cases; updated the §4.1 input-status note and the §4.12 open items |
 | 2026-12-21 | Chapter 3 finished: Mariyam peer review done; TD-19 accepted; OQ-07 answered with TD-20 (second admin verifies heritage records), applied to UC-30, §3.7.3, 3 Ch3 diagrams, Ch4 §4.6/§4.7/§4.9 and `schema.sql`; Ch4 rate limits now cover guests per IP |

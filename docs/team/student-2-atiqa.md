@@ -1,6 +1,6 @@
 # Student 2: Atiqa · Chapter 2: Software Requirement Specification (IEEE 830)
 
-**File:** `docs/02-chapter2-srs/chapter2.md` · **Branch:** `docs/chapter2-atiqa` · **Status:** ✅ Complete 2026-12-21 (awaiting peer review by Samreen)
+**File:** `docs/02-chapter2-srs/chapter2.md` · **Branch:** `docs/chapter2-atiqa` · **Status:** ✅ Complete and peer-reviewed 2026-12-21 (version 1.1)
 **Input:** Ch1 requirement baseline (`docs/shared/requirements-registry.md` §4–§6), platform matrix.
 
 ## Responsibilities
@@ -14,7 +14,7 @@ Turn the gathered baseline into a complete, verifiable SRS for **both** the web 
 - [x] 2.5 Non-functional requirements NFR-01..11 with measurable criteria
 - [x] 2.6 Traceability matrix OBJ → FR
 - [ ] Remap to the university's SRS sample if it is provided (OQ-01): *blocked, the sample is not in the repo yet; IEEE 830 is used (TD-10)*
-- [ ] Peer review by Samreen *(her task)*
+- [x] Peer review by Samreen: done 2026-12-21, two fixes applied, OQ-08 raised (`docs/progress/peer-review-ch2-samreen.md`)
 - [x] My own review duty: Ch1 (Iqra Kiran): done 2026-12-21, accepted with three small corrections (`docs/progress/peer-review-ch1-atiqa.md`)
 
 ## Expected documentation
