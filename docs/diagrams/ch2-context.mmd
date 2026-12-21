@@ -1,0 +1,34 @@
+flowchart LR
+    G(["«actor»<br/>ACT-1 Guest"])
+    U(["«actor»<br/>ACT-2 Registered User"])
+    A(["«actor»<br/>ACT-3 Admin"])
+
+    subgraph SYS["Ghoomo Hamary Sang (system boundary)"]
+        direction TB
+        WEB["Web Application<br/>Next.js · tourist pages + Admin console"]
+        MOB["Mobile Application<br/>React Native / Expo · Android 10+ / iOS 15+"]
+        API["Shared Backend<br/>FastAPI REST /api/v1 · JWT auth"]
+        AIS["ACT-6 AI Services (internal)<br/>landmark recognition · RAG chatbot · recommendations"]
+        DB[("PostgreSQL + PostGIS · Redis · FAISS<br/>verified tourism & heritage data")]
+        WEB -- HTTPS/JSON --> API
+        MOB -- HTTPS/JSON --> API
+        API --> AIS
+        API --> DB
+        AIS --> DB
+    end
+
+    MAP["«system»<br/>ACT-4 Map Service<br/>OpenStreetMap tiles · OSRM routing"]
+    WX["«system»<br/>ACT-5 Weather Service<br/>Open-Meteo (TD-13)"]
+    MAIL["«system»<br/>Email (SMTP) service<br/>password-reset links"]
+
+    G -- "browse, search, map, AI Camera,<br/>chatbot (nothing saved)" --> WEB
+    G -- "same, plus native camera & GPS" --> MOB
+    U -- "trips, budget, expenses, favorites,<br/>reviews, bookings, history" --> WEB
+    U -- "on-trip use: camera, GPS nearby,<br/>quick expense, one-tap call" --> MOB
+    A -- "content CRUD, heritage verification,<br/>moderation, knowledge index" --> WEB
+
+    WEB -. "map tiles" .-> MAP
+    MOB -. "map tiles" .-> MAP
+    API -. "routes (cached 24 h)" .-> MAP
+    API -. "weather (cached 30 min)" .-> WX
+    API -. "reset email" .-> MAIL
