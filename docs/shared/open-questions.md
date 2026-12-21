@@ -8,4 +8,7 @@
 | OQ-04 | Which weather API (e.g. Open-Meteo, free, no key) and which routing service (e.g. OSRM public demo / self-hosted) are acceptable to the supervisor? | Ch2 interfaces, Ch4 | Mariyam | Open |
 | OQ-05 | The citation details in the proposal for Layla ("Barline 2026") and Mindtrip ("Andy Moss, 2024") should be checked against the original sources before final submission. | Ch1 §1.5 references | Iqra Kiran | Open |
 | OQ-06 | Supervisor name, university/department name and session year for the title page. | DOCX title page | Team | Open |
+<<<<<<< HEAD
 | OQ-07 | Heritage verification: may the admin who wrote a heritage record also verify it, or must a **second admin** verify it (four-eyes check)? Chapter 3 models one Admin role and leaves this open (UC-30, HeritageInfo state diagram). | Ch3 §3.3, §3.7; Ch4 RBAC | Samreen / Mariyam / Supervisor | Open |
+=======
+>>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3

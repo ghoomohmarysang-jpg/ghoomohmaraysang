@@ -131,6 +131,7 @@
 | NFR-11 | Cost constraint | Only open-source tools and free-tier services; no costly commercial APIs (proposal out-of-scope) |
 
 ## 7. Use cases
+<<<<<<< HEAD
 
 > Defined by **Chapter 3 (Samreen)**. Descriptions, diagrams and the full FR → UC matrix are in `docs/03-chapter3-analysis/chapter3.md`. Platform codes as in §1.
 
@@ -172,6 +173,9 @@
 | UC-34 | Manage landmark images & refresh knowledge index | ACT-3 | A | FR-12-06 |
 
 *ACT-1 (Guest) use cases are also available to ACT-2, which specializes ACT-1.*
+=======
+*Reserved for Chapter 3 (Samreen). Define them as `UC-nn` and map each one to FR IDs.*
+>>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3
 
 ## 8. Candidate entities
 *Preliminary list from Chapter 1; Chapter 4 (Mariyam) finalizes it:* `User`, `UserInterest`, `Place`, `Category`, `HeritageInfo`, `PlaceImage`, `Favorite`, `Trip`, `ItineraryItem`, `Budget`, `Expense`, `Service` (restaurant/café/activity/rental), `TourPackage`, `BookingRecord`, `Review`, `GuideVideo`, `SafetyInfo`, `ChatSession`, `ChatMessage`, `RecognitionLog`, `LandmarkReferenceImage`.
@@ -179,5 +183,9 @@
 ## Changelog
 | Date | Change | By |
 |---|---|---|
+<<<<<<< HEAD
 | 2026-12-19 | Initial registry: OBJ, ACT, MOD, FR/NFR baseline from the proposal | Iqra Kiran / Ch1 |
 | 2026-12-21 | §7: added use cases UC-01..UC-34, each mapped to FRs (all 48 FRs covered) | Samreen / Ch3 |
+=======
+| 2026-12-19 | Initial registry: OBJ, ACT, MOD, FR/NFR baseline from the proposal | Project lead (Claude) for Iqra Kiran / Ch1 |
+>>>>>>> cfe376ed1a687f6bf0e973a1f84c3b6eaed47fe3
