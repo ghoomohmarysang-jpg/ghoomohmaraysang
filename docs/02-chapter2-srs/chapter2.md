@@ -351,3 +351,118 @@ The Admin console is not available in the mobile app (TD-04). Admin create, upda
 | MOD-11 | 3 | 2 | 1 | 0 | B |
 | MOD-12 | 6 | 3 | 3 | 0 | A |
 | **Total** | **48** | **30** | **17** | **1** | |
+
+---
+
+## 2.4 External Interface Requirements
+
+### 2.4.1 User interfaces
+
+**Common to both clients**
+
+| # | Requirement |
+|---|---|
+| UI-1 | Both clients shall use the same colours, type scale, icons and terms (shared design tokens), so a user moving between web and mobile recognizes every screen |
+| UI-2 | Every screen shall be available in English (left-to-right) and Urdu (right-to-left, Noto Nastaliq Urdu font). Switching the language shall not need a restart or a new login (FR-11-03) |
+| UI-3 | Errors shall be shown next to the field or as a short message that says what to do next. Network and AI failures shall show a friendly "try again" message, never a technical error (NFR-06) |
+| UI-4 | Loading states shall use skeleton placeholders or progress indicators; any wait longer than 1 s shall show progress |
+| UI-5 | Destructive actions (delete trip, delete account, delete expense, archive record) shall ask for confirmation |
+| UI-6 | Text and controls shall meet WCAG 2.1 AA colour contrast; images shall have text alternatives (NFR-03) |
+| UI-7 | Every map shall show the attribution "© OpenStreetMap contributors" (C-10) |
+
+**Web application.** A responsive layout from 360 px to 1920 px. The main navigation is in the header: Home, Explore, Plan a Trip, Map, AI Camera, Chat, and the EN/UR toggle and account menu. Planning screens use a two-pane layout (itinerary or list beside the map) on wide screens. The full set of pages is given in the web site map (Chapter 4 §4.10.2) and the wireframes W-1 to W-4. All functions shall be usable with the keyboard.
+
+**Mobile application.** A bottom tab bar with Home, Explore, AI Camera (centre button), Trips and Profile, following the navigation map in Chapter 4 §4.10.3 and the wireframes M-1 to M-4. Touch targets shall be at least 44 × 44 points; primary actions shall be within thumb reach; the app shall respect the system font size and screen readers (TalkBack/VoiceOver). Permission requests for the camera and location shall explain why they are needed, and only when the feature is first used.
+
+**Admin console.** Web pages under `/admin`, for screens 1280 px or wider. Data tables with search, sort and pagination; create/edit forms with side-by-side English and Urdu fields; a verification queue that shows pending heritage records, their submitter and their sources; a review-moderation list; user management; landmark image upload; a "Rebuild knowledge index" action with its status.
+
+### 2.4.2 Hardware interfaces
+
+| Hardware | Platform | Requirement |
+|---|---|---|
+| Camera | Mobile | The app shall use the device camera through Expo Camera to capture landmark photos (FR-07-01). Images shall be resized on the device to at most 1024 px on the long side before upload |
+| Webcam | Web | The browser shall use the webcam through the MediaDevices API (`getUserMedia`) where the user allows it; otherwise file upload is used |
+| GPS / location | Mobile | The app shall use the device location through Expo Location, with the user's permission, for nearby search and the live position on routes (FR-06-02, FR-06-03). Location shall be read only while these screens are open |
+| Browser location | Web | The web app shall use the Geolocation API when allowed; otherwise the user chooses a point or city |
+| Phone dialler | Mobile | One-tap calling of safety numbers shall open the device dialler with the number filled in (FR-11-01); the call is never placed automatically |
+| Server | – | No special hardware. The AI service runs on CPU; a GPU is optional (Chapter 4 §4.3) |
+
+### 2.4.3 Software interfaces
+
+| Interface | Direction | Purpose | Requirement |
+|---|---|---|---|
+| Backend REST API (`/api/v1`) | Web and mobile clients ↔ backend | All data and functions | Both clients shall use only this API, with the shared TypeScript client generated from its OpenAPI description (NFR-09) |
+| ACT-6 AI Services (internal) | Backend ↔ AI service | Landmark recognition (Hugging Face/PyTorch), chatbot (LangGraph-style agent, multilingual embeddings, FAISS, open-source LLM), recommendations (scikit-learn) | Reachable only from the backend on the internal network; returns results as JSON; models are open source (TD-07, TD-15, TD-16) |
+| PostgreSQL 16 + PostGIS 3 | Backend ↔ database | Persistent data and spatial queries (nearby, distances) | Accessed only by the backend; not exposed to the Internet |
+| Redis 7 | Backend ↔ cache | Cache, rate-limit counters, cached weather and routes | Internal only |
+| ACT-4 Map Service: OpenStreetMap tiles | Clients → tile server | Map display (MapLibre GL JS / MapLibre React Native) | Free tile source within its usage policy, with attribution (C-10) |
+| ACT-4 Map Service: OSRM routing | Backend → OSRM | Routes, distances and travel times (FR-06-03) | Called only by the backend; routes cached for 24 hours (TD-13, pending OQ-04) |
+| ACT-5 Weather Service: Open-Meteo | Backend → Open-Meteo | Current weather and 5-day forecast (FR-11-02) | No API key; called only by the backend; cached for 30 minutes (TD-13, pending OQ-04) |
+| Email (SMTP) service | Backend → SMTP server | Password-reset emails (FR-01-03) | Free-tier SMTP over TLS; credentials kept in server environment variables |
+| Video hosting | Clients → video host | Guide videos (FR-10-01) | Videos are linked or embedded from a free host (e.g. YouTube embed) or served from the media volume |
+
+Every external service is optional for the rest of the system: if one is unavailable, only the feature that needs it is affected (NFR-06).
+
+### 2.4.4 Communications interfaces
+
+| # | Requirement |
+|---|---|
+| CI-1 | All client–server communication shall use **HTTPS** (TLS 1.2 or later). HTTP requests shall be redirected to HTTPS |
+| CI-2 | The API shall be **RESTful**, versioned (`/api/v1`) and exchange **JSON in UTF-8**; images shall be sent as `multipart/form-data` |
+| CI-3 | Authentication shall use JWT: a bearer token in the `Authorization` header on mobile; httpOnly secure cookies with a CSRF token on the web (TD-05) |
+| CI-4 | The client shall send the language in the `Accept-Language` header (`en` or `ur`); the API shall return content in that language with an English fallback (TD-14) |
+| CI-5 | Errors shall use standard HTTP status codes with a JSON body `{error: {code, message}}`, and the client shall show the message in the user's language |
+| CI-6 | Lists shall be paginated (default 20, maximum 100 items per page) |
+| CI-7 | The API shall limit request rates (for example 5 login attempts per minute, 10 AI Camera and 20 chat requests per minute per user or, for guests, per IP) and answer HTTP 429 when a limit is exceeded |
+| CI-8 | Uploads shall be limited to 5 MB per request |
+
+---
+
+## 2.5 Non-Functional Requirements
+
+Each non-functional requirement has a measurable **fit criterion** and a **verification** method, so it can be accepted or rejected in testing. "Typical conditions" are defined in §2.1.3.
+
+### 2.5.1 Requirements with fit criteria
+
+| ID | Category | Requirement | Fit criterion (measurable) | Verification |
+|---|---|---|---|---|
+| NFR-01 | Performance | The system shall respond quickly enough for interactive use on both platforms | Under typical conditions, 95 % of ordinary pages and API calls complete within **3 s**; AI Camera results within **10 s** from upload to result; first chatbot response within **8 s**; itinerary generation within **10 s** for a trip of up to 7 days | Load test with 50 simulated users (e.g. Locust/k6) on the demo VM; timings from the app on a mid-range Android phone over 4G |
+| NFR-02 | Security | User accounts, tokens and data shall be protected | Passwords stored only as Argon2id (or bcrypt) hashes; JWT access tokens expire after 15 min and refresh tokens after 7 days, with rotation; all traffic over HTTPS; every admin endpoint refuses non-admin tokens (HTTP 403); no user can read another user's private records; login limited to 5 attempts per minute | Security test cases per endpoint (role and ownership checks), OWASP ZAP baseline scan with no high-risk findings, inspection of the database for plain-text passwords |
+| NFR-03 | Usability | A first-time user shall be able to use the main features without training, on either platform | In a usability test with at least 5 new users per platform, **≥ 80 %** complete "create a trip and generate an itinerary" without help within **5 min**, and "recognize a landmark" within **2 min**; web layout works from 360 px to 1920 px; mobile touch targets ≥ 44 × 44 pt; WCAG 2.1 AA contrast | Moderated usability test with task timing; responsive checks in browser developer tools; accessibility checker (e.g. Lighthouse ≥ 90 accessibility score) |
+| NFR-04 | Localization | The system shall fully support English and Urdu | **100 %** of interface strings exist in both `en` and `ur`; Urdu screens use a right-to-left layout with no clipped or mirrored-wrong elements; all verified heritage records have Urdu text before publication; the chatbot answers in the language of the question | Automated check that both string files have the same keys; manual review of every screen in Urdu on web and mobile; chatbot test set of ≥ 20 Urdu questions |
+| NFR-05 | Reliability of information | Heritage and historical facts shall come only from verified records; the AI shall not invent facts | **0** heritage facts shown that are not in a verified record; every heritage record has a source and a second-admin verification (TD-20); in a test set of ≥ 30 chatbot questions, **≥ 90 %** of answers contain only facts present in the retrieved records, and questions with no data receive a "not available" reply; recognition accepts a wrong landmark in **< 5 %** of test photos | Review of recognition and chatbot outputs against the database; landmark test split and "other building" photos (Chapter 4 §4.8.1); audit of heritage records |
+| NFR-06 | Availability | The system shall be available during evaluation and fail gracefully | **≥ 99 %** uptime during the evaluation period (excluding announced maintenance); when the AI service or an external API is down, the rest of the system keeps working and the user sees a friendly message within the NFR-01 time limit; daily database backup that can be restored | Uptime monitor (e.g. a free health-check service); fault-injection test by stopping the AI, weather and routing services; a restore test of one backup |
+| NFR-07 | Scalability | The system shall scale with more users without design changes | The API is stateless (no session data in server memory); a second API container can be added with one configuration change; frequent queries (place lists, weather, routes, repeated chat answers) are cached in Redis; one VM supports at least **50 concurrent users** within NFR-01 | Architecture review; load test with 1 and 2 API containers |
+| NFR-08 | Portability / Compatibility | The clients shall run on the stated browsers and devices | All Must FRs pass on the latest two versions of Chrome, Edge, Firefox and Safari, and on at least one physical or emulated device for each of Android 10, the latest Android, iOS 15 and the latest iOS | Compatibility test matrix run before the demo |
+| NFR-09 | Maintainability | The system shall be easy to change and extend | Modular code per module (MOD-01..12) in a monorepo (TD-03); web and mobile share TypeScript types and the API client; every endpoint documented in OpenAPI; automated tests cover the business rules of the backend services with **≥ 60 %** line coverage; linting passes in CI | Code review; CI report (tests, coverage, lint); OpenAPI page reviewed against the endpoint list |
+| NFR-10 | Privacy | Users' photos and personal data shall be protected | AI Camera photos are not stored unless the user opts in, and stored photos have location (EXIF) data removed; only name, email, age, interests and language are collected; no personal data is shared with third parties or sent to external services; a user can delete the account and all personal records | Inspection of storage after recognition with and without consent; review of external requests (only coordinates or city names go to routing/weather); account-deletion test |
+| NFR-11 | Cost constraint | The system shall be built and run at near-zero cost | All libraries and models are open source; external services are free or free-tier (OpenStreetMap, OSRM, Open-Meteo, free SMTP); hosting on student credits or free tiers; **no paid commercial API** is called | Review of the dependency list and of the services in the deployment configuration |
+
+### 2.5.2 Safety requirements
+
+- Safety and emergency numbers (FR-11-01) shall be entered and verified by an admin, and they shall be cached on the mobile device so that they can be seen without a signal.
+- The system shall not place a call or send a message automatically; the user always confirms in the device dialler.
+- Weather and routes are informational. The app shall state that travel times and weather are estimates.
+
+### 2.5.3 Software quality attributes (summary)
+
+| Attribute | Covered by |
+|---|---|
+| Correctness | FR acceptance tests (§2.3); NFR-05 |
+| Reliability | NFR-05, NFR-06 |
+| Efficiency | NFR-01, NFR-07 |
+| Usability and accessibility | NFR-03, NFR-04, UI-1..UI-7 |
+| Security and privacy | NFR-02, NFR-10 |
+| Maintainability and portability | NFR-08, NFR-09 |
+| Affordability | NFR-11 |
+
+### 2.5.4 Business rules
+
+| # | Rule | Related |
+|---|---|---|
+| BR-1 | All costs and budgets are in Pakistani rupees (PKR) and are estimates, not quotes | FR-04-01, FR-05-01..04 |
+| BR-2 | A booking record is a note; no money changes hands through the system | FR-10-04 |
+| BR-3 | Only verified heritage records are shown; a record is verified by an admin other than the one who submitted or last edited it | FR-12-02, TD-20 |
+| BR-4 | A user can have at most one review per place or service; hidden reviews do not count in averages | FR-10-02, FR-10-03, FR-12-05 |
+| BR-5 | Guests can use the AI Camera and the chatbot, but nothing is saved for them | FR-01-05, TD-19 |
+| BR-6 | Trips, budgets, expenses, favorites, bookings and histories belong to one user and are never visible to other users or to admins through the console | R-3 |
