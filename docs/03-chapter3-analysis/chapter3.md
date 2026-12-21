@@ -628,3 +628,121 @@ A booking record is only a note kept by the user. All status changes are made by
 | Archived | No |
 
 This life cycle enforces TD-06 and NFR-05: the AI Camera and the chatbot only ever use **Verified** heritage information. Whether the verifying admin must be different from the author is open (OQ-07).
+
+---
+
+## 3.8 Traceability Matrix
+
+### 3.8.1 Functional requirements → use cases
+
+Every one of the 48 functional requirements is realized by at least one use case. The "Also in" column lists use cases where the requirement appears as an extension or an included step.
+
+| FR | Requirement (short) | Priority | Platform | Main UC | Also in |
+|---|---|---|---|---|---|
+| FR-01-01 | Register an account | M | B | UC-01 | – |
+| FR-01-02 | Log in / log out (shared account) | M | B | UC-02 | UC-29 |
+| FR-01-03 | Reset forgotten password | S | B | UC-03 | UC-02 |
+| FR-01-04 | View/update profile, interests, language | M | B | UC-04 | UC-28 |
+| FR-01-05 | Browse as guest | S | B | UC-05 | UC-06, UC-07 |
+| FR-02-01 | Search by keyword | M | B | UC-06 | – |
+| FR-02-02 | Filter by category and city | M | B | UC-06 | – |
+| FR-02-03 | View place details | M | B | UC-07 | UC-18 |
+| FR-02-04 | Save/remove favorites | M | B | UC-08 | – |
+| FR-03-01 | Create a trip | M | B | UC-09 | – |
+| FR-03-02 | Generate day-by-day itinerary | M | B | UC-09 | UC-19 |
+| FR-03-03 | Edit itinerary | S | B | UC-10 | – |
+| FR-03-04 | My Trips (view, save, delete) | M | B | UC-11 | – |
+| FR-04-01 | Estimate cost by category | M | B | UC-12 | UC-09 |
+| FR-04-02 | Set a budget | M | B | UC-12 | – |
+| FR-04-03 | Record expenses, overspend alert | M | B | UC-13 | – |
+| FR-04-04 | Budget-based packages/options | S | B | UC-14 | UC-09 |
+| FR-05-01 | Browse restaurants, cafés, food | M | B | UC-15 | UC-16 |
+| FR-05-02 | Browse activities | M | B | UC-15 | UC-16 |
+| FR-05-03 | View vehicle rentals | S | B | UC-15 | – |
+| FR-05-04 | View tour packages | S | B | UC-14 | UC-25 |
+| FR-06-01 | Interactive map | M | B | UC-16 | – |
+| FR-06-02 | Nearby by location | M | B | UC-16 | – |
+| FR-06-03 | Route to a place / between stops | S | B | UC-17 | UC-10 |
+| FR-07-01 | Capture or upload photo | M | B | UC-18 | – |
+| FR-07-02 | Identify landmark + confidence | M | B | UC-18 | – |
+| FR-07-03 | Show verified heritage info | M | B | UC-18 | UC-30 |
+| FR-07-04 | Clear "not recognized" message | M | B | UC-18 | – |
+| FR-07-05 | Open place details/map from result | S | B | UC-18 | UC-07, UC-16 |
+| FR-08-01 | Ask chatbot (EN/UR) | M | B | UC-19 | – |
+| FR-08-02 | Grounded answers (RAG) | M | B | UC-19 | UC-34 |
+| FR-08-03 | Chatbot trip-planning help | S | B | UC-19 | UC-09 |
+| FR-08-04 | Chat history | C | B | UC-20 | UC-19 |
+| FR-09-01 | Personalized recommendations | M | B | UC-21 | UC-09 |
+| FR-09-02 | Recommendations on home screen | S | B | UC-21 | – |
+| FR-10-01 | Guide videos | S | B | UC-22 | – |
+| FR-10-02 | Rate and review | S | B | UC-23 | – |
+| FR-10-03 | View reviews, average ratings | M | B | UC-24 | UC-07 |
+| FR-10-04 | Booking records (no payment) | S | B | UC-25 | – |
+| FR-11-01 | Safety and emergency info | M | B | UC-26 | – |
+| FR-11-02 | Weather info | S | B | UC-27 | – |
+| FR-11-03 | Switch language EN/UR | M | B | UC-28 | – |
+| FR-12-01 | Admin login with role-based access | M | A | UC-29 | UC-30..34 |
+| FR-12-02 | Manage places and heritage records | M | A | UC-30 | – |
+| FR-12-03 | Manage services, packages, cost data | M | A | UC-31 | – |
+| FR-12-04 | Manage guide videos and safety info | S | A | UC-32 | – |
+| FR-12-05 | Moderate reviews, manage users | S | A | UC-33 | UC-23 |
+| FR-12-06 | Landmark images, knowledge-index refresh | S | A | UC-34 | UC-30 |
+
+**Coverage:** 48 of 48 FRs mapped (100%); 34 use cases; every use case traces to at least one FR, so no use case is outside the agreed scope. `tools/check_consistency.py` checks this automatically (rule 6).
+
+### 3.8.2 Use cases → actors and modules
+
+| UC | ACT-1 | ACT-2 | ACT-3 | ACT-4 | ACT-5 | ACT-6 | Module |
+|---|---|---|---|---|---|---|---|
+| UC-01 | ● | | | | | | MOD-01 |
+| UC-02, UC-03, UC-04 | | ● | | | | | MOD-01 |
+| UC-05 | ● | | | | | | MOD-01 |
+| UC-06, UC-07 | ● | ○ | | | | | MOD-02 |
+| UC-08 | | ● | | | | | MOD-02 |
+| UC-09 | | ● | | | | ● | MOD-03, MOD-04 |
+| UC-10 | | ● | | ● | | | MOD-03 |
+| UC-11 | | ● | | | | | MOD-03 |
+| UC-12, UC-13 | | ● | | | | | MOD-04 |
+| UC-14 | | ● | | | | | MOD-04, MOD-05 |
+| UC-15 | ● | ○ | | | | | MOD-05 |
+| UC-16, UC-17 | ● | ○ | | ● | | | MOD-06 |
+| UC-18 | ● | ○ | | | | ● | MOD-07 |
+| UC-19 | ● | ○ | | | | ● | MOD-08 |
+| UC-20 | | ● | | | | | MOD-08 |
+| UC-21 | | ● | | | | ● | MOD-09 |
+| UC-22, UC-24 | ● | ○ | | | | | MOD-10 |
+| UC-23, UC-25 | | ● | | | | | MOD-10 |
+| UC-26, UC-28 | ● | ○ | | | | | MOD-11 |
+| UC-27 | ● | ○ | | | ● | | MOD-11 |
+| UC-29..UC-33 | | | ● | | | | MOD-12 |
+| UC-34 | | | ● | | | ● | MOD-12 |
+
+*● primary or supporting actor · ○ inherited (the Registered User specializes the Guest)*
+
+### 3.8.3 Non-functional requirements reflected in the analysis
+
+| NFR | Where it appears in this chapter |
+|---|---|
+| NFR-01 Performance | Special requirements of UC-06, UC-09, UC-18 (10 s) and UC-19 (8 s) |
+| NFR-02 Security | Password hashing and tokens in UC-01/UC-02; role check in UC-29 |
+| NFR-03 Usability | Wizard-style UC-09; quick expense entry on mobile (UC-13) |
+| NFR-04 Localization | Language in every description; UC-28; per-language HeritageInfo |
+| NFR-05 Reliability of information | Verified-only heritage (UC-18, UC-30, HeritageInfo state diagram); "not available" branch in UC-19 |
+| NFR-06 Availability | "Service unavailable" extensions in UC-09, UC-18, UC-19, UC-27 |
+| NFR-10 Privacy | RecognitionLog keeps the result, not the photo (UC-18) |
+| NFR-07, NFR-08, NFR-09, NFR-11 | Design and implementation constraints, handled in Chapter 4 |
+
+---
+
+## 3.9 Summary
+
+This chapter analyzed the 48 functional requirements of Ghoomo Hamary Sang with object-oriented UML models. It defined **34 use cases** for three human actors (Guest, Registered User and Admin) and three supporting systems, drew a whole-system use case diagram and five detailed diagrams, and described the ten key goals in the fully dressed format and the rest in the brief format. **Six activity diagrams** and **seven system sequence diagrams** describe the main flows, including where the web and mobile clients differ. The **domain model** identifies 21 conceptual classes, and **three state diagrams** define the life cycles of Trip, BookingRecord and HeritageInfo. The traceability matrix shows that every functional requirement is covered by at least one use case. The use cases, system operations, domain classes and state models are handed over to Chapter 4 (Design). Two items are recorded for the team: TD-13 (guest use of the AI features) and OQ-07 (second-admin verification).
+
+---
+
+## References
+
+1. Larman, C. (2004). *Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development* (3rd ed.). Prentice Hall.
+2. Cockburn, A. (2000). *Writing Effective Use Cases*. Addison-Wesley.
+3. Object Management Group (2017). *OMG Unified Modeling Language (UML), Version 2.5.1*.
+4. Project requirement baseline: `docs/shared/requirements-registry.md`; platform matrix: `docs/shared/platform-matrix.md`; technical decisions: `docs/shared/technical-decisions.md`.
