@@ -1,0 +1,44 @@
+flowchart LR
+    subgraph REPO["Monorepo (TD-03)"]
+        direction LR
+        subgraph APPS["apps/"]
+            direction TB
+            AW["apps/web<br/>Next.js<br/>pages · components · admin"]
+            AM["apps/mobile<br/>Expo<br/>screens · navigation"]
+        end
+        subgraph PKG["packages/"]
+            direction TB
+            SH["packages/shared<br/>TS types (generated from OpenAPI)<br/>API client · Zod schemas · i18n strings"]
+            UI["packages/ui-tokens<br/>colours · spacing · RTL helpers"]
+        end
+        subgraph SVC["services/"]
+            direction TB
+            subgraph API["services/api (FastAPI)"]
+                direction TB
+                C1["auth"]
+                C2["users"]
+                C3["places · destinations"]
+                C4["trips · itinerary"]
+                C5["budget · expenses"]
+                C6["services · packages · bookings"]
+                C7["reviews · videos"]
+                C8["safety · weather · routing"]
+                C9["admin"]
+                C10["ai_gateway"]
+            end
+            subgraph AI["services/ai (FastAPI, internal)"]
+                direction TB
+                A1["recognition"]
+                A2["chatbot (agent + retriever)"]
+                A3["recommender · itinerary planner"]
+                A4["indexer (builds FAISS)"]
+            end
+        end
+        INF["infra/<br/>docker-compose.yml · nginx.conf<br/>schema.sql · seed data"]
+    end
+    AW --> SH
+    AM --> SH
+    AW --> UI
+    AM --> UI
+    SH -- "REST /api/v1" --> API
+    C10 -- "internal HTTP" --> AI

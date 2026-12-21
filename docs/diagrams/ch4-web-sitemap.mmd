@@ -1,0 +1,28 @@
+flowchart TB
+    H["/ Home<br/>search · recommended for you · popular destinations"]
+    H --> D["/destinations<br/>list"] --> DD["/destinations/:id<br/>overview · weather · safety"]
+    H --> P["/places?q=&category=&city=<br/>search + filters"] --> PD["/places/:id<br/>gallery · details · map · reviews · videos"]
+    H --> MAP["/map<br/>interactive map · nearby"]
+    H --> CAM["/ai-camera<br/>upload / webcam → result"]
+    H --> CH["/chat<br/>chatbot"]
+    H --> SV["/services<br/>restaurants · activities · rentals · packages"]
+    H --> SAFE["/safety"]
+    H --> AUTH["/login · /register · /forgot-password"]
+    subgraph ACC["Signed-in area"]
+        T["/trips<br/>My Trips"] --> TN["/trips/new<br/>4-step wizard"]
+        T --> TD["/trips/:id<br/>itinerary + map side by side"]
+        TD --> TB["/trips/:id/budget<br/>budget vs spent · expenses"]
+        FAV["/favorites"]
+        BK["/bookings"]
+        PR["/profile<br/>interests · language"]
+    end
+    H --> ACC
+    subgraph ADMIN["/admin (role = admin, TD-04)"]
+        A1["Dashboard"]
+        A2["Destinations · Places · Heritage verification"]
+        A3["Services · Packages · Fares"]
+        A4["Videos · Safety info"]
+        A5["Reviews moderation · Users"]
+        A6["Landmark images · Rebuild chatbot index"]
+    end
+    H -.admin login.-> ADMIN

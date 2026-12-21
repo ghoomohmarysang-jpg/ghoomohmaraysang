@@ -1,0 +1,38 @@
+sequenceDiagram
+    autonumber
+    actor U as Tourist
+    participant C as Client (Web / Mobile)
+    participant API as FastAPI /chat
+    participant R as Redis
+    participant AG as ChatbotAgent
+    participant RET as Retriever (embedder + FAISS)
+    participant DB as PostgreSQL
+    participant LLM as Open-source LLM
+    U->>C: Type question (English or Urdu)
+    C->>API: POST /api/v1/chat/messages {sessionId, text, lang}
+    API->>R: GET cache(hash(lang + text))
+    alt cache hit
+        R-->>API: cached answer
+    else cache miss
+        API->>AG: run(question, lang, user profile)
+        AG->>AG: Classify intent (place info / plan trip / budget / safety / weather / other)
+        AG->>RET: search(question, k = 6)
+        RET-->>AG: chunk ids + scores
+        AG->>DB: Load chunk texts (places, heritage, services, safety)
+        DB-->>AG: Verified records
+        opt intent = weather
+            AG->>AG: Call WeatherClient tool
+        end
+        alt best score below 0.35
+            AG-->>API: "I don't have verified information on that" + suggestions
+        else enough context
+            AG->>LLM: Prompt = system rules + context chunks + question
+            LLM-->>AG: Draft answer
+            AG->>AG: Check every named place exists in context
+            AG-->>API: answer + source references
+        end
+        API->>R: SET cache (TTL 1 h)
+    end
+    API->>DB: INSERT chat_message (user + assistant) when logged in
+    API-->>C: {answer, sources[]}
+    C-->>U: Show answer with source chips

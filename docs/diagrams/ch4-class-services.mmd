@@ -1,0 +1,107 @@
+classDiagram
+    direction TB
+    class AuthService {
+        +register(dto) User
+        +login(email, password) TokenPair
+        +refresh(refreshToken) TokenPair
+        +logout(refreshToken)
+        +requestPasswordReset(email)
+        +resetPassword(token, newPassword)
+    }
+    class TokenService {
+        +issueAccess(user) String
+        +issueRefresh(user) String
+        +verify(token) Claims
+        +revoke(jti)
+    }
+    class PlaceService {
+        +search(query, filters, page) Page~Place~
+        +getDetails(id, lang) PlaceDetail
+        +nearby(point, radiusKm, types) List
+        +toggleFavorite(user, placeId)
+    }
+    class TripService {
+        +createTrip(user, dto) Trip
+        +generateItinerary(tripId) Trip
+        +editItinerary(tripId, ops) Trip
+        +listTrips(user) List~Trip~
+        +deleteTrip(tripId)
+    }
+    class BudgetService {
+        +estimate(trip) CostBreakdown
+        +setBudget(tripId, dto) Budget
+        +addExpense(tripId, dto) Expense
+        +summary(tripId) BudgetSummary
+        +packages(destination, budget, days) List
+    }
+    class RecognitionService {
+        +recognize(image, user, consent) RecognitionResult
+    }
+    class ChatService {
+        +ask(user, sessionId, message, lang) ChatReply
+        +history(user) List~ChatSession~
+    }
+    class RecommendationService {
+        +forUser(user, context) List~Scored~
+    }
+    class WeatherClient {
+        +forecast(lat, lon) Weather
+    }
+    class RoutingClient {
+        +route(points, mode) Route
+    }
+    class AdminService {
+        +crud(entity, dto)
+        +verifyHeritage(id, admin)
+        +moderateReview(id, decision)
+        +setUserActive(id, active)
+        +rebuildKnowledgeIndex()
+    }
+    class LandmarkClassifier {
+        -model
+        -labels
+        +preprocess(image) Tensor
+        +predict(tensor) List~Prediction~
+    }
+    class ChatbotAgent {
+        +run(question, lang, profile) Answer
+    }
+    class Retriever {
+        -faissIndex
+        -embedder
+        +search(query, k) List~Chunk~
+    }
+    class LLMGenerator {
+        +generate(prompt) String
+    }
+    class ItineraryPlanner {
+        +plan(candidates, days, budget) DayPlan[]
+    }
+    class Recommender {
+        +score(user, items) List~Scored~
+        +fitBudget(items, budget) List
+    }
+    class Repository~T~ {
+        <<interface>>
+        +get(id) T
+        +list(filter) List~T~
+        +add(T)
+        +update(T)
+        +delete(id)
+    }
+    AuthService --> TokenService
+    AuthService --> Repository
+    PlaceService --> Repository
+    TripService --> ItineraryPlanner
+    TripService --> BudgetService
+    TripService --> RoutingClient
+    BudgetService --> Recommender
+    RecognitionService --> LandmarkClassifier
+    RecognitionService --> Repository
+    ChatService --> ChatbotAgent
+    ChatbotAgent --> Retriever
+    ChatbotAgent --> LLMGenerator
+    ChatbotAgent --> WeatherClient
+    RecommendationService --> Recommender
+    AdminService --> Retriever : rebuild index
+    AdminService --> Repository

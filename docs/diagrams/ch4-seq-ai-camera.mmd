@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor U as Tourist
+    participant C as Client (Mobile: Expo Camera / Web: upload or webcam)
+    participant API as FastAPI /recognition
+    participant AI as AI service: LandmarkClassifier
+    participant DB as PostgreSQL
+    U->>C: Capture or choose photo
+    C->>C: Resize to max 1024 px, JPEG ~80%
+    C->>API: POST /api/v1/recognition (multipart image, consent flag, JWT)
+    API->>API: Validate type (JPEG/PNG/WebP), size ≤ 5 MB, rate limit
+    API->>AI: POST /internal/recognize (image bytes)
+    AI->>AI: Preprocess 224×224, normalize
+    AI->>AI: Forward pass → softmax → top-3 labels
+    AI-->>API: [{label, p}, ...]
+    alt p1 ≥ 0.70 and (p1 − p2) ≥ 0.15
+        API->>DB: SELECT heritage_info JOIN place WHERE model_label = label AND is_verified
+        DB-->>API: Verified heritage record
+        API->>DB: INSERT recognition_log (recognized = true)
+        API-->>C: 200 {recognized: true, confidence, place, heritage}
+        C-->>U: Result card: name, history, significance, key facts, "Open on map"
+    else below threshold or no verified record
+        API->>DB: INSERT recognition_log (recognized = false)
+        API-->>C: 200 {recognized: false, tips}
+        C-->>U: "Landmark not recognized or not supported" + photo tips
+    end
+    Note over API,AI: Image is kept in memory only, stored to media volume only if consent = true (NFR-10)

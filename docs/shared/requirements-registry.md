@@ -133,10 +133,15 @@
 ## 7. Use cases
 *Reserved for Chapter 3 (Samreen). Define them as `UC-nn` and map each one to FR IDs.*
 
-## 8. Candidate entities
-*Preliminary list from Chapter 1; Chapter 4 (Mariyam) finalizes it:* `User`, `UserInterest`, `Place`, `Category`, `HeritageInfo`, `PlaceImage`, `Favorite`, `Trip`, `ItineraryItem`, `Budget`, `Expense`, `Service` (restaurant/café/activity/rental), `TourPackage`, `BookingRecord`, `Review`, `GuideVideo`, `SafetyInfo`, `ChatSession`, `ChatMessage`, `RecognitionLog`, `LandmarkReferenceImage`.
+## 8. Entities (final, Chapter 4)
+*Finalized by Chapter 4 (Mariyam), §4.6.2. Table names are the snake_case form of the entity name, except `User` → `app_user` (reserved word). Full columns in `docs/04-chapter4-design/schema.sql`.*
+
+`User`, `RefreshToken`, `PasswordResetToken`, `UserInterest`, `Category`, `Destination`, `Place`, `PlaceImage`, `Favorite`, `HeritageInfo`, `LandmarkReferenceImage`, `RecognitionLog`, `Service` (restaurant/café/activity/rental/accommodation), `TourPackage`, `TransportFare`, `Trip`, `TripInterest`, `ItineraryItem`, `Budget`, `Expense`, `Review`, `BookingRecord`, `GuideVideo`, `SafetyInfo`, `ChatSession`, `ChatMessage`.
+
+*Added to the Chapter 1 candidate list:* `RefreshToken`, `PasswordResetToken`, `Destination`, `TransportFare`, `TripInterest`.
 
 ## Changelog
 | Date | Change | By |
 |---|---|---|
 | 2026-12-19 | Initial registry: OBJ, ACT, MOD, FR/NFR baseline from the proposal | Project lead (Claude) for Iqra Kiran / Ch1 |
+| 2026-12-21 | §8 finalized: 26 entities (added RefreshToken, PasswordResetToken, Destination, TransportFare, TripInterest); table naming rule | Mariyam / Ch4 |

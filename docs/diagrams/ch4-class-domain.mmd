@@ -1,0 +1,194 @@
+classDiagram
+    direction LR
+    class User {
+        +UUID id
+        +String fullName
+        +String email
+        -String passwordHash
+        +int age
+        +Language preferredLanguage
+        +Role role
+        +bool isActive
+        +updateProfile(data)
+        +setInterests(categories)
+    }
+    class Destination {
+        +int id
+        +String nameEn
+        +String nameUr
+        +Point location
+        +String province
+    }
+    class Category {
+        +int id
+        +String slug
+        +String nameEn
+        +String nameUr
+    }
+    class Place {
+        +UUID id
+        +String nameEn
+        +String nameUr
+        +String descriptionEn
+        +String descriptionUr
+        +Point location
+        +String openingHours
+        +decimal entryFeePkr
+        +int avgVisitMinutes
+        +bool isPublished
+        +averageRating() float
+    }
+    class HeritageInfo {
+        +UUID id
+        +String modelLabel
+        +String historyEn
+        +String historyUr
+        +String significanceEn
+        +String significanceUr
+        +JSON keyFacts
+        +String sources
+        +bool isVerified
+        +verify(admin)
+    }
+    class PlaceImage {
+        +UUID id
+        +String url
+        +String caption
+    }
+    class LandmarkReferenceImage {
+        +UUID id
+        +String filePath
+        +Split split
+    }
+    class Service {
+        +UUID id
+        +ServiceType type
+        +String nameEn
+        +Point location
+        +decimal priceMinPkr
+        +decimal priceMaxPkr
+        +String phone
+    }
+    class TourPackage {
+        +UUID id
+        +String title
+        +int durationDays
+        +decimal pricePkr
+        +String inclusions
+    }
+    class TransportFare {
+        +int id
+        +TransportMode mode
+        +decimal fareMinPkr
+        +decimal fareMaxPkr
+    }
+    class Trip {
+        +UUID id
+        +String title
+        +Date startDate
+        +int durationDays
+        +TripStatus status
+        +generateItinerary()
+        +totalEstimatedCost() decimal
+    }
+    class ItineraryItem {
+        +UUID id
+        +int dayNumber
+        +int position
+        +Time startTime
+        +decimal estimatedCostPkr
+        +move(day, position)
+    }
+    class Budget {
+        +UUID id
+        +decimal totalPkr
+        +decimal transportPkr
+        +decimal accommodationPkr
+        +decimal foodPkr
+        +decimal activitiesPkr
+        +decimal alertThreshold
+        +spent() decimal
+        +isOverspent() bool
+    }
+    class Expense {
+        +UUID id
+        +ExpenseCategory category
+        +decimal amountPkr
+        +Date spentOn
+        +String note
+    }
+    class Favorite
+    class Review {
+        +UUID id
+        +int rating
+        +String comment
+        +ReviewStatus status
+    }
+    class BookingRecord {
+        +UUID id
+        +BookingType type
+        +Date bookingDate
+        +String reference
+        +BookingStatus status
+    }
+    class GuideVideo {
+        +UUID id
+        +String title
+        +String url
+        +Language language
+    }
+    class SafetyInfo {
+        +UUID id
+        +SafetyType type
+        +String nameEn
+        +String phone
+        +Point location
+    }
+    class ChatSession {
+        +UUID id
+        +DateTime startedAt
+        +Language language
+    }
+    class ChatMessage {
+        +UUID id
+        +Sender sender
+        +String content
+        +JSON sourceRefs
+    }
+    class RecognitionLog {
+        +UUID id
+        +String predictedLabel
+        +float confidence
+        +bool recognized
+        +bool imageStored
+    }
+    User "1" --> "*" Trip : plans
+    User "1" --> "*" Favorite
+    User "1" --> "*" Review : writes
+    User "1" --> "*" BookingRecord
+    User "1" --> "*" ChatSession
+    User "1" --> "*" RecognitionLog
+    User "*" --> "*" Category : interests
+    Destination "1" --> "*" Place
+    Destination "1" --> "*" Service
+    Destination "1" --> "*" SafetyInfo
+    Destination "1" --> "*" TourPackage
+    Destination "1" --> "*" TransportFare : to
+    Category "1" --> "*" Place
+    Place "1" *-- "0..1" HeritageInfo
+    Place "1" *-- "*" PlaceImage
+    Place "1" --> "*" GuideVideo
+    HeritageInfo "1" *-- "*" LandmarkReferenceImage
+    Favorite "*" --> "1" Place
+    Trip "1" *-- "*" ItineraryItem
+    Trip "1" *-- "1" Budget
+    Trip "*" --> "1" Destination
+    Budget "1" *-- "*" Expense
+    ItineraryItem "*" --> "0..1" Place
+    ItineraryItem "*" --> "0..1" Service
+    Review "*" --> "0..1" Place
+    Review "*" --> "0..1" Service
+    BookingRecord "*" --> "0..1" Service
+    BookingRecord "*" --> "0..1" TourPackage
+    ChatSession "1" *-- "*" ChatMessage
+    RecognitionLog "*" --> "0..1" Place

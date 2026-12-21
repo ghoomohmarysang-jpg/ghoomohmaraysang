@@ -1,0 +1,46 @@
+flowchart TB
+    subgraph L1["1 · Presentation layer (clients)"]
+        direction LR
+        WEB["Web Application<br/>Next.js · TypeScript · Tailwind<br/>Tourist UI"]
+        ADM["Admin console<br/>Next.js /admin<br/>(role = admin, web only)"]
+        MOB["Mobile Application<br/>React Native · Expo<br/>Android & iOS"]
+    end
+    subgraph L2["2 · Edge layer"]
+        NGX["Nginx reverse proxy<br/>HTTPS/TLS · rate limiting · static media"]
+    end
+    subgraph L3["3 · Application layer: FastAPI /api/v1 (stateless)"]
+        direction LR
+        RT["Routers<br/>(HTTP + validation, Pydantic)"]
+        SV["Services<br/>(business rules)"]
+        RP["Repositories<br/>(SQLAlchemy)"]
+        RT --> SV --> RP
+    end
+    subgraph L4["4 · AI service layer (FastAPI, internal network)"]
+        direction LR
+        REC["Landmark recognition<br/>PyTorch / HF ViT"]
+        CHAT["Chatbot agent<br/>LangGraph-style + RAG"]
+        RECO["Recommendation &<br/>itinerary engine<br/>scikit-learn"]
+    end
+    subgraph L5["5 · Data layer"]
+        direction LR
+        PG[("PostgreSQL 16<br/>+ PostGIS")]
+        RD[("Redis<br/>cache · rate limits")]
+        FS[("FAISS index")]
+        MS[("Model store<br/>+ media volume")]
+    end
+    subgraph EXT["External services (free)"]
+        direction LR
+        OSM["OpenStreetMap tiles"]
+        OSRM["OSRM routing"]
+        WX["Open-Meteo weather"]
+    end
+    WEB & ADM & MOB -- "HTTPS · JSON · JWT" --> NGX
+    NGX --> RT
+    SV -- "internal HTTP" --> REC & CHAT & RECO
+    RP --> PG
+    SV --> RD
+    CHAT --> FS
+    REC --> MS
+    CHAT & RECO --> PG
+    SV -.-> OSRM & WX
+    WEB & MOB -.map tiles.-> OSM

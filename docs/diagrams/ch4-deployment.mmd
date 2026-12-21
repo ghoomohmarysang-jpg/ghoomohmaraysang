@@ -1,0 +1,44 @@
+flowchart TB
+    subgraph USERS["User devices"]
+        direction LR
+        BR["Desktop / mobile browser<br/>(Chrome, Edge, Firefox, Safari)"]
+        AND["Android 10+ phone<br/>Expo app (APK / Play Store)"]
+        IOS["iOS 15+ phone<br/>Expo app (Expo Go / App Store)"]
+    end
+    subgraph CLOUD["Cloud VM: AWS EC2 or GCP Compute Engine (Ubuntu, Docker Compose)"]
+        direction TB
+        NG["nginx container<br/>:443 TLS (Let's Encrypt)"]
+        subgraph APPNET["app network"]
+            direction LR
+            WC["web container<br/>Next.js server :3000"]
+            AC["api container(s)<br/>Uvicorn/Gunicorn :8000<br/>scalable replicas"]
+            AIC["ai container<br/>:8100 (internal only)<br/>CPU or GPU"]
+        end
+        subgraph DATANET["data network (no public ports)"]
+            direction LR
+            PGC[("postgres + postgis<br/>volume: pgdata")]
+            RDC[("redis<br/>volume: redisdata")]
+            VOL[("volumes: media ·<br/>models · faiss")]
+        end
+    end
+    subgraph EXT["External free services"]
+        direction LR
+        OSM["OSM tile server"]
+        OSRM["OSRM routing API"]
+        WX["Open-Meteo API"]
+        SMTP["SMTP (password reset)"]
+    end
+    BR -- HTTPS --> NG
+    AND -- HTTPS --> NG
+    IOS -- HTTPS --> NG
+    NG --> WC
+    NG -- "/api/v1" --> AC
+    WC --> AC
+    AC --> AIC
+    AC --> PGC
+    AC --> RDC
+    AIC --> PGC
+    AIC --> VOL
+    AC --> VOL
+    AC -.-> OSRM & WX & SMTP
+    BR & AND & IOS -.tiles.-> OSM
