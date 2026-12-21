@@ -18,5 +18,8 @@
 - [x] Peer review by Iqra Kiran: done 2026-12-21, five fixes applied (`docs/progress/peer-review-ch4-iqra-kiran.md`)
 - [x] Mariyam reviews Ch3 (Samreen): done 2026-12-21
 - [x] Add UC-nn column to Tables 4.12 and 4.14 after Ch3: done 2026-12-21 (42 endpoints and 12 modules mapped; all 34 UCs covered)
-- [ ] Supervisor approval of Open-Meteo + OSRM (OQ-04 / TD-13)
-- [ ] Final landmark list (OQ-02) → dataset size in §4.8.1
+- [x] Supervisor approval of Open-Meteo + OSRM (OQ-04 / TD-13): approved 2026-12-21, TD-13 Accepted
+- [x] Landmark list → dataset size in §4.8.1: shortlist of 20 landmarks in 10 destinations proposed (Table 4.12a, TD-21); dataset ≥ 3,000 photos + ≥ 300 "other building" photos
+- [x] OQ-08 answered: reviews post-moderated (TD-22); schema `review_status` = `visible`/`hidden`
+- [ ] **Team action:** confirm or change the landmark shortlist (OQ-02); the dataset size follows automatically
+- [ ] Rebuild the DOCX with `python tools/build_docx.py` (needs a machine with Python)
