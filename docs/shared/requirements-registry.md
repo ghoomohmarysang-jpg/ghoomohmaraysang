@@ -131,7 +131,47 @@
 | NFR-11 | Cost constraint | Only open-source tools and free-tier services; no costly commercial APIs (proposal out-of-scope) |
 
 ## 7. Use cases
-*Reserved for Chapter 3 (Samreen). Define them as `UC-nn` and map each one to FR IDs.*
+
+> Defined by **Chapter 3 (Samreen)**. Descriptions, diagrams and the full FR → UC matrix are in `docs/03-chapter3-analysis/chapter3.md`. Platform codes as in §1.
+
+| ID | Use case | Primary actor | Platform | FRs |
+|---|---|---|---|---|
+| UC-01 | Register account | ACT-1 | B | FR-01-01 |
+| UC-02 | Log in / log out | ACT-2 | B | FR-01-02 |
+| UC-03 | Reset password | ACT-2 | B | FR-01-03 |
+| UC-04 | Manage profile & preferences | ACT-2 | B | FR-01-04 |
+| UC-05 | Browse as guest | ACT-1 | B | FR-01-05 |
+| UC-06 | Search & filter places | ACT-1 | B | FR-02-01, FR-02-02 |
+| UC-07 | View place details | ACT-1 | B | FR-02-03 |
+| UC-08 | Manage favorites | ACT-2 | B | FR-02-04 |
+| UC-09 | Create trip & generate itinerary | ACT-2 | B | FR-03-01, FR-03-02 |
+| UC-10 | Edit itinerary | ACT-2 | B | FR-03-03 |
+| UC-11 | Manage My Trips | ACT-2 | B | FR-03-04 |
+| UC-12 | Set budget & estimate cost | ACT-2 | B | FR-04-01, FR-04-02 |
+| UC-13 | Record expense & track spending | ACT-2 | B | FR-04-03 |
+| UC-14 | View budget-based packages | ACT-2 | B | FR-04-04, FR-05-04 |
+| UC-15 | Browse restaurants, activities & rentals | ACT-1 | B | FR-05-01..03 |
+| UC-16 | View map & nearby places | ACT-1 | B | FR-06-01, FR-06-02 |
+| UC-17 | View route | ACT-1 | B | FR-06-03 |
+| UC-18 | Recognize landmark (AI Camera) | ACT-1 | B | FR-07-01..05 |
+| UC-19 | Ask chatbot | ACT-1 | B | FR-08-01..03 |
+| UC-20 | View chat history | ACT-2 | B | FR-08-04 |
+| UC-21 | View recommendations | ACT-2 | B | FR-09-01, FR-09-02 |
+| UC-22 | Watch guide video | ACT-1 | B | FR-10-01 |
+| UC-23 | Rate & review | ACT-2 | B | FR-10-02 |
+| UC-24 | View reviews & ratings | ACT-1 | B | FR-10-03 |
+| UC-25 | Manage booking records | ACT-2 | B | FR-10-04 |
+| UC-26 | View safety & emergency info | ACT-1 | B | FR-11-01 |
+| UC-27 | View weather | ACT-1 | B | FR-11-02 |
+| UC-28 | Switch language (EN/UR) | ACT-1 | B | FR-11-03 |
+| UC-29 | Admin log in | ACT-3 | A | FR-12-01 |
+| UC-30 | Manage places & heritage records | ACT-3 | A | FR-12-02 |
+| UC-31 | Manage services, packages & cost data | ACT-3 | A | FR-12-03 |
+| UC-32 | Manage guide videos & safety info | ACT-3 | A | FR-12-04 |
+| UC-33 | Moderate reviews & manage users | ACT-3 | A | FR-12-05 |
+| UC-34 | Manage landmark images & refresh knowledge index | ACT-3 | A | FR-12-06 |
+
+*ACT-1 (Guest) use cases are also available to ACT-2, which specializes ACT-1.*
 
 ## 8. Candidate entities
 *Preliminary list from Chapter 1; Chapter 4 (Mariyam) finalizes it:* `User`, `UserInterest`, `Place`, `Category`, `HeritageInfo`, `PlaceImage`, `Favorite`, `Trip`, `ItineraryItem`, `Budget`, `Expense`, `Service` (restaurant/café/activity/rental), `TourPackage`, `BookingRecord`, `Review`, `GuideVideo`, `SafetyInfo`, `ChatSession`, `ChatMessage`, `RecognitionLog`, `LandmarkReferenceImage`.
@@ -140,3 +180,4 @@
 | Date | Change | By |
 |---|---|---|
 | 2026-12-19 | Initial registry: OBJ, ACT, MOD, FR/NFR baseline from the proposal | Project lead (Claude) for Iqra Kiran / Ch1 |
+| 2026-12-21 | §7: added use cases UC-01..UC-34, each mapped to FRs (all 48 FRs covered) | Samreen / Ch3 |
