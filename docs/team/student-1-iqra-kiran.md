@@ -26,7 +26,8 @@
 - [x] Appendix 1-A questionnaire, 1-B interview guide, 1-C results template
 - [x] References
 - [ ] **Team action:** run the survey (≥ 30 responses) and 3–5 interviews, then fill in Appendix 1-C (OQ-03)
-- [ ] **Team action:** verify the Layla/Mindtrip citations (OQ-05)
+- [x] Verify the Layla/Mindtrip citations (OQ-05): done 2026-12-21, re-cited from TechCrunch / PR Newswire; Zhang et al. (2025) completed
+- [ ] Complete references 1, 2, 4 (not found online) and confirm reference 3 (2013 vs 2015) from the papers used for the proposal (OQ-05)
 - [x] Peer review by Atiqa (2026-12-21: accepted with three small corrections, see `docs/progress/peer-review-ch1-atiqa.md`)
 - [x] My own review duty: Ch4 (Mariyam): done 2026-12-21, accepted with five fixes (`docs/progress/peer-review-ch4-iqra-kiran.md`)
 
