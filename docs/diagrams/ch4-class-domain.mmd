@@ -47,8 +47,11 @@ classDiagram
         +String significanceUr
         +JSON keyFacts
         +String sources
+        +HeritageStatus status
+        +JSON pendingContent
         +bool isVerified
         +verify(admin)
+        +reject(admin, reason)
     }
     class PlaceImage {
         +UUID id
