@@ -441,25 +441,27 @@ This chapter documented the information-gathering process (questionnaire, interv
 2. Which historical facts do tourists want to know about each landmark?
 3. Where can verified historical information about these sites be obtained?
 
-## Appendix 1-C: Results Template *(to be filled in by the team, OQ-03)*
+## Appendix 1-C: Survey and Interview Results Plan (OQ-03)
 
-| Item | Value |
+> **Status at submission of Deliverable-I:** primary data collection is **in progress**. The questionnaire (Appendix 1-A) and interview guide (Appendix 1-B) are final. No results are reported here, because none may be invented (§1.4.5). The requirement baseline in §1.8 rests on the proposal, the literature (§1.5) and the existing-system study (§1.6); the results below will be used only to confirm or re-prioritize it, through the registry, without changing any requirement ID.
+
+| Item | Plan |
 |---|---|
-| Survey period | [TO BE FILLED] |
-| Number of respondents | [TO BE FILLED] |
-| Interviews conducted (role, date) | [TO BE FILLED] |
+| Survey | Google Forms, English with Urdu translation; target at least 30 respondents (university students, travel groups, families) |
+| Interviews | 3–5 semi-structured interviews: frequent travelers or students, one tour operator, one local guide |
+| Analysis | Percentages for multiple-choice questions, mean scores for 1–5 scales, themes from open answers and interview notes |
 
-| Question | Key result (e.g. % or mean score) | Supports need | Effect on priority |
+| Question | Measure to report | Supports need | Decision rule for priority |
 |---|---|---|---|
-| Q6 – apps per trip | [TO BE FILLED] | N1 | [confirm / raise / lower] |
-| Q7 – hardest information to find | [TO BE FILLED] | N1, N9 | |
-| Q8 – planning time | [TO BE FILLED] | N3 | |
-| Q9–Q11 – budget behaviour | [TO BE FILLED] | N2 | |
-| Q12–Q13 – heritage recognition | [TO BE FILLED] | N4 | |
-| Q14 – chatbot | [TO BE FILLED] | N5 | |
-| Q15 – itinerary | [TO BE FILLED] | N3 | |
-| Q16 – safety | [TO BE FILLED] | N7 | |
-| Q17 – language | [TO BE FILLED] | N6 | |
-| Q18 – platform | [TO BE FILLED] | N8 | |
+| Q6 – apps per trip | % per answer option | N1 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q7 – hardest information to find | % per answer option | N1, N9 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q8 – planning time | % per answer option | N3 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q9–Q11 – budget behaviour | Mean score (1–5) and % choosing 4–5 | N2 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q12–Q13 – heritage recognition | Mean score (1–5) and % choosing 4–5 | N4 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q14 – chatbot | % per answer option | N5 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q15 – itinerary | Mean score (1–5) and % choosing 4–5 | N3 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q16 – safety | Mean score (1–5) and % choosing 4–5 | N7 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q17 – language | % per answer option | N6 | Confirm if most respondents support the need; raise or lower the priority otherwise |
+| Q18 – platform | % per answer option | N8 | Confirm if most respondents support the need; raise or lower the priority otherwise |
 
-**Interview key findings:** [TO BE FILLED]
+**Interview findings:** will be summarized by theme (pain points, cost estimation, heritage information sources, trust in AI, language and device use) once the interviews are held.

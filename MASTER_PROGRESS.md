@@ -117,6 +117,7 @@ See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-03 survey results, OQ-
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Deliverable-I made submission-ready: Appendix 1-C rewritten as a results plan (data collection in progress, nothing invented); title-page placeholder removed; DOCX rebuilt with 0 placeholders. Open: OQ-01 (SRS sample), OQ-03 (real survey results) |
 | 2026-12-21 | Chapter 1 references completed (OQ-05 closed): Pawar et al., Murali and P., Chakraborty and Biswal could not be located and were replaced by verified works (Xie et al. 2024, Liu et al. 2025, Gretzel et al. 2015); Smirnov et al. corrected to 2013; Table 1.3 and §1.5.1 updated; DOCX rebuilt |
 | 2026-12-21 | Team decisions: landmark list accepted (TD-21, TD-08 Accepted, OQ-02 closed); TD-12 guest access Accepted; Ch2 v1.3; DOCX rebuilt. Title page left blank for now (OQ-06) |
 | 2026-12-21 | Compiled DOCX rebuilt with the real Python tools (render, check: 0 errors / 0 warnings, build): Proposal + Ch1–Ch4, 42 figures, 97 tables. Remaining placeholders: title page (OQ-06) and Appendix 1-C (OQ-03) |
