@@ -65,7 +65,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | Peer review by Iqra Kiran | ✅ five fixes: heritage workflow columns, account and chat-session delete endpoints, derived booking *Completed*, recommendation reason |
 | UC column against Chapter 3 (Tables 4.12, 4.14; 34/34 UCs covered) | ✅ |
 | Weather/routing approval | ✅ supervisor approved Open-Meteo + OSRM (TD-13 Accepted, OQ-04) |
-| AI Camera landmark list → dataset size (§4.8.1) | 🟡 shortlist of 20 proposed (Table 4.12a, TD-21); 👥 team confirmation (OQ-02) |
+| AI Camera landmark list → dataset size (§4.8.1) | ✅ 20 landmarks in 10 destinations confirmed by the team (Table 4.12a, TD-21; OQ-02 closed) |
 | Review moderation (OQ-08) | ✅ post-moderated (TD-22); schema `visible`/`hidden` |
 | Rebuild DOCX with Ch4 | ✅ rebuilt 2026-12-21 with `python tools/build_docx.py` (all five parts) |
 
@@ -112,11 +112,12 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 **Naming for next rounds:** `docs/chapter2-atiqa`, `docs/chapter3-samreen`, `docs/chapter4-mariyam`, each built from the latest merged state.
 
 ## Open questions needing your input
-See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list: shortlist proposed in TD-21, needs team confirmation, OQ-03 survey results, OQ-05 citations, OQ-06 title-page details). Answered: OQ-04 (TD-13), OQ-07 (TD-20), OQ-08 (TD-22).
+See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-03 survey results, OQ-05 citations, OQ-06 title-page details). Answered: OQ-02 (TD-21), OQ-04 (TD-13), OQ-07 (TD-20), OQ-08 (TD-22).
 
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Team decisions: landmark list accepted (TD-21, TD-08 Accepted, OQ-02 closed); TD-12 guest access Accepted; Ch2 v1.3; DOCX rebuilt. Title page left blank for now (OQ-06) |
 | 2026-12-21 | Compiled DOCX rebuilt with the real Python tools (render, check: 0 errors / 0 warnings, build): Proposal + Ch1–Ch4, 42 figures, 97 tables. Remaining placeholders: title page (OQ-06) and Appendix 1-C (OQ-03) |
 | 2026-12-21 | Iqra Kiran’s remaining items: OQ-05 citations checked: Layla and Mindtrip verified and re-cited, Zhang et al. (2025) completed with DOI, Smirnov et al. matched to a 2013 chapter; Pawar, Murali, Chakraborty & Biswal not found online (still open). Survey/interviews (OQ-03) still need real responses from the team |
 | 2026-12-21 | Mariyam’s remaining items: supervisor approved Open-Meteo + OSRM (TD-13 Accepted, OQ-04 closed); AI Camera shortlist of 20 landmarks and dataset size added to Ch4 §4.8.1 (TD-21 Proposed, OQ-02 awaiting team confirmation); OQ-08 answered: reviews post-moderated (TD-22), schema and Ch4 updated; Ch2 v1.2 |

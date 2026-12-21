@@ -273,7 +273,7 @@ The analysis showed that the trip lifecycle has two distinct contexts (need N8, 
 
 **Decision (TD-01, TD-02):** build a **Next.js web application** and a **React Native (Expo) mobile application for Android and iOS**. Both use **one FastAPI backend, one PostgreSQL/PostGIS database, one JWT-based authentication system and the same AI services**. A user's trips, budget, favorites and bookings are therefore available on both devices. Both clients are written in TypeScript, so the team can share data types and the API client, which reduces duplicated work. The feature-by-feature comparison is in `docs/shared/platform-matrix.md`.
 
-**Geographic scope:** the first release targets selected Pakistani tourist and heritage destinations. The AI Camera supports a defined list of landmarks (TD-08). The exact list is to be confirmed by the team (OQ-02).
+**Geographic scope:** the first release targets selected Pakistani tourist and heritage destinations. The AI Camera supports a defined list of landmarks (TD-08). The team confirmed a list of 20 landmarks in 10 destinations (TD-21, Chapter 4 Table 4.12a; OQ-02).
 
 ---
 

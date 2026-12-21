@@ -10,6 +10,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 1.0 | 2026-12-21 | Atiqa | First complete SRS: formalizes the Chapter 1 baseline (48 FRs, 11 NFRs) for both platforms; aligned with Chapter 3 use cases and Chapter 4 design decisions |
+| 1.3 | 2026-12-21 | Mariyam (cross-chapter update) | Landmark list confirmed (TD-21, TD-08 Accepted, OQ-02 closed); TD-12 Accepted |
 | 1.2 | 2026-12-21 | Mariyam (cross-chapter update) | OQ-04 answered (TD-13 approved), OQ-08 answered (reviews shown at once, TD-22), landmark shortlist proposed (TD-21) |
 | 1.1 | 2026-12-21 | Samreen (review) | Peer review: age range (FR-01-01) and trip duration/travellers (FR-03-01) aligned with the Chapter 4 schema; review moderation timing raised as OQ-08 |
 
@@ -163,7 +164,7 @@ The **Registered User specializes the Guest**: anything a guest can do, a regist
 | C-5 | The Admin console is available on the web only | TD-04 |
 | C-6 | Heritage and historical facts come only from admin-verified database records; the AI identifies a landmark but never writes its history | Proposal; TD-06; NFR-05 |
 | C-7 | A heritage record must be verified by a second admin, not its submitter | TD-20 |
-| C-8 | The AI Camera supports only a defined list of landmarks (proposed shortlist of 20, Chapter 4 Table 4.12a) | TD-08, TD-21; OQ-02 |
+| C-8 | The AI Camera supports only a defined list of landmarks (20 landmarks in 10 destinations, Chapter 4 Table 4.12a) | TD-08, TD-21; OQ-02 |
 | C-9 | No real payment processing; booking records are informational only | Proposal out-of-scope |
 | C-10 | OpenStreetMap data must be shown with the required attribution ("© OpenStreetMap contributors") on every map | ODbL licence; Chapter 1 §1.10.5 |
 | C-11 | The full interface must work in English and Urdu, including right-to-left layout | OBJ-4; NFR-04 |
@@ -178,7 +179,7 @@ The product will include: (1) short in-app help hints on the first use of the tr
 | # | Assumption or dependency | Effect if false |
 |---|---|---|
 | D-1 | The team prepares and verifies tourism, cost and heritage data for the selected destinations before the demo | Itineraries, estimates and the chatbot would have too little data; FR-03-02, FR-04-01 and FR-08-02 depend on it |
-| D-2 | The list of destinations and supported landmarks is confirmed (OQ-02) | The landmark dataset and model cannot be finalized (FR-07-02) |
+| D-2 | The 20 supported landmarks confirmed by the team (TD-21, OQ-02) stay feasible to photograph and document | The landmark dataset and model cannot be finalized (FR-07-02) |
 | D-3 | Open-Meteo (weather) and OSRM (routing) stay available within their free usage limits. *The supervisor approved both on 2026-12-21 (TD-13, OQ-04)* | Another free service must be chosen; FR-06-03 and FR-11-02 keep the same behaviour |
 | D-4 | Free GPU time (Colab/Kaggle) is enough to fine-tune the recognition model | Use the smaller EfficientNet-B0 fallback (TD-15) |
 | D-5 | A free SMTP service is available for password-reset emails | FR-01-03 (Should) is delayed; admins can reset accounts manually |
@@ -594,4 +595,4 @@ This chapter specified the requirements of Ghoomo Hamary Sang in the IEEE 830 st
 
 **Decided since version 1.0:** reviews are shown at once and an admin can hide them (TD-22, OQ-08); the supervisor approved Open-Meteo and OSRM (TD-13, OQ-04).
 
-**Open items:** OQ-01 (remap to the university's SRS sample, if provided), OQ-02 (confirmation of the proposed landmark shortlist, TD-21) and OQ-03 (survey results may change priorities).
+**Open items:** OQ-01 (remap to the university's SRS sample, if provided) and OQ-03 (survey results may change priorities). The landmark list was confirmed by the team (TD-21, OQ-02).

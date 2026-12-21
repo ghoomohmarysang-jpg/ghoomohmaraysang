@@ -466,7 +466,7 @@ POST /api/v1/recognition   (multipart: image=<file>, consent=false)
 
 | Item | Design |
 |---|---|
-| Task | Closed-set image classification over the supported landmark list: the proposed shortlist of **20 landmarks** in Table 4.12a (TD-21, awaiting team confirmation under OQ-02) |
+| Task | Closed-set image classification over the supported landmark list: the **20 landmarks** of Table 4.12a (TD-21, confirmed by the team, OQ-02) |
 | Model | Pre-trained **ViT-B/16** from Hugging Face, fine-tuned (TD-15). **EfficientNet-B0** is the fallback if inference on CPU is too slow for NFR-01 |
 | Data | `LandmarkReferenceImage` rows: target ≥ 150 photos per landmark from the team's own photos and openly licensed sources, varied in angle, light, season and distance. Split 70 / 15 / 15 (train / validation / test), keeping near-duplicate photos in the same split |
 | Augmentation | Random resized crop, horizontal flip (not for asymmetric buildings), colour jitter, slight rotation, blur |
@@ -475,9 +475,9 @@ POST /api/v1/recognition   (multipart: image=<file>, consent=false)
 | Acceptance target | ≥ 85 % top-1 accuracy on the test split; reported per landmark in the testing deliverable |
 | Serving | Model loaded once at start-up of the `ai` container; inference on CPU is expected to take well under 1 s per image |
 
-**Proposed landmark shortlist (TD-21).** The 20 landmarks below are spread over 10 destinations. They were chosen because they are well-known and often visited, visually distinctive, easy to photograph from public areas, covered by openly licensed photos for training, and documented in reliable sources (six of the sites are UNESCO World Heritage properties: Lahore Fort, Shalimar Gardens, Rohtas Fort, Taxila, Makli and Mohenjo-daro). The list stays **Proposed** until the team confirms it (OQ-02), ideally after the local-guide interview in Chapter 1 Appendix 1-B.
+**Landmark list (TD-21).** The 20 landmarks below are spread over 10 destinations. They were chosen because they are well-known and often visited, visually distinctive, easy to photograph from public areas, covered by openly licensed photos for training, and documented in reliable sources (six of the sites are UNESCO World Heritage properties: Lahore Fort, Shalimar Gardens, Rohtas Fort, Taxila, Makli and Mohenjo-daro). The team confirmed the list on 2026-12-21 (OQ-02). The local-guide interview in Chapter 1 Appendix 1-B can still suggest changes; the dataset size changes in proportion.
 
-**Table 4.12a: Proposed AI Camera landmarks**
+**Table 4.12a: AI Camera landmarks**
 
 | # | Landmark | Destination | `model_label` | Note for the dataset |
 |---|---|---|---|---|
@@ -852,4 +852,4 @@ The wireframes show layout and content only; colours and final visuals come late
 
 This chapter designed the complete system for both platforms. A **layered client–server architecture** connects the Next.js web application, the web-only Admin console and the Expo mobile application to one **stateless FastAPI backend**, with AI work isolated in an internal service. The **monorepo** (now accepted, TD-03) shares types and the API client between the two clients. The **class design** defines 26 entities and the service classes that implement them. Four **design sequence diagrams** detail the AI Camera, the RAG chatbot, itinerary-and-budget generation and token refresh. The **database** design (ERD, data dictionary and `schema.sql`) finalizes the entity names in the registry. **42 REST endpoints** cover all 48 functional requirements. The **AI design** specifies the recognition model and its confidence rule, the grounded RAG pipeline and the budget-constrained itinerary algorithm. The **security design** covers authentication, RBAC and data protection. The **UI design** provides a web site map, a mobile navigation map and eight low-fidelity wireframes.
 
-**Open items:** the landmark shortlist (Table 4.12a, TD-21) awaits team confirmation (OQ-02). The supervisor approved the weather and routing services (TD-13, OQ-04), and reviews are post-moderated (TD-22, OQ-08). Tables 4.12 and 4.14 now trace every endpoint and module to the Chapter 3 use cases (UC-01..UC-34).
+**Decisions since the first draft:** the team confirmed the landmark list (Table 4.12a, TD-21, OQ-02); the supervisor approved the weather and routing services (TD-13, OQ-04), and reviews are post-moderated (TD-22, OQ-08). Tables 4.12 and 4.14 now trace every endpoint and module to the Chapter 3 use cases (UC-01..UC-34).
