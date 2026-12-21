@@ -10,7 +10,7 @@
 
 This chapter turns the requirement baseline (registry §5–§6: 48 FRs and 11 NFRs) into a buildable design. It covers the architecture, components, deployment, classes, the main runtime interactions, the database, the REST API, the AI algorithms, security and the user interface on both platforms.
 
-> **Input status.** Chapter 2 (SRS) and Chapter 3 (Analysis) are still pending, so this design traces directly to the **FR/NFR IDs in the registry** instead of to use-case IDs. When Chapter 3 publishes its `UC-nn` list, a UC column will be added to Tables 4.13 and 4.16 (the API and traceability tables). No design element depends on a use case that is not already covered by an FR.
+> **Input status.** This design traces to the **FR/NFR IDs in the registry** and to the **use cases UC-01..UC-34 of Chapter 3** (registry §7, §3.8). Table 4.12 (REST endpoints) and Table 4.14 (modules → design elements) carry a UC column, so every endpoint and module maps to at least one use case and all 34 use cases are covered. Chapter 2 (SRS) is still pending; the NFR IDs used here are the registry baseline.
 
 ### 4.1.1 Design goals
 
@@ -387,50 +387,50 @@ Migrations are managed with **Alembic**; `schema.sql` is the reviewed baseline t
 
 **Table 4.12: REST endpoints**
 
-| # | Method | Path | Auth | Purpose | FR |
-|---|---|---|---|---|---|
-| 1 | POST | `/auth/register` | – | Create account | FR-01-01 |
-| 2 | POST | `/auth/login` | – | Get access + refresh tokens | FR-01-02 |
-| 3 | POST | `/auth/refresh` | – (refresh token) | Rotate tokens | FR-01-02 |
-| 4 | POST | `/auth/logout` | U | Revoke refresh token | FR-01-02 |
-| 5 | POST | `/auth/password/forgot` | – | Email a reset link (same response whether or not the email exists) | FR-01-03 |
-| 6 | POST | `/auth/password/reset` | – | Set a new password with the token | FR-01-03 |
-| 7 | GET / PATCH | `/users/me` | U | View / update profile, interests, language | FR-01-04 |
-| 8 | GET | `/categories` | – | Interest categories | FR-02-02 |
-| 9 | GET | `/destinations`, `/destinations/{id}` | – | Destinations and overview | FR-01-05, FR-02-03 |
-| 10 | GET | `/places?q=&category=&destination=&page=` | – | Search and filter places | FR-02-01, FR-02-02 |
-| 11 | GET | `/places/{id}` | – | Place details, images, heritage summary, rating | FR-02-03, FR-10-03 |
-| 12 | GET | `/places/nearby?lat=&lon=&radius_km=&types=` | – | Nearby places and services (PostGIS) | FR-06-01, FR-06-02 |
-| 13 | GET / PUT / DELETE | `/users/me/favorites[/{placeId}]` | U | List, add, remove favorites | FR-02-04 |
-| 14 | GET | `/services?destination=&type=&max_price=` | – | Restaurants, activities, rentals, accommodation | FR-05-01..03 |
-| 15 | GET | `/tour-packages?destination=&max_price=&days=` | – | Tour packages | FR-05-04 |
-| 16 | POST | `/trips` | U | Create trip with budget and interests | FR-03-01, FR-04-02 |
-| 17 | GET | `/trips` | U | My Trips | FR-03-04 |
-| 18 | GET / PATCH / DELETE | `/trips/{id}` | U (owner) | View, rename, delete trip | FR-03-04 |
-| 19 | POST | `/trips/{id}/generate` | U (owner) | Generate the day-by-day itinerary | FR-03-02, FR-09-01 |
-| 20 | PUT | `/trips/{id}/itinerary` | U (owner) | Replace items after add/remove/reorder | FR-03-03 |
-| 21 | GET | `/trips/{id}/route?day=` | U (owner) | Route geometry between the day's stops (OSRM) | FR-06-03 |
-| 22 | GET | `/route?from=lat,lon&to=lat,lon` | – | Route from the user to one place | FR-06-03 |
-| 23 | GET | `/trips/{id}/estimate` | U (owner) | Category cost breakdown | FR-04-01 |
-| 24 | PUT | `/trips/{id}/budget` | U (owner) | Set total and category allocations | FR-04-02 |
-| 25 | GET / POST | `/trips/{id}/expenses` | U (owner) | List / add expenses; response includes `alert` when over threshold | FR-04-03 |
-| 26 | PATCH / DELETE | `/expenses/{id}` | U (owner) | Edit / delete an expense | FR-04-03 |
-| 27 | GET | `/budget-packages?destination=&budget=&days=&travellers=` | – | Budget-fitting package options | FR-04-04 |
-| 28 | POST | `/recognition` | – / U | Recognize a landmark photo (`image`, `consent`) | FR-07-01..05 |
-| 29 | POST | `/chat/messages` | – / U | Ask the chatbot; creates a session for logged-in users | FR-08-01..03 |
-| 30 | GET | `/chat/sessions`, `/chat/sessions/{id}` | U | Chat history | FR-08-04 |
-| 31 | GET | `/recommendations?destination=&limit=` | – / U | Personalized (U) or popular (guest) suggestions | FR-09-01, FR-09-02 |
-| 32 | GET | `/videos?place=&destination=` | – | Guide videos | FR-10-01 |
-| 33 | GET / POST | `/places/{id}/reviews`, `/services/{id}/reviews` | – / U | Read / write reviews | FR-10-02, FR-10-03 |
-| 34 | GET / POST / PATCH | `/bookings[/{id}]` | U | Booking records | FR-10-04 |
-| 35 | GET | `/destinations/{id}/safety` | – | Safety and emergency info | FR-11-01 |
-| 36 | GET | `/destinations/{id}/weather` | – | Current weather + 5-day forecast | FR-11-02 |
-| 37 | POST | `/admin/login` → same as `/auth/login`, token must carry `role=admin` | – | Admin login | FR-12-01 |
-| 38 | GET / POST / PATCH / DELETE | `/admin/{destinations,places,heritage,services,tour-packages,transport-fares,videos,safety}` | A | Content CRUD | FR-12-02..04 |
-| 39 | POST | `/admin/heritage/{id}/verify` | A | Mark heritage record verified; 403 if the caller submitted it (TD-20) | FR-12-02 |
-| 40 | GET / PATCH | `/admin/reviews`, `/admin/users/{id}` | A | Moderate reviews; activate/block users | FR-12-05 |
-| 41 | POST | `/admin/landmarks/{id}/images` | A | Upload reference images | FR-12-06 |
-| 42 | POST | `/admin/knowledge-index/rebuild` | A | Rebuild the chatbot's FAISS index (runs in the background) | FR-12-06 |
+| # | Method | Path | Auth | Purpose | FR | UC (Ch3) |
+|---|---|---|---|---|---|---|
+| 1 | POST | `/auth/register` | – | Create account | FR-01-01 | UC-01 |
+| 2 | POST | `/auth/login` | – | Get access + refresh tokens | FR-01-02 | UC-02 |
+| 3 | POST | `/auth/refresh` | – (refresh token) | Rotate tokens | FR-01-02 | UC-02 |
+| 4 | POST | `/auth/logout` | U | Revoke refresh token | FR-01-02 | UC-02 |
+| 5 | POST | `/auth/password/forgot` | – | Email a reset link (same response whether or not the email exists) | FR-01-03 | UC-03 |
+| 6 | POST | `/auth/password/reset` | – | Set a new password with the token | FR-01-03 | UC-03 |
+| 7 | GET / PATCH | `/users/me` | U | View / update profile, interests, language | FR-01-04 | UC-04, UC-28 |
+| 8 | GET | `/categories` | – | Interest categories | FR-02-02 | UC-06 |
+| 9 | GET | `/destinations`, `/destinations/{id}` | – | Destinations and overview | FR-01-05, FR-02-03 | UC-05, UC-07 |
+| 10 | GET | `/places?q=&category=&destination=&page=` | – | Search and filter places | FR-02-01, FR-02-02 | UC-06 |
+| 11 | GET | `/places/{id}` | – | Place details, images, heritage summary, rating | FR-02-03, FR-10-03 | UC-07, UC-24 |
+| 12 | GET | `/places/nearby?lat=&lon=&radius_km=&types=` | – | Nearby places and services (PostGIS) | FR-06-01, FR-06-02 | UC-16 |
+| 13 | GET / PUT / DELETE | `/users/me/favorites[/{placeId}]` | U | List, add, remove favorites | FR-02-04 | UC-08 |
+| 14 | GET | `/services?destination=&type=&max_price=` | – | Restaurants, activities, rentals, accommodation | FR-05-01..03 | UC-15 |
+| 15 | GET | `/tour-packages?destination=&max_price=&days=` | – | Tour packages | FR-05-04 | UC-14 |
+| 16 | POST | `/trips` | U | Create trip with budget and interests | FR-03-01, FR-04-02 | UC-09, UC-12 |
+| 17 | GET | `/trips` | U | My Trips | FR-03-04 | UC-11 |
+| 18 | GET / PATCH / DELETE | `/trips/{id}` | U (owner) | View, rename, delete trip | FR-03-04 | UC-11 |
+| 19 | POST | `/trips/{id}/generate` | U (owner) | Generate the day-by-day itinerary | FR-03-02, FR-09-01 | UC-09, UC-21 |
+| 20 | PUT | `/trips/{id}/itinerary` | U (owner) | Replace items after add/remove/reorder | FR-03-03 | UC-10 |
+| 21 | GET | `/trips/{id}/route?day=` | U (owner) | Route geometry between the day's stops (OSRM) | FR-06-03 | UC-17, UC-10 |
+| 22 | GET | `/route?from=lat,lon&to=lat,lon` | – | Route from the user to one place | FR-06-03 | UC-17 |
+| 23 | GET | `/trips/{id}/estimate` | U (owner) | Category cost breakdown | FR-04-01 | UC-12 |
+| 24 | PUT | `/trips/{id}/budget` | U (owner) | Set total and category allocations | FR-04-02 | UC-12 |
+| 25 | GET / POST | `/trips/{id}/expenses` | U (owner) | List / add expenses; response includes `alert` when over threshold | FR-04-03 | UC-13 |
+| 26 | PATCH / DELETE | `/expenses/{id}` | U (owner) | Edit / delete an expense | FR-04-03 | UC-13 |
+| 27 | GET | `/budget-packages?destination=&budget=&days=&travellers=` | – | Budget-fitting package options | FR-04-04 | UC-14 |
+| 28 | POST | `/recognition` | – / U | Recognize a landmark photo (`image`, `consent`) | FR-07-01..05 | UC-18 |
+| 29 | POST | `/chat/messages` | – / U | Ask the chatbot; creates a session for logged-in users | FR-08-01..03 | UC-19 |
+| 30 | GET | `/chat/sessions`, `/chat/sessions/{id}` | U | Chat history | FR-08-04 | UC-20 |
+| 31 | GET | `/recommendations?destination=&limit=` | – / U | Personalized (U) or popular (guest) suggestions | FR-09-01, FR-09-02 | UC-21 |
+| 32 | GET | `/videos?place=&destination=` | – | Guide videos | FR-10-01 | UC-22 |
+| 33 | GET / POST | `/places/{id}/reviews`, `/services/{id}/reviews` | – / U | Read / write reviews | FR-10-02, FR-10-03 | UC-23, UC-24 |
+| 34 | GET / POST / PATCH | `/bookings[/{id}]` | U | Booking records | FR-10-04 | UC-25 |
+| 35 | GET | `/destinations/{id}/safety` | – | Safety and emergency info | FR-11-01 | UC-26 |
+| 36 | GET | `/destinations/{id}/weather` | – | Current weather + 5-day forecast | FR-11-02 | UC-27 |
+| 37 | POST | `/admin/login` → same as `/auth/login`, token must carry `role=admin` | – | Admin login | FR-12-01 | UC-29 |
+| 38 | GET / POST / PATCH / DELETE | `/admin/{destinations,places,heritage,services,tour-packages,transport-fares,videos,safety}` | A | Content CRUD | FR-12-02..04 | UC-30, UC-31, UC-32 |
+| 39 | POST | `/admin/heritage/{id}/verify` | A | Mark heritage record verified; 403 if the caller submitted it (TD-20) | FR-12-02 | UC-30 |
+| 40 | GET / PATCH | `/admin/reviews`, `/admin/users/{id}` | A | Moderate reviews; activate/block users | FR-12-05 | UC-33 |
+| 41 | POST | `/admin/landmarks/{id}/images` | A | Upload reference images | FR-12-06 | UC-34 |
+| 42 | POST | `/admin/knowledge-index/rebuild` | A | Rebuild the chatbot's FAISS index (runs in the background) | FR-12-06 | UC-34 |
 
 **Language switching (FR-11-03)** needs no endpoint of its own: the client sends `Accept-Language`, stores the choice locally and, for a logged-in user, saves it with `PATCH /users/me`.
 
@@ -784,20 +784,20 @@ The wireframes show layout and content only; colours and final visuals come late
 
 **Table 4.14: Modules → design elements**
 
-| Module | Main classes / tables | Endpoints (Table 4.12) | Screens (web / mobile) | NFRs addressed |
-|---|---|---|---|---|
-| MOD-01 | `User`, `RefreshToken`, `PasswordResetToken`, `UserInterest` · `AuthService` | 1–7 | /login, /register, /profile · Auth stack, Profile | NFR-02, NFR-04 |
-| MOD-02 | `Destination`, `Place`, `PlaceImage`, `Category`, `Favorite` · `PlaceService` | 8–13 | /places, /places/:id · Explore, Place detail | NFR-01, NFR-03 |
-| MOD-03 | `Trip`, `TripInterest`, `ItineraryItem` · `TripService`, `ItineraryPlanner` | 16–21 | W-2 · M-3 | NFR-01, NFR-03 |
-| MOD-04 | `Budget`, `Expense`, `TransportFare` · `BudgetService` | 23–27 | /trips/:id/budget · M-4 | NFR-01 |
-| MOD-05 | `Service`, `TourPackage` | 14, 15 | /services · Services list | NFR-03 |
-| MOD-06 | PostGIS queries · `RoutingClient` | 12, 21, 22 | /map · Nearby map | NFR-01, NFR-11 |
-| MOD-07 | `HeritageInfo`, `LandmarkReferenceImage`, `RecognitionLog` · `RecognitionService`, `LandmarkClassifier` | 28 | W-3 · M-2 | NFR-01, NFR-05, NFR-10 |
-| MOD-08 | `ChatSession`, `ChatMessage` · `ChatService`, `ChatbotAgent`, `Retriever` | 29, 30 | /chat · Chat screen | NFR-01, NFR-04, NFR-05 |
-| MOD-09 | `Recommender` | 19, 31 | W-1 · M-1 | NFR-01 |
-| MOD-10 | `GuideVideo`, `Review`, `BookingRecord` | 32–34 | Place page, /bookings · Place detail, My Bookings | NFR-03 |
-| MOD-11 | `SafetyInfo` · `WeatherClient` · i18n | 35, 36, `Accept-Language` | /safety, header toggle · Safety, Settings | NFR-04, NFR-06 |
-| MOD-12 | All content tables · `AdminService` | 37–42 | W-4 (Admin console only) | NFR-02, NFR-05 |
+| Module | Use cases (Ch3) | Main classes / tables | Endpoints (Table 4.12) | Screens (web / mobile) | NFRs addressed |
+|---|---|---|---|---|---|
+| MOD-01 | UC-01..05 | `User`, `RefreshToken`, `PasswordResetToken`, `UserInterest` · `AuthService` | 1–7 | /login, /register, /profile · Auth stack, Profile | NFR-02, NFR-04 |
+| MOD-02 | UC-06..08 | `Destination`, `Place`, `PlaceImage`, `Category`, `Favorite` · `PlaceService` | 8–13 | /places, /places/:id · Explore, Place detail | NFR-01, NFR-03 |
+| MOD-03 | UC-09..11 | `Trip`, `TripInterest`, `ItineraryItem` · `TripService`, `ItineraryPlanner` | 16–21 | W-2 · M-3 | NFR-01, NFR-03 |
+| MOD-04 | UC-12..14 | `Budget`, `Expense`, `TransportFare` · `BudgetService` | 23–27 | /trips/:id/budget · M-4 | NFR-01 |
+| MOD-05 | UC-14, UC-15 | `Service`, `TourPackage` | 14, 15 | /services · Services list | NFR-03 |
+| MOD-06 | UC-16, UC-17 | PostGIS queries · `RoutingClient` | 12, 21, 22 | /map · Nearby map | NFR-01, NFR-11 |
+| MOD-07 | UC-18 | `HeritageInfo`, `LandmarkReferenceImage`, `RecognitionLog` · `RecognitionService`, `LandmarkClassifier` | 28 | W-3 · M-2 | NFR-01, NFR-05, NFR-10 |
+| MOD-08 | UC-19, UC-20 | `ChatSession`, `ChatMessage` · `ChatService`, `ChatbotAgent`, `Retriever` | 29, 30 | /chat · Chat screen | NFR-01, NFR-04, NFR-05 |
+| MOD-09 | UC-21 | `Recommender` | 19, 31 | W-1 · M-1 | NFR-01 |
+| MOD-10 | UC-22..25 | `GuideVideo`, `Review`, `BookingRecord` | 32–34 | Place page, /bookings · Place detail, My Bookings | NFR-03 |
+| MOD-11 | UC-26..28 | `SafetyInfo` · `WeatherClient` · i18n | 35, 36, `Accept-Language` | /safety, header toggle · Safety, Settings | NFR-04, NFR-06 |
+| MOD-12 | UC-29..34 | All content tables · `AdminService` | 37–42 | W-4 (Admin console only) | NFR-02, NFR-05 |
 
 **Table 4.15: NFR → design decisions**
 
@@ -821,4 +821,4 @@ The wireframes show layout and content only; colours and final visuals come late
 
 This chapter designed the complete system for both platforms. A **layered client–server architecture** connects the Next.js web application, the web-only Admin console and the Expo mobile application to one **stateless FastAPI backend**, with AI work isolated in an internal service. The **monorepo** (now accepted, TD-03) shares types and the API client between the two clients. The **class design** defines 26 entities and the service classes that implement them. Four **design sequence diagrams** detail the AI Camera, the RAG chatbot, itinerary-and-budget generation and token refresh. The **database** design (ERD, data dictionary and `schema.sql`) finalizes the entity names in the registry. **42 REST endpoints** cover all 48 functional requirements. The **AI design** specifies the recognition model and its confidence rule, the grounded RAG pipeline and the budget-constrained itinerary algorithm. The **security design** covers authentication, RBAC and data protection. The **UI design** provides a web site map, a mobile navigation map and eight low-fidelity wireframes.
 
-**Open items:** the landmark list and dataset size depend on OQ-02; the weather and routing choices (TD-13) await supervisor approval (OQ-04); a use-case column will be added to Tables 4.12 and 4.14 when Chapter 3 is available.
+**Open items:** the landmark list and dataset size depend on OQ-02; the weather and routing choices (TD-13) await supervisor approval (OQ-04). Tables 4.12 and 4.14 now trace every endpoint and module to the Chapter 3 use cases (UC-01..UC-34).
