@@ -241,9 +241,6 @@ def title_page(doc, included):
     par.add_run("\n".join(TEAM))
     par = doc.add_paragraph()
     par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    par.add_run("\nSupervisor: [TO BE FILLED]\nDepartment of Computer Science, [University, TO BE FILLED]\nSession: [TO BE FILLED]")
-    par = doc.add_paragraph()
-    par.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = par.add_run("\nContents of this build: " + ", ".join(included))
     run.font.size, run.italic = Pt(9), True
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
