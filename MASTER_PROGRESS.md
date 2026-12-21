@@ -35,7 +35,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 |---|---|
 | 1.1–1.12 chapter sections (4 diagrams, 6 tables + comparison) | ✅ |
 | Appendices (questionnaire, interview guide, results template) | ✅ |
-| Verify Layla/Mindtrip citations, complete paper bibliographic details | 🟡 Layla, Mindtrip, Zhang verified; refs 1, 2, 4 not found online, ref 3 year differs: 👥 OQ-05 |
+| Verify Layla/Mindtrip citations, complete paper bibliographic details | ✅ all references verified; 3 unlocatable papers replaced by verified works; OQ-05 closed |
 | Peer review by Atiqa | ✅ accepted with 3 small corrections (`docs/progress/peer-review-ch1-atiqa.md`) |
 | Real survey/interview results | 👥 OQ-03 |
 
@@ -112,11 +112,12 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 **Naming for next rounds:** `docs/chapter2-atiqa`, `docs/chapter3-samreen`, `docs/chapter4-mariyam`, each built from the latest merged state.
 
 ## Open questions needing your input
-See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-03 survey results, OQ-05 citations, OQ-06 title-page details). Answered: OQ-02 (TD-21), OQ-04 (TD-13), OQ-07 (TD-20), OQ-08 (TD-22).
+See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-03 survey results, OQ-06 title-page details). Answered: OQ-02 (TD-21), OQ-05, OQ-04 (TD-13), OQ-07 (TD-20), OQ-08 (TD-22).
 
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Chapter 1 references completed (OQ-05 closed): Pawar et al., Murali and P., Chakraborty and Biswal could not be located and were replaced by verified works (Xie et al. 2024, Liu et al. 2025, Gretzel et al. 2015); Smirnov et al. corrected to 2013; Table 1.3 and §1.5.1 updated; DOCX rebuilt |
 | 2026-12-21 | Team decisions: landmark list accepted (TD-21, TD-08 Accepted, OQ-02 closed); TD-12 guest access Accepted; Ch2 v1.3; DOCX rebuilt. Title page left blank for now (OQ-06) |
 | 2026-12-21 | Compiled DOCX rebuilt with the real Python tools (render, check: 0 errors / 0 warnings, build): Proposal + Ch1–Ch4, 42 figures, 97 tables. Remaining placeholders: title page (OQ-06) and Appendix 1-C (OQ-03) |
 | 2026-12-21 | Iqra Kiran’s remaining items: OQ-05 citations checked: Layla and Mindtrip verified and re-cited, Zhang et al. (2025) completed with DOI, Smirnov et al. matched to a 2013 chapter; Pawar, Murali, Chakraborty & Biswal not found online (still open). Survey/interviews (OQ-03) still need real responses from the team |
