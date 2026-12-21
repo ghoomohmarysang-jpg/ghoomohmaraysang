@@ -440,3 +440,103 @@ The remaining use cases are simple and are described in the brief format.
 | UC-32 Manage guide videos & safety info | The Admin manages guide videos and safety/emergency records per destination | – |
 | UC-33 Moderate reviews & manage users | The Admin hides or restores reviews and activates or blocks user accounts | A blocked user cannot log in (UC-02, 7b) |
 | UC-34 Manage landmark images & refresh knowledge index | The Admin uploads reference images per supported landmark (used for model training and testing) and starts a refresh of the chatbot knowledge index from verified records | The refresh fails: the old index stays active and the error is shown |
+
+---
+
+## 3.4 Activity Diagrams
+
+Activity diagrams show the flow of the main processes, including decisions and loops. Where the **web and mobile** clients behave differently, the diagram uses a "Platform?" decision or notes both behaviours in the same action. The business logic is the same on both platforms, because both clients call the same backend.
+
+### 3.4.1 Register and log in (UC-01, UC-02, UC-03)
+
+![Figure 3.7: Activity diagram: register and log in](../diagrams/rendered/ch3-act-register-login.png)
+
+*Web vs mobile:* only token storage and the landing screen differ (cookies vs SecureStore; home page vs Home tab).
+
+### 3.4.2 Create trip and generate itinerary (UC-09, UC-10, UC-12)
+
+![Figure 3.8: Activity diagram: create a trip and generate a budget-aware itinerary](../diagrams/rendered/ch3-act-generate-itinerary.png)
+
+*Web vs mobile:* the web shows the itinerary next to the map and supports drag-and-drop; the mobile app shows one tab per day and uses long-press to reorder stops.
+
+### 3.4.3 AI Camera landmark recognition (UC-18)
+
+![Figure 3.9: Activity diagram: AI Camera landmark recognition on mobile and web](../diagrams/rendered/ch3-act-ai-camera.png)
+
+*Web vs mobile:* the capture step is different (native camera or gallery on mobile; webcam or file upload on web). Everything from validation onwards is shared. The mobile app is the main platform for this feature, because tourists take photos on site.
+
+### 3.4.4 Record expense and overspend alert (UC-12, UC-13)
+
+![Figure 3.10: Activity diagram: recording expenses and tracking spending against the budget](../diagrams/rendered/ch3-act-expense.png)
+
+*Web vs mobile:* the mobile app is optimized for quick entry during the trip (a floating "Add expense" button and a pop-up alert); the web shows a dashboard with charts and a banner alert.
+
+### 3.4.5 Chatbot question (UC-19, UC-20)
+
+![Figure 3.11: Activity diagram: asking the tourism chatbot](../diagrams/rendered/ch3-act-chatbot.png)
+
+The branch "Relevant records found? No" is what keeps answers grounded (FR-08-02, NFR-05): the chatbot says it does not know, instead of inventing an answer.
+
+### 3.4.6 Admin creates and verifies a heritage record (UC-29, UC-30, UC-34)
+
+![Figure 3.12: Activity diagram: creating and verifying a heritage record in the Admin console](../diagrams/rendered/ch3-act-admin-heritage.png)
+
+*Platform:* web Admin console only (TD-04).
+
+---
+
+## 3.5 System Sequence Diagrams
+
+A system sequence diagram (SSD) shows the **system events** that an actor sends to the system, and the system's responses, for one scenario of a use case. The system is shown as a single black box (`:System`). External systems (Map Service, AI Services) are shown only where the system visibly depends on them. The internal objects are designed in Chapter 4 (design sequence diagrams).
+
+### 3.5.1 Log in, refresh and log out (UC-02)
+
+![Figure 3.13: SSD: log in, token refresh and log out](../diagrams/rendered/ch3-ssd-login.png)
+
+### 3.5.2 Create trip and generate itinerary (UC-09, UC-10)
+
+![Figure 3.14: SSD: create trip, generate and edit itinerary, save](../diagrams/rendered/ch3-ssd-generate-itinerary.png)
+
+### 3.5.3 Recognize landmark (UC-18)
+
+![Figure 3.15: SSD: AI Camera landmark recognition](../diagrams/rendered/ch3-ssd-ai-camera.png)
+
+### 3.5.4 Set budget and record expenses (UC-12, UC-13)
+
+![Figure 3.16: SSD: set budget and record expenses](../diagrams/rendered/ch3-ssd-record-expense.png)
+
+### 3.5.5 Ask chatbot (UC-19, UC-20)
+
+![Figure 3.17: SSD: chatbot question and chat history](../diagrams/rendered/ch3-ssd-chatbot.png)
+
+### 3.5.6 Nearby places and route (UC-16, UC-17)
+
+![Figure 3.18: SSD: nearby places and route](../diagrams/rendered/ch3-ssd-nearby.png)
+
+### 3.5.7 Admin creates and verifies a heritage record (UC-29, UC-30, UC-34)
+
+![Figure 3.19: SSD: admin creates and verifies a heritage record](../diagrams/rendered/ch3-ssd-admin-heritage.png)
+
+### 3.5.8 System operations identified
+
+The SSDs identify the following system operations. Chapter 4 turns them into REST endpoints and design sequence diagrams.
+
+| System operation | Use case | Actor | Notes |
+|---|---|---|---|
+| `register(name, email, password, age, interests, language)` | UC-01 | Guest | Email must be unique |
+| `login(email, password)` / `logout()` / `refreshToken(token)` | UC-02 | Registered User | Returns access + refresh tokens (TD-05) |
+| `requestPasswordReset(email)` / `resetPassword(token, newPassword)` | UC-03 | Registered User | Time-limited token sent by email |
+| `searchPlaces(keyword, category, city)` | UC-06 | Guest | Verified places only |
+| `getPlace(placeId)` | UC-07 | Guest | Includes rating, heritage link |
+| `createTrip(destination, startDate, endDate, budget, interests)` | UC-09 | Registered User | Trip starts as Draft |
+| `generateItinerary(tripId)` | UC-09 | Registered User | Uses AI ranking and cost estimate |
+| `editItinerary(tripId, change)` / `saveTrip(tripId)` | UC-10, UC-09 | Registered User | Recalculates cost; Draft → Planned |
+| `setBudget(tripId, total, categoryLimits)` | UC-12 | Registered User | |
+| `addExpense(tripId, amount, category, date, note)` | UC-13 | Registered User | May raise an overspend alert |
+| `getBudgetSummary(tripId)` | UC-13 | Registered User | Budget vs spent by category |
+| `recognizeLandmark(image)` | UC-18 | Guest | Returns label, confidence and verified info, or "not recognized" |
+| `sendMessage(sessionId, text, language)` / `getChatHistory()` | UC-19, UC-20 | Guest / Registered User | History only for registered users |
+| `getNearby(lat, lon, radius, category)` / `getRoute(origin, placeId)` | UC-16, UC-17 | Guest | Uses the Map Service for routes |
+| `adminLogin(email, password)` | UC-29 | Admin | Admin role required |
+| `createHeritageRecord(...)` / `verifyHeritageRecord(recordId, decision, reason)` | UC-30 | Admin | Draft → Pending Verification → Verified |
+| `refreshKnowledgeIndex()` | UC-34 | Admin | Rebuilds the chatbot index from verified records |
