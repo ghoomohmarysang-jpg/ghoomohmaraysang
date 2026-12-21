@@ -466,3 +466,128 @@ Each non-functional requirement has a measurable **fit criterion** and a **verif
 | BR-4 | A user can have at most one review per place or service; hidden reviews do not count in averages | FR-10-02, FR-10-03, FR-12-05 |
 | BR-5 | Guests can use the AI Camera and the chatbot, but nothing is saved for them | FR-01-05, TD-19 |
 | BR-6 | Trips, budgets, expenses, favorites, bookings and histories belong to one user and are never visible to other users or to admins through the console | R-3 |
+
+---
+
+## 2.6 Traceability Matrix
+
+### 2.6.1 Objectives → functional requirements
+
+The matrix maps each functional requirement to the proposal objectives it serves (registry §5, column OBJ). ● = the FR directly serves the objective.
+
+**OBJ → FR traceability**
+
+| FR | Requirement (short) | Pri. | OBJ-1 | OBJ-2 | OBJ-3 | OBJ-4 | OBJ-5 |
+|---|---|---|---|---|---|---|---|
+| FR-01-01 | Register an account (name, email, password, age, travel interests) | M |  | ● |  |  |  |
+| FR-01-02 | Log in and log out with the shared account on web and mobile | M |  |  |  |  |  |
+| FR-01-03 | Reset a forgotten password through email | S |  |  |  |  |  |
+| FR-01-04 | View and update profile, interests and preferred language (EN/UR) | M |  | ● |  | ● |  |
+| FR-01-05 | Browse public tourism information as a guest without logging in | S |  |  |  |  | ● |
+| FR-02-01 | Search destinations and places by keyword | M |  |  |  |  | ● |
+| FR-02-02 | Filter places by interest/category and city | M |  |  |  |  | ● |
+| FR-02-03 | View place details (description, images, location, timings, estimated entry cost) | M |  |  |  |  | ● |
+| FR-02-04 | Save and remove favorite places | M |  |  |  |  |  |
+| FR-03-01 | Create a trip (destination, dates/duration, budget, interests) | M |  | ● |  |  |  |
+| FR-03-02 | Automatically generate a day-by-day itinerary | M |  | ● |  |  |  |
+| FR-03-03 | Edit an itinerary (add, remove, reorder stops) | S |  | ● |  |  |  |
+| FR-03-04 | View, save and delete planned trips ("My Trips") | M |  | ● |  |  |  |
+| FR-04-01 | Estimate trip cost by category (transport, accommodation, food, activities) | M | ● |  |  |  |  |
+| FR-04-02 | Set a budget for a trip | M | ● |  |  |  |  |
+| FR-04-03 | Record expenses and track spending against the budget, with an overspend alert | M | ● |  |  |  |  |
+| FR-04-04 | Generate budget-based travel packages / options | S | ● |  |  |  |  |
+| FR-05-01 | Browse restaurants, cafés and local food at a destination | M |  |  |  |  | ● |
+| FR-05-02 | Browse fun activities at a destination | M |  |  |  |  | ● |
+| FR-05-03 | View vehicle rental options (type, estimated price, contact) | S | ● |  |  |  |  |
+| FR-05-04 | View tour packages (details and estimated price) | S | ● |  |  |  |  |
+| FR-06-01 | Show places and services on an interactive map | M |  |  |  |  | ● |
+| FR-06-02 | Show nearby places, restaurants and activities based on location (device GPS on mobile, browser location or chosen point on web) | M |  |  |  |  | ● |
+| FR-06-03 | Show the route between the user and a place, or between itinerary stops | S |  | ● |  |  |  |
+| FR-07-01 | Capture a photo (native camera on mobile, webcam on web) or upload an image | M |  |  | ● |  |  |
+| FR-07-02 | Identify a supported landmark and return a confidence score | M |  |  | ● |  |  |
+| FR-07-03 | Show verified heritage information (name, location, history, significance, key facts) from the database | M |  |  | ● |  |  |
+| FR-07-04 | Clearly inform the user when the image is not recognized or the landmark is unsupported | M |  |  | ● |  |  |
+| FR-07-05 | Open the place details and map from a recognition result | S |  |  | ● |  |  |
+| FR-08-01 | Ask travel questions to the chatbot in natural language (English/Urdu) | M |  |  |  | ● |  |
+| FR-08-02 | Chatbot answers grounded in the system's tourism database (RAG), not invented facts | M |  |  |  |  | ● |
+| FR-08-03 | Chatbot helps with trip planning using budget, destination, duration and interests | S |  | ● |  |  |  |
+| FR-08-04 | Keep chat history for the logged-in user | C |  |  |  |  |  |
+| FR-09-01 | Personalized recommendations of places and activities from interests, budget, destination and duration | M |  | ● |  |  |  |
+| FR-09-02 | Show recommendations on the home/dashboard screen | S |  | ● |  |  |  |
+| FR-10-01 | Watch guide videos for destinations and places | S |  |  |  |  | ● |
+| FR-10-02 | Rate and review places and services | S |  |  |  |  |  |
+| FR-10-03 | View reviews and average ratings | M |  |  |  |  | ● |
+| FR-10-04 | Create and view booking records (reservation records only, no real payment) | S | ● |  |  |  |  |
+| FR-11-01 | View safety and emergency information for a destination (helplines, hospitals, police) | M |  |  |  |  | ● |
+| FR-11-02 | View weather information for a destination | S |  |  |  |  | ● |
+| FR-11-03 | Switch the interface and content language between English and Urdu | M |  |  |  | ● |  |
+| FR-12-01 | Admin logs in to the Admin console with role-based access | M |  |  |  |  |  |
+| FR-12-02 | Admin manages places and heritage records (create, update, delete, verify) | M |  |  | ● |  | ● |
+| FR-12-03 | Admin manages restaurants, activities, rentals, tour packages and cost data | M | ● |  |  |  | ● |
+| FR-12-04 | Admin manages guide videos and safety information | S |  |  |  |  | ● |
+| FR-12-05 | Admin moderates reviews and manages user accounts (activate/block) | S |  |  |  |  |  |
+| FR-12-06 | Admin manages landmark reference images and refreshes the chatbot knowledge index | S |  |  | ● |  |  |
+
+**Coverage per objective**
+
+| Objective | FRs | of which Must | FRs |
+|---|---|---|---|
+| OBJ-1 Smart budget planning | 8 | 4 | FR-04-01..04, FR-05-03, FR-05-04, FR-10-04, FR-12-03 |
+| OBJ-2 Personalized itinerary | 10 | 6 | FR-01-01, FR-01-04, FR-03-01..04, FR-06-03, FR-08-03, FR-09-01, FR-09-02 |
+| OBJ-3 AI heritage recognition with verified information | 7 | 5 | FR-07-01..05, FR-12-02, FR-12-06 |
+| OBJ-4 English and Urdu | 3 | 3 | FR-01-04, FR-08-01, FR-11-03 (and NFR-04, which applies to every screen) |
+| OBJ-5 Essential travel information | 16 | 12 | FR-01-05, FR-02-01..03, FR-05-01, FR-05-02, FR-06-01, FR-06-02, FR-08-02, FR-10-01, FR-10-03, FR-11-01, FR-11-02, FR-12-02..04 |
+
+Every objective is served by at least three FRs, and every objective has at least three **Must** FRs, so each objective is met even if all *Should* and *Could* requirements are delayed.
+
+### 2.6.2 Enabling requirements
+
+Seven FRs do not serve one objective directly. They come from the scope statements of the proposal and Chapter 1 needs, and the objectives depend on them:
+
+| FR | Why it is needed | Need (Ch1) | Enables |
+|---|---|---|---|
+| FR-01-02 | One account on web and mobile; personal data needs a signed-in user | N8 | OBJ-1, OBJ-2 (saved trips and budgets) |
+| FR-01-03 | Users who forget their password must not lose their trips | N8 | OBJ-1, OBJ-2 |
+| FR-02-04 | Keep places of interest for later planning | N10 | OBJ-2 |
+| FR-08-04 | Return to earlier chatbot answers | N5 | OBJ-2, OBJ-5 |
+| FR-10-02 | Reviews written by users feed the ratings that others read (FR-10-03) and the recommendation score | N9 | OBJ-5, OBJ-2 |
+| FR-12-01 | Only admins may change verified content | N11 | OBJ-3, OBJ-5 |
+| FR-12-05 | Keep reviews appropriate and block misuse | N11 | OBJ-5 |
+
+### 2.6.3 Non-functional requirements → objectives
+
+| NFR | OBJ-1 | OBJ-2 | OBJ-3 | OBJ-4 | OBJ-5 | Main reason |
+|---|---|---|---|---|---|---|
+| NFR-01 Performance | ● | ● | ● | | ● | Interactive planning and on-site AI results |
+| NFR-02 Security | ● | ● | | | | Protects personal trips and budgets |
+| NFR-03 Usability | ● | ● | ● | ● | ● | All objectives assume untrained users |
+| NFR-04 Localization | | | | ● | | Urdu support is the objective itself |
+| NFR-05 Reliability of information | | | ● | | ● | Verified heritage and grounded answers |
+| NFR-06 Availability | | | ● | | ● | Information must be reachable during trips |
+| NFR-07 Scalability | | | | | | Constraint on the solution (supports all) |
+| NFR-08 Compatibility | | | | | | Constraint on the solution (supports all) |
+| NFR-09 Maintainability | | | | | | Constraint on the solution (supports all) |
+| NFR-10 Privacy | | | ● | | | AI Camera photos |
+| NFR-11 Cost | | | | | | Proposal constraint (supports all) |
+
+### 2.6.4 Changes from the Chapter 1 baseline and impact on Chapter 3
+
+No requirement was added, removed or renumbered, and no priority or platform changed: the 48 FRs and 11 NFRs of registry §5–§6 are now **final**. The following details were made precise in this chapter. None of them needs a new use case; they are listed so that Chapter 3 (§3.8) can be re-checked.
+
+| FR | Detail made precise | Ch3 / Ch4 impact |
+|---|---|---|
+| FR-01-01 | Preferred language at registration; password rule; age 13–100 | UC-01 already asks for the language; validation as in Ch4 §4.9.1 |
+| FR-01-04 | The user can delete their account (data deleted with it) | Add "delete account" to the brief description of UC-04; Ch4 §4.9.3 already designs the cascade |
+| FR-03-01 | Origin city, number of travellers, duration 1–14 days | UC-09 step 2 can list origin and travellers; already in the Ch4 payload (§4.7.3) |
+| FR-04-03 | Alert threshold 90 % by default (50–100 %) as well as overspend | UC-13 extension 6a; matches `budget.alert_threshold` in Ch4 |
+| FR-06-02 | Default radius 5 km, adjustable 1–25 km | UC-16 "default radius" |
+| FR-08-04 | The user can delete chat sessions | UC-20 brief description |
+| FR-12-02 | Archived records can be restored; reject with a reason | Already in UC-30 (extensions 3a, 6a) |
+
+---
+
+## 2.7 Summary
+
+This chapter specified the requirements of Ghoomo Hamary Sang in the IEEE 830 structure. §2.1 defined the purpose, scope and terms. §2.2 described the product context (Figure 2.1), its twelve modules, its three user classes, its operating environment on the web (current browsers) and on mobile (Android 10+, iOS 15+), twelve design constraints and eight assumptions. §2.3 stated the **48 functional requirements** (30 Must, 17 Should, 1 Could) as testable "shall" statements, with inputs, outputs and the differences between the web and mobile apps. §2.4 specified the user, hardware, software and communications interfaces. §2.5 gave the **11 non-functional requirements** measurable fit criteria and verification methods, plus safety requirements and business rules. §2.6 traced every FR to the proposal objectives; every objective is covered by Must requirements. The registry baseline is now final and is handed to Chapter 3 for the FR → UC re-check and to Chapter 4, whose design already satisfies these statements.
+
+**Open items:** OQ-01 (remap to the university's SRS sample, if provided), OQ-02 (landmark list), OQ-03 (survey results may change priorities) and OQ-04 (approval of the weather and routing services).
