@@ -21,7 +21,7 @@ This chapter analyzes the functional requirements and describes **what** the sys
 | 3.7 | State diagrams | Life cycle of the objects whose state matters |
 | 3.8 | Traceability matrix | Every functional requirement (FR) mapped to at least one use case (UC) |
 
-**Input.** Chapter 2 (SRS) had not been finalized when this chapter was written. The analysis is therefore based on the requirement baseline in `docs/shared/requirements-registry.md`: actors ACT-1 to ACT-6, modules MOD-01 to MOD-12, 48 functional requirements and 11 non-functional requirements. If Chapter 2 changes an FR, only the traceability matrix (§3.8) and the affected use case need to be updated.
+**Input.** Chapter 2 (SRS) had not been finalized when this chapter was written. The analysis is therefore based on the requirement baseline in `docs/shared/requirements-registry.md`: actors ACT-1 to ACT-6, modules MOD-01 to MOD-12, 48 functional requirements and 11 non-functional requirements. If Chapter 2 changes an FR, only the traceability matrix (§3.8) and the affected use case need to be updated. *Update 2026-12-21:* Chapter 2 is now final and changed no FR ID, priority or platform; the details it made precise, and the use cases they touch, are listed in Chapter 2 §2.6.4.
 
 **Notation.** Mermaid does not have a native UML use case shape. In the diagrams, use cases are drawn as rounded ovals, actors as boxes marked «actor», external systems as boxes marked «system», and the system boundary as a large frame. Dotted arrows marked «include», «extend» and «generalization» have their usual UML meaning.
 
