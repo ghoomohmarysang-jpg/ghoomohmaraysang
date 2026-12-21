@@ -393,7 +393,7 @@ The ten key goals listed in the Chapter 3 checklist are described in the fully d
 | Platforms | A (web Admin console only, TD-04) |
 | Preconditions | The Admin is logged in with the Admin role (UC-29) |
 | Success guarantee | The place and its heritage record are stored; only **verified** records are visible to users, AI Camera results and the chatbot |
-| Related requirements | FR-12-01, FR-12-02, FR-12-06 (index refresh); NFR-02, NFR-05; TD-06 |
+| Related requirements | FR-12-01, FR-12-02, FR-12-06 (index refresh); NFR-02, NFR-05; TD-06, TD-20 |
 | Frequency | Daily during data preparation, occasional afterwards |
 
 **Main success scenario**
@@ -401,16 +401,17 @@ The ten key goals listed in the Chapter 3 checklist are described in the fully d
 2. The system lists places with their verification status.
 3. The Admin chooses **New** (or edits an existing record).
 4. The Admin enters the place data (name, city, category, location, timings, entry cost, images) and the heritage data (history, significance, key facts, sources) in English and Urdu.
-5. The Admin submits the record; the system validates it and sets the status to **Pending Verification**.
-6. An Admin checks the facts against the stated source and chooses **Verify**.
+5. The Admin submits the record; the system validates it, records the Admin as its submitter and sets the status to **Pending Verification**.
+6. A **second Admin**, not the one who submitted the record, checks the facts against the stated source and chooses **Verify** (four-eyes check, TD-20).
 7. The system marks the record **Verified** and publishes it.
 8. The system reminds the Admin to refresh the chatbot knowledge index (UC-34).
 
 **Extensions**
 - **5a.** Required fields or the source are missing: the system lists the missing fields.
-- **6a.** The facts cannot be confirmed: the Admin rejects the record with a reason; it returns to **Draft**.
+- **6a.** The facts cannot be confirmed: the second Admin rejects the record with a reason; it returns to **Draft**.
+- **6b.** The Admin who submitted the record tries to verify it: the system refuses and explains that a different Admin must verify it (TD-20).
 - **3a.** The Admin deletes a record: after confirmation, the system archives it and hides it from users (a deleted heritage record can be restored).
-- **4a.** Editing a verified record: it returns to **Pending Verification** until it is verified again, and the previous verified version stays visible meanwhile. *(Whether a second admin must verify is OQ-07.)*
+- **4a.** Editing a verified record: it returns to **Pending Verification** until a second Admin verifies it again, and the previous verified version stays visible meanwhile. The Admin who made the edit counts as the submitter (TD-20).
 
 ### 3.3.2 Brief use case descriptions
 
@@ -538,7 +539,7 @@ The SSDs identify the following system operations. Chapter 4 turns them into RES
 | `sendMessage(sessionId, text, language)` / `getChatHistory()` | UC-19, UC-20 | Guest / Registered User | History only for registered users |
 | `getNearby(lat, lon, radius, category)` / `getRoute(origin, placeId)` | UC-16, UC-17 | Guest | Uses the Map Service for routes |
 | `adminLogin(email, password)` | UC-29 | Admin | Admin role required |
-| `createHeritageRecord(...)` / `verifyHeritageRecord(recordId, decision, reason)` | UC-30 | Admin | Draft → Pending Verification → Verified |
+| `createHeritageRecord(...)` / `verifyHeritageRecord(recordId, decision, reason)` | UC-30 | Admin | Draft → Pending Verification → Verified; the verifier must differ from the submitter (TD-20) |
 | `refreshKnowledgeIndex()` | UC-34 | Admin | Rebuilds the chatbot index from verified records |
 
 ---
@@ -627,7 +628,7 @@ A booking record is only a note kept by the user. All status changes are made by
 | Verified | **Yes** |
 | Archived | No |
 
-This life cycle enforces TD-06 and NFR-05: the AI Camera and the chatbot only ever use **Verified** heritage information. Whether the verifying admin must be different from the author is open (OQ-07).
+This life cycle enforces TD-06 and NFR-05: the AI Camera and the chatbot only ever use **Verified** heritage information. The move from PendingVerification to Verified must be made by a different admin from the one who submitted the record (four-eyes check, TD-20, which answers OQ-07).
 
 ---
 
@@ -736,7 +737,7 @@ Every one of the 48 functional requirements is realized by at least one use case
 
 ## 3.9 Summary
 
-This chapter analyzed the 48 functional requirements of Ghoomo Hamary Sang with object-oriented UML models. It defined **34 use cases** for three human actors (Guest, Registered User and Admin) and three supporting systems, drew a whole-system use case diagram and five detailed diagrams, and described the ten key goals in the fully dressed format and the rest in the brief format. **Six activity diagrams** and **seven system sequence diagrams** describe the main flows, including where the web and mobile clients differ. The **domain model** identifies 21 conceptual classes, and **three state diagrams** define the life cycles of Trip, BookingRecord and HeritageInfo. The traceability matrix shows that every functional requirement is covered by at least one use case. The use cases, system operations, domain classes and state models are handed over to Chapter 4 (Design). Two items are recorded for the team: TD-19 (guest use of the AI features) and OQ-07 (second-admin verification).
+This chapter analyzed the 48 functional requirements of Ghoomo Hamary Sang with object-oriented UML models. It defined **34 use cases** for three human actors (Guest, Registered User and Admin) and three supporting systems, drew a whole-system use case diagram and five detailed diagrams, and described the ten key goals in the fully dressed format and the rest in the brief format. **Six activity diagrams** and **seven system sequence diagrams** describe the main flows, including where the web and mobile clients differ. The **domain model** identifies 21 conceptual classes, and **three state diagrams** define the life cycles of Trip, BookingRecord and HeritageInfo. The traceability matrix shows that every functional requirement is covered by at least one use case. The use cases, system operations, domain classes and state models are handed over to Chapter 4 (Design). Two team decisions shape the model: guests may use the AI features without saving anything (TD-19), and a second admin must verify every heritage record (TD-20, answering OQ-07).
 
 ---
 

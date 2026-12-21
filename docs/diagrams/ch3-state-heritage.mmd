@@ -1,8 +1,8 @@
 stateDiagram-v2
     [*] --> Draft : admin creates record
     Draft --> PendingVerification : submit (required fields + source)
-    PendingVerification --> Verified : admin approves
-    PendingVerification --> Draft : admin rejects with reason
+    PendingVerification --> Verified : second admin approves (not the submitter)
+    PendingVerification --> Draft : second admin rejects with reason
     Verified --> PendingVerification : admin edits facts
     Verified --> Archived : admin deletes / unpublishes
     Archived --> Draft : admin restores
@@ -10,5 +10,6 @@ stateDiagram-v2
     note right of Verified
         Only Verified records are shown to users,
         returned by the AI Camera and indexed
-        for the chatbot (TD-06, NFR-05)
+        for the chatbot (TD-06, NFR-05).
+        Verifier must differ from submitter (TD-20)
     end note

@@ -6,7 +6,7 @@ flowchart TD
     F --> V{"Required fields complete<br/>and source given?"}
     V -- No --> E["Show missing fields"] --> F
     V -- Yes --> SB["Save; record status = Pending Verification"]
-    SB --> RV["Admin reviews facts against the source"]
+    SB --> RV["A second admin (not the submitter)<br/>reviews facts against the source (TD-20)"]
     RV --> OK{"Facts verified?"}
     OK -- No --> RJ["Reject with reason; record returns to Draft"] --> F
     OK -- Yes --> PB["Mark Verified; record becomes visible<br/>to users, AI Camera results and chatbot"]

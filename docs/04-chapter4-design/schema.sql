@@ -137,9 +137,12 @@ CREATE TABLE heritage_info (
     significance_ur  TEXT,
     key_facts        JSONB NOT NULL DEFAULT '[]',             -- [{"en": "...", "ur": "..."}]
     sources          TEXT NOT NULL,                           -- references used for verification
+    submitted_by     UUID REFERENCES app_user(id) ON DELETE SET NULL,  -- admin who last submitted the content
     is_verified      BOOLEAN NOT NULL DEFAULT FALSE,          -- only verified rows are shown (NFR-05)
     verified_by      UUID REFERENCES app_user(id) ON DELETE SET NULL,
-    verified_at      TIMESTAMPTZ
+    verified_at      TIMESTAMPTZ,
+    -- four-eyes check (TD-20): a second admin must verify
+    CONSTRAINT heritage_verifier_differs CHECK (verified_by IS NULL OR submitted_by IS NULL OR verified_by <> submitted_by)
 );
 
 CREATE TABLE landmark_reference_image (

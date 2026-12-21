@@ -1,15 +1,22 @@
 sequenceDiagram
-    actor A as Admin (ACT-3)
+    actor A as Admin, submitter (ACT-3)
+    actor B as Second Admin (ACT-3)
     participant S as :System (Admin console)
     A->>S: adminLogin(email, password)
     S-->>A: admin session (role = Admin)
     A->>S: createHeritageRecord(placeId, history, significance, keyFacts, sources, language)
-    S-->>A: recordId, status = Pending Verification
-    A->>S: verifyHeritageRecord(recordId, decision, reason?)
+    S-->>A: recordId, status = Pending Verification, submittedBy = A
+    opt submitter tries to verify
+        A->>S: verifyHeritageRecord(recordId, approve)
+        S-->>A: refused: a different admin must verify (TD-20)
+    end
+    B->>S: adminLogin(email, password)
+    S-->>B: admin session (role = Admin)
+    B->>S: verifyHeritageRecord(recordId, decision, reason?)
     alt approved
-        S-->>A: status = Verified (published)
-        A->>S: refreshKnowledgeIndex()
-        S-->>A: index refreshed
+        S-->>B: status = Verified (published)
+        B->>S: refreshKnowledgeIndex()
+        S-->>B: index refreshed
     else rejected
-        S-->>A: status = Draft, reason recorded
+        S-->>B: status = Draft, reason recorded
     end

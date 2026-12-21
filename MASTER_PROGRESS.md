@@ -13,7 +13,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 0 | Project Proposal (Markdown + platform addendum; source docx updated) | Team | ✅ | `docs/project-structure`, `docs/source-files` |
 | 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` / `docs/chapter1-iqra-kiran-parts` |
 | 2 | Chapter 2: Software Requirement Specification | Atiqa | ⏳ | – |
-| 3 | Chapter 3: Analysis | Samreen | ✅ (awaiting peer review by Mariyam) | `docs/chapter3-samreen` |
+| 3 | Chapter 3: Analysis | Samreen | ✅ complete, peer-reviewed by Mariyam (re-check §3.8 when Ch2 is final) | `docs/chapter3-samreen` |
 | 4 | Chapter 4: Design | Mariyam | ✅ drafted (awaiting review; UC column to map against Ch3) | `docs/chapter4-mariyam` |
 | 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch3 + Ch4: run `python tools/build_docx.py`) | `tools/docx-build` |
 
@@ -23,7 +23,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | Documentation folder structure | ✅ |
 | Requirements & ID registry (OBJ, ACT, MOD, FR/NFR baseline) | ✅ |
 | Platform matrix (web vs mobile) | ✅ |
-| Technical decisions log (TD-01..19) | ✅ |
+| Technical decisions log (TD-01..20) | ✅ |
 | Glossary | ✅ |
 | Open questions log (OQ-01..07) | ✅ |
 | Work distribution + 4 student checklists | ✅ |
@@ -49,9 +49,9 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 3.6 Domain model (21 conceptual classes) | ✅ |
 | 3.7 State diagrams (Trip, BookingRecord, HeritageInfo) | ✅ |
 | 3.8 Traceability FR → UC (48/48) | ✅ |
-| Confirm TD-19 (guest AI access; was TD-13 before merge with Ch4), answer OQ-07 (second-admin verification) | 👥 |
+| TD-19 (guest AI access; was TD-13 before merge with Ch4) accepted · OQ-07 answered: second admin verifies (TD-20) | ✅ |
 | Re-check §3.8 against final Chapter 2 | ⏳ |
-| Peer review by Mariyam | ⏳ |
+| Peer review by Mariyam | ✅ |
 
 ## Chapter 4: Mariyam
 | Section | Status |
@@ -95,11 +95,12 @@ Pending. Scheduled for later rounds. See the checklists in `docs/team/`.
 **Naming for next rounds:** `docs/chapter2-atiqa`, `docs/chapter3-samreen`, `docs/chapter4-mariyam`, each built from the latest merged state.
 
 ## Open questions needing your input
-See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-03 survey results, OQ-04 weather/routing API, OQ-05 citations, OQ-06 title-page details, OQ-07 second-admin heritage verification).
+See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-03 survey results, OQ-04 weather/routing API, OQ-05 citations, OQ-06 title-page details). OQ-07 is answered (TD-20).
 
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Chapter 3 finished: Mariyam peer review done; TD-19 accepted; OQ-07 answered with TD-20 (second admin verifies heritage records), applied to UC-30, §3.7.3, 3 Ch3 diagrams, Ch4 §4.6/§4.7/§4.9 and `schema.sql`; Ch4 rate limits now cover guests per IP |
 | 2026-12-21 | Merged Chapter 4 into `main` with Chapter 3; removed conflict markers committed by the "docs update" merge; Ch3's guest-AI decision renumbered TD-13 → TD-19 (Ch4 had also used TD-13) |
 | 2026-12-21 | Chapter 4 drafted by Mariyam: 12 diagrams, schema.sql (26 tables), 42 endpoints, AI/security/UI design; registry §8 finalized; TD-03/TD-05 accepted; TD-13..18 added |
 | 2026-12-21 | Chapter 3 (Samreen) drafted: 34 use cases, 23 diagrams, FR → UC 48/48; TD-13 (now TD-19) and OQ-07 added; consistency check 0 errors. See docs/progress/progress-report-02.md |

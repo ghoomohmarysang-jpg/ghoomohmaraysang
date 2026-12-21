@@ -16,7 +16,7 @@
 - [x] 4.9 Security design (auth, RBAC, data protection)
 - [x] 4.10 UI design: web site map, mobile navigation map, low-fidelity wireframes for key screens on both platforms
 - [ ] Peer review by Iqra Kiran *(her task)*
-- [ ] Mariyam reviews Ch3 (Samreen): *blocked until Ch3 is written*
+- [x] Mariyam reviews Ch3 (Samreen): done 2026-12-21
 - [ ] Add UC-nn column to Tables 4.12 and 4.14 after Ch3
 - [ ] Supervisor approval of Open-Meteo + OSRM (OQ-04 / TD-13)
 - [ ] Final landmark list (OQ-02) → dataset size in §4.8.1
