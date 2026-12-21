@@ -1,6 +1,6 @@
 # Chapter 4: Design
 
-> **Prepared by:** Mariyam (Student 4) · **Reviewed by:** Iqra Kiran (Student 1)
+> **Prepared by:** Mariyam (Student 4) · **Reviewed by:** Iqra Kiran (Student 1), 2026-12-21
 > **Project:** Ghoomo Hamary Sang: AI Tourism and Travel Planning System With AI Heritage Recognition
 > **Platforms covered:** Web Application (Next.js), Mobile Application (React Native/Expo, Android & iOS) and the web-only Admin console, on one shared FastAPI backend
 

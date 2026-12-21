@@ -1,6 +1,6 @@
 # Student 4: Mariyam · Chapter 4: Design
 
-**File:** `docs/04-chapter4-design/chapter4.md` · **Branch:** `docs/chapter4-mariyam` · **Status:** ✅ Drafted 2026-12-21 (awaiting peer review)
+**File:** `docs/04-chapter4-design/chapter4.md` · **Branch:** `docs/chapter4-mariyam` · **Status:** ✅ Complete and peer-reviewed 2026-12-21
 **Input:** Use cases, domain model and SSDs from Ch3; NFRs from Ch2; TD log.
 > The design traces to the registry FR/NFR IDs and, since 2026-12-21, to the Ch3 use cases (UC column in Tables 4.12 and 4.14). Ch2 is final since 2026-12-21 (no ID changes).
 
@@ -15,7 +15,7 @@
 - [x] 4.8 AI/algorithm design (recognition model + threshold, RAG pipeline, recommendation + budget filtering pseudocode)
 - [x] 4.9 Security design (auth, RBAC, data protection)
 - [x] 4.10 UI design: web site map, mobile navigation map, low-fidelity wireframes for key screens on both platforms
-- [ ] Peer review by Iqra Kiran *(her task)*
+- [x] Peer review by Iqra Kiran: done 2026-12-21, five fixes applied (`docs/progress/peer-review-ch4-iqra-kiran.md`)
 - [x] Mariyam reviews Ch3 (Samreen): done 2026-12-21
 - [x] Add UC-nn column to Tables 4.12 and 4.14 after Ch3: done 2026-12-21 (42 endpoints and 12 modules mapped; all 34 UCs covered)
 - [ ] Supervisor approval of Open-Meteo + OSRM (OQ-04 / TD-13)
