@@ -22,7 +22,7 @@ CREATE TYPE trip_status      AS ENUM ('draft', 'planned', 'ongoing', 'completed'
 CREATE TYPE expense_category AS ENUM ('transport', 'accommodation', 'food', 'activities', 'other');
 CREATE TYPE booking_type     AS ENUM ('accommodation', 'rental', 'tour_package', 'activity', 'other');
 CREATE TYPE booking_status   AS ENUM ('planned', 'confirmed', 'cancelled');
-CREATE TYPE review_status    AS ENUM ('pending', 'approved', 'rejected');
+CREATE TYPE review_status    AS ENUM ('visible', 'hidden');   -- post-moderation (TD-22)
 CREATE TYPE safety_type      AS ENUM ('helpline', 'police', 'hospital', 'rescue', 'tourist_police', 'advisory');
 CREATE TYPE chat_sender      AS ENUM ('user', 'assistant');
 CREATE TYPE image_split      AS ENUM ('train', 'validation', 'test');
@@ -304,7 +304,7 @@ CREATE TABLE review (
     service_id  UUID REFERENCES service(id) ON DELETE CASCADE,
     rating      SMALLINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
     comment     VARCHAR(1000),
-    status      review_status NOT NULL DEFAULT 'pending',     -- moderated by admin (FR-12-05)
+    status      review_status NOT NULL DEFAULT 'visible',     -- shown at once; an admin can hide it (FR-12-05, TD-22)
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
     CHECK ((place_id IS NULL) <> (service_id IS NULL))         -- exactly one target
 );
@@ -366,5 +366,5 @@ CREATE INDEX ix_chat_message_session ON chat_message(session_id, created_at);
 CREATE VIEW place_rating AS
 SELECT place_id, ROUND(AVG(rating)::numeric, 1) AS avg_rating, COUNT(*) AS review_count
 FROM review
-WHERE status = 'approved' AND place_id IS NOT NULL
+WHERE status = 'visible' AND place_id IS NOT NULL
 GROUP BY place_id;

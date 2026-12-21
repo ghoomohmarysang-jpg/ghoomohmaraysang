@@ -10,6 +10,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 1.0 | 2026-12-21 | Atiqa | First complete SRS: formalizes the Chapter 1 baseline (48 FRs, 11 NFRs) for both platforms; aligned with Chapter 3 use cases and Chapter 4 design decisions |
+| 1.2 | 2026-12-21 | Mariyam (cross-chapter update) | OQ-04 answered (TD-13 approved), OQ-08 answered (reviews shown at once, TD-22), landmark shortlist proposed (TD-21) |
 | 1.1 | 2026-12-21 | Samreen (review) | Peer review: age range (FR-01-01) and trip duration/travellers (FR-03-01) aligned with the Chapter 4 schema; review moderation timing raised as OQ-08 |
 
 ---
@@ -162,7 +163,7 @@ The **Registered User specializes the Guest**: anything a guest can do, a regist
 | C-5 | The Admin console is available on the web only | TD-04 |
 | C-6 | Heritage and historical facts come only from admin-verified database records; the AI identifies a landmark but never writes its history | Proposal; TD-06; NFR-05 |
 | C-7 | A heritage record must be verified by a second admin, not its submitter | TD-20 |
-| C-8 | The AI Camera supports only a defined list of landmarks (15–25 suggested) | TD-08; OQ-02 |
+| C-8 | The AI Camera supports only a defined list of landmarks (proposed shortlist of 20, Chapter 4 Table 4.12a) | TD-08, TD-21; OQ-02 |
 | C-9 | No real payment processing; booking records are informational only | Proposal out-of-scope |
 | C-10 | OpenStreetMap data must be shown with the required attribution ("© OpenStreetMap contributors") on every map | ODbL licence; Chapter 1 §1.10.5 |
 | C-11 | The full interface must work in English and Urdu, including right-to-left layout | OBJ-4; NFR-04 |
@@ -178,7 +179,7 @@ The product will include: (1) short in-app help hints on the first use of the tr
 |---|---|---|
 | D-1 | The team prepares and verifies tourism, cost and heritage data for the selected destinations before the demo | Itineraries, estimates and the chatbot would have too little data; FR-03-02, FR-04-01 and FR-08-02 depend on it |
 | D-2 | The list of destinations and supported landmarks is confirmed (OQ-02) | The landmark dataset and model cannot be finalized (FR-07-02) |
-| D-3 | The supervisor approves Open-Meteo for weather and OSRM for routing (OQ-04, TD-13) | Another free service must be chosen; FR-06-03 and FR-11-02 keep the same behaviour |
+| D-3 | Open-Meteo (weather) and OSRM (routing) stay available within their free usage limits. *The supervisor approved both on 2026-12-21 (TD-13, OQ-04)* | Another free service must be chosen; FR-06-03 and FR-11-02 keep the same behaviour |
 | D-4 | Free GPU time (Colab/Kaggle) is enough to fine-tune the recognition model | Use the smaller EfficientNet-B0 fallback (TD-15) |
 | D-5 | A free SMTP service is available for password-reset emails | FR-01-03 (Should) is delayed; admins can reset accounts manually |
 | D-6 | Users have an Internet connection while using the system | Only cached mobile content is visible offline |
@@ -397,8 +398,8 @@ The Admin console is not available in the mobile app (TD-04). Admin create, upda
 | PostgreSQL 16 + PostGIS 3 | Backend ↔ database | Persistent data and spatial queries (nearby, distances) | Accessed only by the backend; not exposed to the Internet |
 | Redis 7 | Backend ↔ cache | Cache, rate-limit counters, cached weather and routes | Internal only |
 | ACT-4 Map Service: OpenStreetMap tiles | Clients → tile server | Map display (MapLibre GL JS / MapLibre React Native) | Free tile source within its usage policy, with attribution (C-10) |
-| ACT-4 Map Service: OSRM routing | Backend → OSRM | Routes, distances and travel times (FR-06-03) | Called only by the backend; routes cached for 24 hours (TD-13, pending OQ-04) |
-| ACT-5 Weather Service: Open-Meteo | Backend → Open-Meteo | Current weather and 5-day forecast (FR-11-02) | No API key; called only by the backend; cached for 30 minutes (TD-13, pending OQ-04) |
+| ACT-4 Map Service: OSRM routing | Backend → OSRM | Routes, distances and travel times (FR-06-03) | Called only by the backend; routes cached for 24 hours (TD-13, approved by the supervisor) |
+| ACT-5 Weather Service: Open-Meteo | Backend → Open-Meteo | Current weather and 5-day forecast (FR-11-02) | No API key; called only by the backend; cached for 30 minutes (TD-13, approved by the supervisor) |
 | Email (SMTP) service | Backend → SMTP server | Password-reset emails (FR-01-03) | Free-tier SMTP over TLS; credentials kept in server environment variables |
 | Video hosting | Clients → video host | Guide videos (FR-10-01) | Videos are linked or embedded from a free host (e.g. YouTube embed) or served from the media volume |
 
@@ -591,4 +592,6 @@ No requirement was added, removed or renumbered, and no priority or platform cha
 
 This chapter specified the requirements of Ghoomo Hamary Sang in the IEEE 830 structure. §2.1 defined the purpose, scope and terms. §2.2 described the product context (Figure 2.1), its twelve modules, its three user classes, its operating environment on the web (current browsers) and on mobile (Android 10+, iOS 15+), twelve design constraints and eight assumptions. §2.3 stated the **48 functional requirements** (30 Must, 17 Should, 1 Could) as testable "shall" statements, with inputs, outputs and the differences between the web and mobile apps. §2.4 specified the user, hardware, software and communications interfaces. §2.5 gave the **11 non-functional requirements** measurable fit criteria and verification methods, plus safety requirements and business rules. §2.6 traced every FR to the proposal objectives; every objective is covered by Must requirements. The registry baseline is now final and is handed to Chapter 3 for the FR → UC re-check and to Chapter 4, whose design already satisfies these statements.
 
-**Open items:** OQ-08 (are reviews shown at once and hidden later, or held until an admin approves them; FR-10-02, FR-10-03, FR-12-05), OQ-01 (remap to the university's SRS sample, if provided), OQ-02 (landmark list), OQ-03 (survey results may change priorities) and OQ-04 (approval of the weather and routing services).
+**Decided since version 1.0:** reviews are shown at once and an admin can hide them (TD-22, OQ-08); the supervisor approved Open-Meteo and OSRM (TD-13, OQ-04).
+
+**Open items:** OQ-01 (remap to the university's SRS sample, if provided), OQ-02 (confirmation of the proposed landmark shortlist, TD-21) and OQ-03 (survey results may change priorities).
