@@ -15,7 +15,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 2 | Chapter 2: Software Requirement Specification | Atiqa | ✅ complete, peer-reviewed by Samreen (OQ-01 remap if the sample arrives) | `docs/chapter2-atiqa`, `docs/chapter2-review-samreen` |
 | 3 | Chapter 3: Analysis | Samreen | ✅ complete, peer-reviewed by Mariyam; §3.8 re-checked against final Ch2 | `docs/chapter3-samreen` |
 | 4 | Chapter 4: Design | Mariyam | ✅ complete, traced to Ch3 use cases, peer-reviewed by Iqra Kiran | `docs/chapter4-mariyam`, `docs/chapter4-review-iqra` |
-| 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch2, Ch3 + Ch4: run `python tools/build_docx.py`) | `tools/docx-build` |
+| 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | ✅ rebuilt 2026-12-21 with Proposal + Ch1–Ch4 (42 figures, 97 tables); title page still needs OQ-06 details | `tools/docx-build` |
 
 ## Foundation
 | Item | Status |
@@ -67,7 +67,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | Weather/routing approval | ✅ supervisor approved Open-Meteo + OSRM (TD-13 Accepted, OQ-04) |
 | AI Camera landmark list → dataset size (§4.8.1) | 🟡 shortlist of 20 proposed (Table 4.12a, TD-21); 👥 team confirmation (OQ-02) |
 | Review moderation (OQ-08) | ✅ post-moderated (TD-22); schema `visible`/`hidden` |
-| Rebuild DOCX with Ch4 | ⏳ (run `python tools/build_docx.py`; Python was not available on the drafting machine) |
+| Rebuild DOCX with Ch4 | ✅ rebuilt 2026-12-21 with `python tools/build_docx.py` (all five parts) |
 
 ## Chapter 2: Atiqa
 | Section | Status |
@@ -117,6 +117,7 @@ See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list: shor
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Compiled DOCX rebuilt with the real Python tools (render, check: 0 errors / 0 warnings, build): Proposal + Ch1–Ch4, 42 figures, 97 tables. Remaining placeholders: title page (OQ-06) and Appendix 1-C (OQ-03) |
 | 2026-12-21 | Iqra Kiran’s remaining items: OQ-05 citations checked: Layla and Mindtrip verified and re-cited, Zhang et al. (2025) completed with DOI, Smirnov et al. matched to a 2013 chapter; Pawar, Murali, Chakraborty & Biswal not found online (still open). Survey/interviews (OQ-03) still need real responses from the team |
 | 2026-12-21 | Mariyam’s remaining items: supervisor approved Open-Meteo + OSRM (TD-13 Accepted, OQ-04 closed); AI Camera shortlist of 20 landmarks and dataset size added to Ch4 §4.8.1 (TD-21 Proposed, OQ-02 awaiting team confirmation); OQ-08 answered: reviews post-moderated (TD-22), schema and Ch4 updated; Ch2 v1.2 |
 | 2026-12-21 | Iqra Kiran peer-reviewed Chapter 4: `heritage_info` status/pending_content/rejection_reason (Ch3 §3.7.3), DELETE `/users/me` and chat sessions, heritage reject endpoint, booking *Completed* derived, recommendation reason; ERD and class diagram re-rendered. All four peer reviews are now done |

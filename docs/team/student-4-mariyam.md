@@ -22,4 +22,4 @@
 - [x] Landmark list → dataset size in §4.8.1: shortlist of 20 landmarks in 10 destinations proposed (Table 4.12a, TD-21); dataset ≥ 3,000 photos + ≥ 300 "other building" photos
 - [x] OQ-08 answered: reviews post-moderated (TD-22); schema `review_status` = `visible`/`hidden`
 - [ ] **Team action:** confirm or change the landmark shortlist (OQ-02); the dataset size follows automatically
-- [ ] Rebuild the DOCX with `python tools/build_docx.py` (needs a machine with Python)
+- [x] Rebuild the DOCX with `python tools/build_docx.py`: done 2026-12-21, all five parts included
