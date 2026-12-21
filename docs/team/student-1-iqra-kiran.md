@@ -27,7 +27,7 @@
 - [x] References
 - [ ] **Team action:** run the survey (≥ 30 responses) and 3–5 interviews, then fill in Appendix 1-C (OQ-03)
 - [ ] **Team action:** verify the Layla/Mindtrip citations (OQ-05)
-- [ ] Peer review by Atiqa
+- [x] Peer review by Atiqa (2026-12-21: accepted with three small corrections, see `docs/progress/peer-review-ch1-atiqa.md`)
 
 ## Expected documentation
 Chapter 1 Markdown (≈ 15–20 pages in DOCX), diagrams `ch1-*.mmd`, an updated registry baseline, and updated MASTER_PROGRESS.

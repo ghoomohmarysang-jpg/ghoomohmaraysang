@@ -10,7 +10,7 @@
 
 This chapter turns the requirement baseline (registry §5–§6: 48 FRs and 11 NFRs) into a buildable design. It covers the architecture, components, deployment, classes, the main runtime interactions, the database, the REST API, the AI algorithms, security and the user interface on both platforms.
 
-> **Input status.** This design traces to the **FR/NFR IDs in the registry** and to the **use cases UC-01..UC-34 of Chapter 3** (registry §7, §3.8). Table 4.12 (REST endpoints) and Table 4.14 (modules → design elements) carry a UC column, so every endpoint and module maps to at least one use case and all 34 use cases are covered. Chapter 2 (SRS) is still pending; the NFR IDs used here are the registry baseline.
+> **Input status.** This design traces to the **FR/NFR IDs in the registry** and to the **use cases UC-01..UC-34 of Chapter 3** (registry §7, §3.8). Table 4.12 (REST endpoints) and Table 4.14 (modules → design elements) carry a UC column, so every endpoint and module maps to at least one use case and all 34 use cases are covered. Chapter 2 (SRS) was finalized on 2026-12-21 without changing any FR/NFR ID, so the traceability in this chapter still holds; its measurable NFR fit criteria (Ch2 §2.5) match the limits designed here.
 
 ### 4.1.1 Design goals
 

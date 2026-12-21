@@ -2,7 +2,7 @@
 
 **File:** `docs/04-chapter4-design/chapter4.md` · **Branch:** `docs/chapter4-mariyam` · **Status:** ✅ Drafted 2026-12-21 (awaiting peer review)
 **Input:** Use cases, domain model and SSDs from Ch3; NFRs from Ch2; TD log.
-> The design traces to the registry FR/NFR IDs and, since 2026-12-21, to the Ch3 use cases (UC column in Tables 4.12 and 4.14). Ch2 is still pending.
+> The design traces to the registry FR/NFR IDs and, since 2026-12-21, to the Ch3 use cases (UC column in Tables 4.12 and 4.14). Ch2 is final since 2026-12-21 (no ID changes).
 
 ## Task checklist
 - [x] 4.1 System architecture (layered client–server: Web + Mobile clients → FastAPI → services → PostgreSQL/PostGIS, Redis, FAISS, model store)

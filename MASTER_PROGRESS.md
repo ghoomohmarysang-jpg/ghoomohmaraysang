@@ -12,10 +12,10 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 |---|---|---|---|---|
 | 0 | Project Proposal (Markdown + platform addendum; source docx updated) | Team | ✅ | `docs/project-structure`, `docs/source-files` |
 | 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` / `docs/chapter1-iqra-kiran-parts` |
-| 2 | Chapter 2: Software Requirement Specification | Atiqa | ⏳ | – |
+| 2 | Chapter 2: Software Requirement Specification | Atiqa | ✅ complete (awaiting peer review by Samreen; OQ-01 remap if the sample arrives) | `docs/chapter2-atiqa` |
 | 3 | Chapter 3: Analysis | Samreen | ✅ complete, peer-reviewed by Mariyam (re-check §3.8 when Ch2 is final) | `docs/chapter3-samreen` |
 | 4 | Chapter 4: Design | Mariyam | ✅ drafted, traced to Ch3 use cases (awaiting peer review by Iqra Kiran) | `docs/chapter4-mariyam` |
-| 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch3 + Ch4: run `python tools/build_docx.py`) | `tools/docx-build` |
+| 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch2, Ch3 + Ch4: run `python tools/build_docx.py`) | `tools/docx-build` |
 
 ## Foundation
 | Item | Status |
@@ -36,7 +36,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 1.1–1.12 chapter sections (4 diagrams, 6 tables + comparison) | ✅ |
 | Appendices (questionnaire, interview guide, results template) | ✅ |
 | Verify Layla/Mindtrip citations, complete paper bibliographic details | 👥 OQ-05 |
-| Peer review by Atiqa | ⏳ |
+| Peer review by Atiqa | ✅ accepted with 3 small corrections (`docs/progress/peer-review-ch1-atiqa.md`) |
 | Real survey/interview results | 👥 OQ-03 |
 
 ## Chapter 3: Samreen
@@ -50,7 +50,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 3.7 State diagrams (Trip, BookingRecord, HeritageInfo) | ✅ |
 | 3.8 Traceability FR → UC (48/48) | ✅ |
 | TD-19 (guest AI access; was TD-13 before merge with Ch4) accepted · OQ-07 answered: second admin verifies (TD-20) | ✅ |
-| Re-check §3.8 against final Chapter 2 | ⏳ |
+| Re-check §3.8 against final Chapter 2 | ⏳ (Ch2 is final; no FR ID changed, details to check in Ch2 §2.6.4) |
 | Peer review by Mariyam | ✅ |
 
 ## Chapter 4: Mariyam
@@ -68,7 +68,18 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | Rebuild DOCX with Ch4 | ⏳ (run `python tools/build_docx.py`; Python was not available on the drafting machine) |
 
 ## Chapter 2: Atiqa
-Pending. Scheduled for later rounds. See the checklists in `docs/team/`.
+| Section | Status |
+|---|---|
+| 2.1 Introduction (purpose, scope, definitions, references, overview) | ✅ |
+| 2.2 Overall description: context diagram, product functions, user classes, operating environment, constraints C-1..C-12, assumptions D-1..D-8 | ✅ |
+| 2.3 Functional requirements: 12 module tables, 48 FRs (30 M / 17 S / 1 C), web vs mobile notes | ✅ |
+| 2.4 External interfaces: UI, hardware, software, communications | ✅ |
+| 2.5 NFR-01..11 with fit criteria and verification; safety; business rules | ✅ |
+| 2.6 Traceability OBJ → FR, enabling FRs, NFR → OBJ, changes vs baseline · 2.7 summary | ✅ |
+| Registry §5–§6 final (no ID/priority/platform change; NFR fit criteria) | ✅ |
+| Peer review of Ch1 (Atiqa’s duty) | ✅ |
+| Peer review by Samreen | ⏳ |
+| Remap to the university SRS sample | 👥 OQ-01 (sample not provided) |
 
 ## Git branches
 **All branches are merged into `main`:** `docs/source-files` and `docs/update-progress` (PR #1, PR #2; the latter contains `docs/project-structure`, Chapter 1 and the tools), `docs/chapter1-iqra-kiran-parts` (merged by Iqra Kiran, no file changes), and the Chapter 3 and Chapter 4 branches below.
@@ -78,6 +89,7 @@ Pending. Scheduled for later rounds. See the checklists in `docs/team/`.
 | `docs/chapter3-samreen` | `main` | Chapter 3 in 5 commits (diagrams, 3.0–3.3, 3.4–3.5, 3.6–3.7, 3.8) + registry §7, TD-19 (first numbered TD-13), OQ-07 | Merged into `main` |
 | `docs/update-progress-ch3` | `docs/chapter3-samreen` | This tracker, Samreen's checklist, progress report 02 | Merged into `main` |
 | `docs/chapter4-mariyam` | `main` | Chapter 4 in 6 commits: diagrams, 4.1–4.3, 4.4–4.5, 4.6 + schema, 4.7–4.9, 4.10–4.12 + tracker | Merged into `main` |
+| `docs/chapter2-atiqa` | `main` | Chapter 2 in 5 commits (context diagram, 2.1–2.2, 2.3, 2.4–2.5, 2.6 + registry) + Ch1 peer review + trackers | Merged into `main` |
 
 ### Earlier branches
 
@@ -100,6 +112,7 @@ See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-0
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Chapter 2 (Atiqa) complete: SRS §2.1–2.7, context diagram, 48 FRs as shall-statements, NFR fit criteria, OBJ → FR traceability; registry §5–§6 final (no ID changes); Atiqa’s peer review of Chapter 1 done (3 small fixes). See docs/progress/progress-report-03.md |
 | 2026-12-21 | Chapter 4: added a UC (Ch3) column to Table 4.12 (42 endpoints) and Table 4.14 (12 modules), covering all 34 use cases; updated the §4.1 input-status note and the §4.12 open items |
 | 2026-12-21 | Chapter 3 finished: Mariyam peer review done; TD-19 accepted; OQ-07 answered with TD-20 (second admin verifies heritage records), applied to UC-30, §3.7.3, 3 Ch3 diagrams, Ch4 §4.6/§4.7/§4.9 and `schema.sql`; Ch4 rate limits now cover guests per IP |
 | 2026-12-21 | Merged Chapter 4 into `main` with Chapter 3; removed conflict markers committed by the "docs update" merge; Ch3's guest-AI decision renumbered TD-13 → TD-19 (Ch4 had also used TD-13) |

@@ -14,4 +14,4 @@
 - [x] 3.8 Traceability matrix FR → UC; UC IDs added to the registry §7 (UC-01..UC-34, 48/48 FRs covered)
 - [x] Peer review by Mariyam (done 2026-12-21)
 - [x] Team decisions: TD-19 (guest AI access) accepted; OQ-07 answered: a second admin must verify heritage records (TD-20). UC-30, §3.7.3, the heritage activity/SSD/state diagrams and the system operations updated
-- [ ] My own review duty: Ch2 (Atiqa), once it is written: check every FR is realizable as a use case and the actors match
+- [ ] My own review duty: Ch2 (Atiqa) is written (2026-12-21): check every FR is realizable as a use case and the actors match; re-check §3.8 against Ch2 §2.6.4

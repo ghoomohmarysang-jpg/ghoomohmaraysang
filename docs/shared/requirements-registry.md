@@ -59,9 +59,9 @@
 | MOD-11 | Safety, Emergency, Weather & Language | OBJ-4, OBJ-5 | OBJ-4, OBJ-5; methodology: "Weather" |
 | MOD-12 | Admin Content Management | OBJ-3, OBJ-5 | Gantt task 4, "Admin Module"; "prepared and verified database" |
 
-## 5. Functional requirements baseline
+## 5. Functional requirements (final, Chapter 2)
 
-> Chapter 1 gathered this baseline and Chapter 2 formalizes it into detailed SRS statements. Each FR traces to the proposal; see the Source column in Chapter 1 §1.8.
+> Chapter 1 gathered this baseline and Chapter 2 formalized it into detailed SRS statements (`docs/02-chapter2-srs/chapter2.md` §2.3). **Final as of 2026-12-21:** no FR was added, removed or renumbered, and no priority or platform changed. Each FR traces to the proposal (Chapter 1 §1.8) and to the objectives (Chapter 2 §2.6).
 
 | ID | Requirement (short) | Platform | Priority | OBJ |
 |---|---|---|---|---|
@@ -114,21 +114,23 @@
 | FR-12-05 | Admin moderates reviews and manages user accounts (activate/block) | A | S | – |
 | FR-12-06 | Admin manages landmark reference images and refreshes the chatbot knowledge index | A | S | OBJ-3 |
 
-## 6. Non-functional requirements baseline
+## 6. Non-functional requirements (final, Chapter 2)
 
-| ID | Category | Requirement (short) |
-|---|---|---|
-| NFR-01 | Performance | Normal pages and API calls respond within 3 s; AI Camera results within 10 s; chatbot first response within 8 s (typical conditions) |
-| NFR-02 | Security | Passwords hashed (bcrypt/argon2); JWT access/refresh tokens; HTTPS only; role-based access (User/Admin) |
-| NFR-03 | Usability | A first-time user can plan a trip without training; responsive web layout; touch-friendly mobile UI |
-| NFR-04 | Localization | Full English and Urdu support, including right-to-left (RTL) layout for Urdu |
-| NFR-05 | Reliability of information | Heritage and historical facts are shown only from admin-verified records; AI must not invent facts |
-| NFR-06 | Availability | Target 99% uptime during evaluation; graceful error messages when AI or external services are down |
-| NFR-07 | Scalability | Stateless API containers that scale horizontally; Redis caching of frequent queries |
-| NFR-08 | Portability / Compatibility | Web: latest Chrome, Edge, Firefox, Safari. Mobile: Android 10+ and iOS 15+ |
-| NFR-09 | Maintainability | Modular services, shared TypeScript types/API client for web and mobile, documented REST API (OpenAPI) |
-| NFR-10 | Privacy | Uploaded photos are used only for recognition and are not stored without consent; personal data is not shared |
-| NFR-11 | Cost constraint | Only open-source tools and free-tier services; no costly commercial APIs (proposal out-of-scope) |
+> Final as of 2026-12-21. The full statement and verification method of each NFR are in Chapter 2 §2.5; the fit criterion below is its short, measurable form.
+
+| ID | Category | Requirement (short) | Fit criterion (Ch2 §2.5) |
+|---|---|---|---|
+| NFR-01 | Performance | Normal pages and API calls respond within 3 s; AI Camera results within 10 s; chatbot first response within 8 s (typical conditions) | 95 % of pages/API calls ≤ 3 s; AI Camera ≤ 10 s; chatbot first response ≤ 8 s; itinerary ≤ 10 s (≤ 7 days), 50 concurrent users |
+| NFR-02 | Security | Passwords hashed (bcrypt/argon2); JWT access/refresh tokens; HTTPS only; role-based access (User/Admin) | Argon2id/bcrypt hashes; access token 15 min, refresh 7 days with rotation; HTTPS; admin endpoints refuse non-admins (403); no access to other users’ records; 5 login attempts/min |
+| NFR-03 | Usability | A first-time user can plan a trip without training; responsive web layout; touch-friendly mobile UI | ≥ 80 % of new test users (≥ 5 per platform) plan a trip unaided in ≤ 5 min and recognize a landmark in ≤ 2 min; 360–1920 px; touch targets ≥ 44 pt; WCAG 2.1 AA |
+| NFR-04 | Localization | Full English and Urdu support, including right-to-left (RTL) layout for Urdu | 100 % of UI strings in en and ur; RTL Urdu screens; Urdu text on every verified heritage record; chatbot replies in the question’s language |
+| NFR-05 | Reliability of information | Heritage and historical facts are shown only from admin-verified records; AI must not invent facts | 0 unverified heritage facts shown; ≥ 90 % of chatbot test answers grounded; wrong landmark accepted in < 5 % of test photos; second-admin verification (TD-20) |
+| NFR-06 | Availability | Target 99% uptime during evaluation; graceful error messages when AI or external services are down | ≥ 99 % uptime in evaluation; rest of system works when AI/external services are down; daily restorable backup |
+| NFR-07 | Scalability | Stateless API containers that scale horizontally; Redis caching of frequent queries | Stateless API; second container by configuration only; Redis caching; ≥ 50 concurrent users on one VM within NFR-01 |
+| NFR-08 | Portability / Compatibility | Web: latest Chrome, Edge, Firefox, Safari. Mobile: Android 10+ and iOS 15+ | All Must FRs pass on the latest two versions of Chrome, Edge, Firefox, Safari and on Android 10/latest and iOS 15/latest |
+| NFR-09 | Maintainability | Modular services, shared TypeScript types/API client for web and mobile, documented REST API (OpenAPI) | Monorepo per module; shared TS types/client; every endpoint in OpenAPI; ≥ 60 % backend line coverage; lint passes in CI |
+| NFR-10 | Privacy | Uploaded photos are used only for recognition and are not stored without consent; personal data is not shared | Photos not stored without opt-in, EXIF removed when stored; minimal personal data; nothing shared with third parties; account deletion removes personal records |
+| NFR-11 | Cost constraint | Only open-source tools and free-tier services; no costly commercial APIs (proposal out-of-scope) | Only open-source libraries/models and free or free-tier services; no paid commercial API calls |
 
 ## 7. Use cases
 
@@ -186,3 +188,4 @@
 | 2026-12-19 | Initial registry: OBJ, ACT, MOD, FR/NFR baseline from the proposal | Iqra Kiran / Ch1 |
 | 2026-12-21 | §7: added use cases UC-01..UC-34, each mapped to FRs (all 48 FRs covered) | Samreen / Ch3 |
 | 2026-12-21 | §8 finalized: 26 entities (added RefreshToken, PasswordResetToken, Destination, TransportFare, TripInterest); table naming rule | Mariyam / Ch4 |
+| 2026-12-21 | §5–§6 finalized by the SRS: no ID, priority or platform changed; fit-criterion column added to §6 | Atiqa / Ch2 |

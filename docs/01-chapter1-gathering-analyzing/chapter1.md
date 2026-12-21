@@ -210,10 +210,12 @@ Needs were prioritized with **MoSCoW**, using the proposal's objectives as the m
 |---|---|
 | Must | N1, N2, N3, N4, N6, N7, N8, N11 |
 | Should | N5 (chatbot), N9, N10 |
-| Could | Chat history, advanced route optimization |
+| Could | Chat history; advanced route optimization (multi-stop optimization beyond the basic routes of FR-06-03; not in the baseline) |
 | Won't (this release) | Real payments, real-time availability, recognition of all world landmarks, professional travel-agent services, paid commercial APIs (proposal out-of-scope) |
 
 > The chatbot is listed as *Should*, not *Must*, because the core objectives (OBJ-1..5) can be met without it. It remains fully in scope, as in the proposal.
+>
+> **Need priority vs requirement priority.** The priorities above are for *needs*. Each functional requirement has its own priority in the registry (§5), finalized in Chapter 2 §2.3.1, and it can be higher than the priority of its need. For example, FR-08-01 and FR-08-02 are *Must* (if the chatbot is delivered, it must accept English/Urdu questions and answer only from verified data), and FR-02-04, FR-03-04 and FR-10-03 are *Must* because *Must* needs (N1, N3) also depend on them.
 
 ---
 
@@ -229,7 +231,7 @@ The user needs were converted into **12 modules**, **48 functional requirements*
 | N2 | MOD-04, MOD-05 | FR-04-01..04, FR-05-03, FR-05-04 | NFR-01 | OBJ-1 |
 | N3 | MOD-03, MOD-09 | FR-03-01..04, FR-09-01, FR-09-02 | NFR-01, NFR-03 | OBJ-2 |
 | N4 | MOD-07 | FR-07-01..05 | NFR-01, NFR-05, NFR-10 | OBJ-3 |
-| N5 | MOD-08 | FR-08-01..04 | NFR-01, NFR-05 | OBJ-2, OBJ-5 |
+| N5 | MOD-08 | FR-08-01..04 | NFR-01, NFR-04, NFR-05 | OBJ-2, OBJ-4, OBJ-5 |
 | N6 | MOD-11, MOD-01 | FR-11-03, FR-01-04 | NFR-04 | OBJ-4 |
 | N7 | MOD-11 | FR-11-01, FR-11-02 | NFR-06 | OBJ-5 |
 | N8 | MOD-01 (all modules) | FR-01-01..03, FR-01-05 | NFR-08, NFR-09, NFR-02 | – |
