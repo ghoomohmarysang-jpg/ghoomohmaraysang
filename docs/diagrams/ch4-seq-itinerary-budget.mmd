@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor U as Tourist
+    participant C as Client (Web wizard / Mobile wizard)
+    participant API as FastAPI /trips
+    participant TS as TripService
+    participant RS as Recommender
+    participant IP as ItineraryPlanner
+    participant BS as BudgetService
+    participant DB as PostgreSQL + PostGIS
+    U->>C: Enter destination, start date, days, budget, interests
+    C->>API: POST /api/v1/trips
+    API->>TS: createTrip(dto)
+    TS->>DB: INSERT trip, trip_interest, budget
+    C->>API: POST /api/v1/trips/{id}/generate
+    API->>TS: generateItinerary(id)
+    TS->>DB: Candidate places & activities in destination (published)
+    DB-->>TS: candidates with location, fee, visit time, rating
+    TS->>RS: score(user interests, candidates)
+    RS-->>TS: ranked candidates
+    TS->>BS: estimate fixed costs (transport fare, accommodation × nights, food × days)
+    BS-->>TS: fixed cost, remaining activity budget
+    TS->>RS: fitBudget(ranked, activity budget)
+    RS-->>TS: selected stops
+    TS->>IP: plan(selected, days, opening hours)
+    IP->>IP: Cluster by location into days, order by nearest neighbour, fit 9:00–19:00
+    IP-->>TS: day plans
+    TS->>DB: INSERT itinerary_item rows, UPDATE budget category estimates
+    TS-->>API: trip + itinerary + cost breakdown
+    API-->>C: 201 TripDetail
+    alt estimate > budget
+        C-->>U: Warning + cheaper alternatives (packages, fewer paid stops)
+    else within budget
+        C-->>U: Day tabs with stops, map and budget chart
+    end

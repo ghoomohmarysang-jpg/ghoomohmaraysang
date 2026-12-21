@@ -1,0 +1,112 @@
+erDiagram
+    app_user ||--o{ refresh_token : has
+    app_user ||--o{ password_reset_token : requests
+    app_user ||--o{ user_interest : selects
+    category ||--o{ user_interest : ""
+    app_user ||--o{ favorite : saves
+    place ||--o{ favorite : ""
+    destination ||--o{ place : contains
+    category ||--o{ place : classifies
+    place ||--o{ place_image : has
+    place ||--o| heritage_info : "described by"
+    heritage_info ||--o{ landmark_reference_image : "trained with"
+    app_user ||--o{ recognition_log : performs
+    place ||--o{ recognition_log : "result of"
+    destination ||--o{ service : offers
+    destination ||--o{ tour_package : offers
+    destination ||--o{ transport_fare : "from / to"
+    app_user ||--o{ trip : plans
+    destination ||--o{ trip : "visited in"
+    trip ||--o{ trip_interest : has
+    category ||--o{ trip_interest : ""
+    trip ||--o{ itinerary_item : contains
+    place |o--o{ itinerary_item : "stop at"
+    service |o--o{ itinerary_item : "stop at"
+    trip ||--|| budget : has
+    budget ||--o{ expense : records
+    app_user ||--o{ review : writes
+    place |o--o{ review : receives
+    service |o--o{ review : receives
+    app_user ||--o{ booking_record : keeps
+    trip |o--o{ booking_record : "part of"
+    service |o--o{ booking_record : for
+    tour_package |o--o{ booking_record : for
+    place |o--o{ guide_video : features
+    destination |o--o{ guide_video : features
+    destination |o--o{ safety_info : lists
+    app_user ||--o{ chat_session : opens
+    chat_session ||--o{ chat_message : contains
+
+    app_user {
+        uuid id PK
+        varchar email UK
+        varchar password_hash
+        user_role role
+        app_language preferred_language
+        bool is_active
+    }
+    destination {
+        int id PK
+        varchar name_en UK
+        geography location
+    }
+    category {
+        int id PK
+        varchar slug UK
+    }
+    place {
+        uuid id PK
+        int destination_id FK
+        int category_id FK
+        geography location
+        numeric entry_fee_pkr
+        bool is_published
+    }
+    heritage_info {
+        uuid id PK
+        uuid place_id FK,UK
+        varchar model_label UK
+        bool is_verified
+    }
+    service {
+        uuid id PK
+        int destination_id FK
+        service_type type
+        numeric price_min_pkr
+    }
+    trip {
+        uuid id PK
+        uuid user_id FK
+        int destination_id FK
+        date start_date
+        smallint duration_days
+    }
+    itinerary_item {
+        uuid id PK
+        uuid trip_id FK
+        smallint day_number
+        smallint position
+    }
+    budget {
+        uuid id PK
+        uuid trip_id FK,UK
+        numeric total_pkr
+    }
+    expense {
+        uuid id PK
+        uuid budget_id FK
+        expense_category category
+        numeric amount_pkr
+    }
+    review {
+        uuid id PK
+        uuid user_id FK
+        smallint rating
+        review_status status
+    }
+    recognition_log {
+        uuid id PK
+        varchar predicted_label
+        numeric confidence
+        bool recognized
+    }
