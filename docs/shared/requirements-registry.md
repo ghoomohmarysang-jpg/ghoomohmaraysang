@@ -179,5 +179,5 @@
 ## Changelog
 | Date | Change | By |
 |---|---|---|
-| 2026-12-19 | Initial registry: OBJ, ACT, MOD, FR/NFR baseline from the proposal | Project lead (Claude) for Iqra Kiran / Ch1 |
+| 2026-12-19 | Initial registry: OBJ, ACT, MOD, FR/NFR baseline from the proposal | Iqra Kiran / Ch1 |
 | 2026-12-21 | §7: added use cases UC-01..UC-34, each mapped to FRs (all 48 FRs covered) | Samreen / Ch3 |
