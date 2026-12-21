@@ -107,3 +107,75 @@ ghoomo-hamary-sang/
 
 ---
 
+## 4.4 Detailed Class Design
+
+The class design has two views: the **domain model** (entities with their attributes, operations and associations) and the **service layer** (classes that carry the business logic).
+
+### 4.4.1 Domain classes
+
+![Figure 4.4: Domain class diagram](../diagrams/rendered/ch4-class-domain.png)
+
+Key design choices:
+
+- **`Place` and `HeritageInfo` are separate.** Every landmark is a place, but only some places have verified heritage content. `HeritageInfo.modelLabel` is the link between the recognition model's output class and the database (TD-06).
+- **`Service` is one class with a `type`** (restaurant, café, activity, rental, accommodation) instead of five classes. They share almost all attributes; type-specific details (cuisine, vehicle type) go into a JSON `attributes` field.
+- **`Budget` belongs to exactly one `Trip`** and holds both the total and the per-category estimates. `Expense` rows are compared with these to compute `spent()` and `isOverspent()` (FR-04-03).
+- **`ItineraryItem` points to a `Place`, a `Service`, or a custom title**, so a user can add a stop that is not in the catalogue (FR-03-03).
+- **`Review` targets either a place or a service**, never both (enforced in the database).
+
+### 4.4.2 Service-layer classes
+
+![Figure 4.5: Service-layer class diagram](../diagrams/rendered/ch4-class-services.png)
+
+**Table 4.3: Main service-layer classes**
+
+| Class | Runs in | Responsibility |
+|---|---|---|
+| `AuthService`, `TokenService` | api | Account lifecycle, JWT issue/verify, refresh-token rotation and revocation |
+| `PlaceService` | api | Keyword + filter search (pg_trgm), details in the requested language, PostGIS nearby queries, favorites |
+| `TripService` | api | Orchestrates trip creation and itinerary generation (§4.5.3) |
+| `BudgetService` | api | Category cost estimate, budget vs spent summary, overspend alert, budget packages |
+| `RecognitionService` | api | Validates the image, calls the classifier, applies the threshold, loads verified heritage info, logs |
+| `ChatService` | api | Session handling, caching, persistence of messages |
+| `RecommendationService` | api | Home-screen recommendations |
+| `AdminService` | api | Admin CRUD, verification, moderation, index rebuild |
+| `WeatherClient`, `RoutingClient` | api | Wrap Open-Meteo and OSRM with timeouts and Redis caching (TD-13) |
+| `LandmarkClassifier` | ai | Loads the fine-tuned model; preprocesses and predicts top-k labels |
+| `ChatbotAgent`, `Retriever`, `LLMGenerator` | ai | RAG pipeline (§4.8.2) |
+| `Recommender`, `ItineraryPlanner` | ai | Scoring, budget fitting, day clustering and ordering (§4.8.3) |
+| `Repository<T>` | api | Generic data-access interface implemented per entity with SQLAlchemy |
+
+---
+
+## 4.5 Design Sequence Diagrams
+
+The four interactions below are the most complex in the system and involve both clients, the API, the AI service and the database.
+
+### 4.5.1 AI Camera: landmark recognition pipeline (FR-07-01..05)
+
+![Figure 4.6: Sequence diagram, AI Camera recognition](../diagrams/rendered/ch4-seq-ai-camera.png)
+
+- **Mobile** captures with Expo Camera (or picks from the gallery); **web** uses a file input or the webcam through `getUserMedia`. Both resize the image on the device before upload, which keeps uploads small on mobile data and helps meet the 10 s limit (NFR-01).
+- The decision rule (confidence ≥ 0.70 **and** a margin of ≥ 0.15 over the second label) is explained in §4.8.1.
+- A prediction is only shown if a **verified** `heritage_info` row exists for that label. An unverified landmark is treated as "not supported" (NFR-05).
+
+### 4.5.2 Chatbot with retrieval-augmented generation (FR-08-01..04)
+
+![Figure 4.7: Sequence diagram, chatbot RAG](../diagrams/rendered/ch4-seq-chatbot-rag.png)
+
+The agent always retrieves before it generates. If retrieval finds nothing relevant (best similarity below 0.35), it says so instead of letting the language model guess. Guests can use the chatbot, but only logged-in users get stored history (FR-08-04, TD-12).
+
+### 4.5.3 Itinerary and budget generation (FR-03-01, FR-03-02, FR-04-01, FR-04-04, FR-09-01)
+
+![Figure 4.8: Sequence diagram, itinerary and budget generation](../diagrams/rendered/ch4-seq-itinerary-budget.png)
+
+The budget is planned in two parts: **fixed costs** (transport fare, accommodation × nights, food × days × travellers) are reserved first, and only the **remainder** is spent on paid places and activities. This keeps the plan inside the user's budget, which is the main point of OBJ-1.
+
+### 4.5.4 Login and token refresh (FR-01-02, NFR-02)
+
+![Figure 4.9: Sequence diagram, login and token refresh](../diagrams/rendered/ch4-seq-auth-refresh.png)
+
+Refresh tokens are **rotated** on every use. If an old (already rotated) token is presented again, that suggests it was stolen, so all of the user's refresh tokens are revoked and both devices must log in again.
+
+---
+
