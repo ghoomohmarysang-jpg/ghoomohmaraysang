@@ -540,3 +540,91 @@ The SSDs identify the following system operations. Chapter 4 turns them into RES
 | `adminLogin(email, password)` | UC-29 | Admin | Admin role required |
 | `createHeritageRecord(...)` / `verifyHeritageRecord(recordId, decision, reason)` | UC-30 | Admin | Draft → Pending Verification → Verified |
 | `refreshKnowledgeIndex()` | UC-34 | Admin | Rebuilds the chatbot index from verified records |
+
+---
+
+## 3.6 Domain Model
+
+The domain model is a **conceptual** class diagram. It shows the real-world concepts of the tourism domain, their main attributes and their associations with multiplicities. It has no methods, data types or database keys; Chapter 4 adds those in the detailed class diagram and the ERD. The class names are the candidate entities from the registry (§8), so all chapters use the same names.
+
+![Figure 3.20: Domain model (conceptual class diagram)](../diagrams/rendered/ch3-domain-model.png)
+
+### 3.6.1 Conceptual classes
+
+| Class | Meaning | Key attributes | Found in |
+|---|---|---|---|
+| `User` | A person with an account (tourist or admin) | name, email, age, role (User/Admin), preferredLanguage, status (active/blocked) | UC-01..04, UC-29, UC-33 |
+| `UserInterest` | A travel interest of a user (e.g. history, nature, food) | interest | UC-01, UC-04, UC-21 |
+| `Category` | Classification of places (e.g. historical, park, museum) | name | UC-06 |
+| `Place` | A tourist or historical place at a destination | name, city, description, location, openingHours, entryCost | UC-06, UC-07, UC-16 |
+| `PlaceImage` | A picture of a place shown to users | imageUrl, caption | UC-07 |
+| `HeritageInfo` | Verified historical and cultural facts about a landmark | history, significance, keyFacts, sources, language, verificationStatus | UC-18, UC-30 |
+| `LandmarkReferenceImage` | A labelled image of a supported landmark for training and testing the recognition model | imageUrl, landmarkLabel | UC-34 |
+| `Favorite` | A place saved by a user | savedOn | UC-08 |
+| `Trip` | A planned journey | destination, startDate, endDate, interests, status | UC-09, UC-11 |
+| `ItineraryItem` | One stop of a trip on a given day | dayNumber, order, startTime, estimatedCost | UC-09, UC-10 |
+| `Budget` | The money plan of a trip | totalAmount, categoryLimits, estimatedCost | UC-12 |
+| `Expense` | Money actually spent during a trip | amount, category, date, note | UC-13 |
+| `Service` | A restaurant/café, activity or vehicle rental | type, name, city, location, priceRange, contact | UC-15, UC-16 |
+| `TourPackage` | A ready-made tour offer | name, durationDays, estimatedPrice, details | UC-14 |
+| `BookingRecord` | A user's note of a planned reservation (no payment) | bookingDate, referenceNote, status | UC-25 |
+| `Review` | A user's rating and comment on a place or service | rating, comment, createdOn, moderationStatus | UC-23, UC-24, UC-33 |
+| `GuideVideo` | A video guide for a place or destination | title, videoUrl, language | UC-22, UC-32 |
+| `SafetyInfo` | Safety and emergency details for a city | helplines, hospitals, policeStations, advice | UC-26, UC-32 |
+| `ChatSession` | One conversation with the chatbot | startedOn, language | UC-19, UC-20 |
+| `ChatMessage` | One message in a chat session | sender (user/bot), text, sentOn | UC-19, UC-20 |
+| `RecognitionLog` | The result of one AI Camera recognition (the photo itself is not kept, NFR-10) | predictedLabel, confidence, recognized, createdOn | UC-18 |
+
+### 3.6.2 Main associations
+
+- A `User` **plans** many `Trip`s. A `Trip` **contains** many `ItineraryItem`s and **has** at most one `Budget`, which **records** many `Expense`s. These are compositions: deleting a trip deletes its itinerary, budget and expenses.
+- An `ItineraryItem` **visits** a `Place` or **uses** a `Service` (for example a restaurant stop).
+- A `Place` belongs to one `Category`, **shows** many `PlaceImage`s and is **described by** at most one `HeritageInfo`. A place that is a supported landmark has `LandmarkReferenceImage`s.
+- A `Review` is **about** either a `Place` or a `Service`. A `BookingRecord` is **for** a `Service` or a `TourPackage`, and may be **part of** a `Trip`.
+- A `ChatSession` and a `RecognitionLog` may belong to a `User` (0..1), because guests can use the chatbot and the AI Camera (TD-13). Guest chat sessions are not kept after the conversation ends.
+
+### 3.6.3 Analysis notes for Chapter 4
+
+- **Destination** is modelled as the `city` attribute of `Place`, `Service` and `SafetyInfo`. If Chapter 4 needs destination-level data (description, cover image), it can become its own entity; the registry §8 would then be updated.
+- `Budget.categoryLimits` and `Expense.category` use the four cost categories of FR-04-01: transport, accommodation, food, activities.
+- `location` attributes become PostGIS geography points so that "nearby" queries (UC-16) can be answered by distance.
+- `HeritageInfo` is kept per language (English and Urdu), because the verified text must not be machine-translated without review (NFR-04, NFR-05).
+
+---
+
+## 3.7 State Diagrams
+
+State diagrams are drawn for the three objects whose state changes what the user or the system is allowed to do.
+
+### 3.7.1 Trip
+
+![Figure 3.21: State diagram: Trip](../diagrams/rendered/ch3-state-trip.png)
+
+| State | Meaning | Allowed actions |
+|---|---|---|
+| Draft | Trip details entered, itinerary not saved yet | Edit details, generate itinerary, delete |
+| Planned | Itinerary and budget saved | Edit itinerary and budget, add booking records, delete |
+| Ongoing | Between the start and end dates | View itinerary, record expenses, use map and AI Camera |
+| Completed | End date passed | View summary, review places, delete |
+| Deleted | Removed by the user (final) | – |
+
+The changes to *Ongoing* and *Completed* are time events: the system works them out from the trip dates.
+
+### 3.7.2 BookingRecord
+
+![Figure 3.22: State diagram: BookingRecord](../diagrams/rendered/ch3-state-booking.png)
+
+A booking record is only a note kept by the user. All status changes are made by the user, except *Completed*, which follows from the date. No payment or provider integration exists (FR-10-04, proposal out-of-scope).
+
+### 3.7.3 HeritageInfo verification
+
+![Figure 3.23: State diagram: HeritageInfo verification](../diagrams/rendered/ch3-state-heritage.png)
+
+| State | Visible to users / AI Camera / chatbot? |
+|---|---|
+| Draft | No |
+| PendingVerification | No (if an earlier version was verified, that version stays visible) |
+| Verified | **Yes** |
+| Archived | No |
+
+This life cycle enforces TD-06 and NFR-05: the AI Camera and the chatbot only ever use **Verified** heritage information. Whether the verifying admin must be different from the author is open (OQ-07).
