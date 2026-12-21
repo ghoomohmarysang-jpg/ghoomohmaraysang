@@ -10,6 +10,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 1.0 | 2026-12-21 | Atiqa | First complete SRS: formalizes the Chapter 1 baseline (48 FRs, 11 NFRs) for both platforms; aligned with Chapter 3 use cases and Chapter 4 design decisions |
+| 1.1 | 2026-12-21 | Samreen (review) | Peer review: age range (FR-01-01) and trip duration/travellers (FR-03-01) aligned with the Chapter 4 schema; review moderation timing raised as OQ-08 |
 
 ---
 
@@ -210,7 +211,7 @@ Each module has one table. Every row is one requirement with its registry ID, a 
 
 | ID | Requirement | Input | Output | Pri. | Plat. |
 |---|---|---|---|---|---|
-| FR-01-01 | The system shall let a guest register an account with name, email, password, age, travel interests and preferred language. The email shall be unique, the password at least 8 characters with at least one letter and one digit, and the age between 13 and 100. The password shall be stored only as a hash | Registration form | New account; confirmation and login screen with the email filled in | M | B |
+| FR-01-01 | The system shall let a guest register an account with name, email, password, age, travel interests and preferred language. The email shall be unique, the password at least 8 characters with at least one letter and one digit, and the age, if given, between 10 and 120. The password shall be stored only as a hash | Registration form | New account; confirmation and login screen with the email filled in | M | B |
 | FR-01-02 | The system shall let a registered user log in with email and password and log out, using the **same account on web and mobile**. After login the user shall receive an access token and a refresh token; the client shall renew the access token silently while the refresh token is valid. A blocked account shall not be able to log in | Email, password | Signed-in session; home screen. On logout, tokens removed from the device and revoked | M | B |
 | FR-01-03 | The system shall let a user request a password reset by email. The system shall send a single-use link valid for 30 minutes and shall show the same message whether or not the email is registered. After a reset, all existing sessions of the account shall be signed out | Email; new password | Reset email; new password set | S | B |
 | FR-01-04 | The system shall let a registered user view and update their name, age, travel interests and preferred language (English/Urdu), and delete their account. Deleting the account shall delete the user's trips, expenses, favorites and chat history | Profile form | Updated profile; account deleted on request | M | B |
@@ -233,7 +234,7 @@ Each module has one table. Every row is one requirement with its registry ID, a 
 
 | ID | Requirement | Input | Output | Pri. | Plat. |
 |---|---|---|---|---|---|
-| FR-03-01 | The system shall let a registered user create a trip with a title, origin city, destination, start date, duration (1–14 days) or end date, number of travellers, total budget in PKR and interests (pre-filled from the profile). The end date shall not be before the start date and the budget shall be positive | Trip wizard | Trip saved as **Draft** | M | B |
+| FR-03-01 | The system shall let a registered user create a trip with a title, origin city, destination, start date, duration (1–30 days) or end date, number of travellers (1–20), total budget in PKR and interests (pre-filled from the profile). The end date shall not be before the start date and the budget shall be positive | Trip wizard | Trip saved as **Draft** | M | B |
 | FR-03-02 | The system shall automatically generate a day-by-day itinerary for a trip from the destination, duration, budget and interests. Each day shall list stops with a planned time, and the itinerary shall respect the budget and the opening times of places. If the budget is too low for a minimum plan, the system shall show the shortfall and suggest a higher budget, a shorter trip or budget packages (FR-04-04) | Trip | Itinerary with stops per day and cost per day and per category | M | B |
 | FR-03-03 | The system shall let a registered user add, remove and reorder the stops of an itinerary, and move a stop to another day. After each change the system shall recalculate times and costs and warn about conflicts (place closed, time overlap) | Edited stop list | Updated itinerary and totals; warnings | S | B |
 | FR-03-04 | The system shall let a registered user save a generated itinerary (trip status **Planned**), list their trips ("My Trips"), open a trip, rename it and delete it after confirmation | Trip actions | My Trips list; trip details | M | B |
@@ -576,9 +577,9 @@ No requirement was added, removed or renumbered, and no priority or platform cha
 
 | FR | Detail made precise | Ch3 / Ch4 impact |
 |---|---|---|
-| FR-01-01 | Preferred language at registration; password rule; age 13–100 | UC-01 already asks for the language; validation as in Ch4 §4.9.1 |
+| FR-01-01 | Preferred language at registration; password rule; age 10–120 | UC-01 already asks for the language; validation as in Ch4 §4.9.1 |
 | FR-01-04 | The user can delete their account (data deleted with it) | Add "delete account" to the brief description of UC-04; Ch4 §4.9.3 already designs the cascade |
-| FR-03-01 | Origin city, number of travellers, duration 1–14 days | UC-09 step 2 can list origin and travellers; already in the Ch4 payload (§4.7.3) |
+| FR-03-01 | Origin city, number of travellers (1–20), duration 1–30 days | UC-09 step 2 can list origin and travellers; already in the Ch4 payload (§4.7.3) |
 | FR-04-03 | Alert threshold 90 % by default (50–100 %) as well as overspend | UC-13 extension 6a; matches `budget.alert_threshold` in Ch4 |
 | FR-06-02 | Default radius 5 km, adjustable 1–25 km | UC-16 "default radius" |
 | FR-08-04 | The user can delete chat sessions | UC-20 brief description |
@@ -590,4 +591,4 @@ No requirement was added, removed or renumbered, and no priority or platform cha
 
 This chapter specified the requirements of Ghoomo Hamary Sang in the IEEE 830 structure. §2.1 defined the purpose, scope and terms. §2.2 described the product context (Figure 2.1), its twelve modules, its three user classes, its operating environment on the web (current browsers) and on mobile (Android 10+, iOS 15+), twelve design constraints and eight assumptions. §2.3 stated the **48 functional requirements** (30 Must, 17 Should, 1 Could) as testable "shall" statements, with inputs, outputs and the differences between the web and mobile apps. §2.4 specified the user, hardware, software and communications interfaces. §2.5 gave the **11 non-functional requirements** measurable fit criteria and verification methods, plus safety requirements and business rules. §2.6 traced every FR to the proposal objectives; every objective is covered by Must requirements. The registry baseline is now final and is handed to Chapter 3 for the FR → UC re-check and to Chapter 4, whose design already satisfies these statements.
 
-**Open items:** OQ-01 (remap to the university's SRS sample, if provided), OQ-02 (landmark list), OQ-03 (survey results may change priorities) and OQ-04 (approval of the weather and routing services).
+**Open items:** OQ-08 (are reviews shown at once and hidden later, or held until an admin approves them; FR-10-02, FR-10-03, FR-12-05), OQ-01 (remap to the university's SRS sample, if provided), OQ-02 (landmark list), OQ-03 (survey results may change priorities) and OQ-04 (approval of the weather and routing services).

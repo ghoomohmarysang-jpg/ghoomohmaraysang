@@ -205,7 +205,7 @@ The ten key goals listed in the Chapter 3 checklist are described in the fully d
 
 **Main success scenario**
 1. The user chooses **Plan a trip**.
-2. The system asks for destination, start and end dates (or duration), total budget and interests (pre-filled from the profile).
+2. The system asks for origin city, destination, start and end dates (or duration, 1–30 days), number of travellers, total budget and interests (pre-filled from the profile).
 3. The user enters the details and confirms.
 4. The system validates the input and saves the trip as a **Draft**.
 5. The system estimates the cost by category (transport, accommodation, food, activities) (*include* UC-12).
@@ -222,7 +222,7 @@ The ten key goals listed in the Chapter 3 checklist are described in the fully d
 - **8a.** The user wants changes: UC-10 *Edit itinerary* (add, remove or reorder stops); the system recalculates the cost and returns to step 8.
 - **At any step:** The AI service is unavailable: the system builds the itinerary from the places ranked by rating and category only, and shows a notice (NFR-06).
 
-**Special requirements:** itinerary generated within the normal response limit (NFR-01); a first-time user can complete it without help (NFR-03).
+**Special requirements:** itinerary generated within 10 seconds for a trip of up to 7 days (NFR-01); a first-time user can complete it without help (NFR-03).
 
 #### UC-12 / UC-13: Set budget, record expenses and track spending
 
@@ -248,7 +248,7 @@ The ten key goals listed in the Chapter 3 checklist are described in the fully d
 **Extensions**
 - **3a.** The user accepts the estimate as the budget: the system copies the estimate into the budget.
 - **5a.** Amount is zero or negative, or no category chosen: the system shows a validation error.
-- **6a.** Spending exceeds the total budget or a category limit: the system shows an **overspend alert** (pop-up on mobile, banner on the web dashboard) with the amount over budget.
+- **6a.** Spending reaches the alert threshold (default 90 % of the budget, adjustable 50–100 %) or exceeds the total budget or a category limit: the system shows an **overspend alert** (pop-up on mobile, banner on the web dashboard) with the amount concerned.
 - **6b.** The user edits or deletes an expense: the system recalculates the totals.
 - **At any step:** The device is offline (mobile): the expense cannot be saved and the user is asked to retry when online. *(Offline entry is not in the baseline; see Chapter 4 for any later decision.)*
 
@@ -327,7 +327,7 @@ The ten key goals listed in the Chapter 3 checklist are described in the fully d
 **Main success scenario**
 1. The user opens **Map / Nearby**.
 2. The system asks for the location (GPS on mobile, browser location on web).
-3. The system finds verified places, restaurants and activities within the default radius.
+3. The system finds verified places, restaurants and activities within the default radius (5 km; the user can choose 1–25 km).
 4. The system shows them as markers and as a list sorted by distance.
 5. The user filters by type (places, food, activities) or changes the radius.
 6. The user selects a marker and sees a summary card.
@@ -420,7 +420,7 @@ The remaining use cases are simple and are described in the brief format.
 | UC | Brief description | Main alternative |
 |---|---|---|
 | UC-03 Reset password | The user enters the account email; the system emails a time-limited reset link; the user sets a new password | Unknown email: the same neutral message is shown, to avoid revealing which emails exist |
-| UC-04 Manage profile & preferences | The user views and edits name, age, travel interests and preferred language; the system saves the changes | Invalid values are rejected |
+| UC-04 Manage profile & preferences | The user views and edits name, age, travel interests and preferred language; the system saves the changes. The user can also delete the account, which deletes their trips, expenses, favorites and chat history after confirmation | Invalid values are rejected |
 | UC-05 Browse as guest | A visitor uses public features (search, place details, services, map, safety, weather, AI Camera, chatbot) without an account | Choosing a personal feature asks the visitor to log in or register |
 | UC-07 View place details | The system shows the description, images, location, timings, entry cost, average rating, and links to heritage info, videos, reviews and the map | Place not found or unpublished: a "not available" message |
 | UC-08 Manage favorites | The user adds a place to favorites or removes it, and views the favorites list | Guest: asked to log in |
@@ -429,7 +429,7 @@ The remaining use cases are simple and are described in the brief format.
 | UC-14 View budget-based packages | The system suggests tour packages and trip options that fit the budget and duration; the user views their details and estimated prices | No package fits: the closest options are shown with the price difference |
 | UC-15 Browse restaurants, activities & rentals | The user lists restaurants and cafés, activities and vehicle rentals at a destination, with filters, estimated prices and contact details (mobile: call / open in maps) | No listings: a "no data yet" message |
 | UC-17 View route | The system shows the route, distance and estimated time between the user and a place, or between itinerary stops | Routing unavailable: straight-line distance |
-| UC-20 View chat history | A registered user lists past chat sessions and reopens one | No history: empty state |
+| UC-20 View chat history | A registered user lists past chat sessions, reopens one or deletes it | No history: empty state |
 | UC-21 View recommendations | The system shows personalized places and activities on the home screen based on interests, budget, destination and duration (web: "Recommended for you"; mobile: "For you" carousel) | New user without data: popular verified places |
 | UC-22 Watch guide video | The user plays a guide video for a destination or place in the embedded/in-app player | Video unavailable: a message |
 | UC-24 View reviews & ratings | The system lists visible reviews and the average rating for a place or service | No reviews: "be the first to review" |
