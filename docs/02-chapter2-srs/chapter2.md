@@ -187,3 +187,167 @@ The product will include: (1) short in-app help hints on the first use of the tr
 ### 2.2.8 Apportioning of requirements
 
 All requirements marked **M** (Must) are in the first release. **S** (Should) requirements are planned for the first release but can be delayed if the schedule slips; **C** (Could) requirements are delivered only if time allows. Requirements listed as out of scope in §2.1.2 are not planned for any release in this project.
+
+---
+
+## 2.3 Functional Requirements
+
+### 2.3.1 How to read the tables
+
+Each module has one table. Every row is one requirement with its registry ID, a full "shall" statement, its main input and output, its priority and its platform. Notes under each table give the **web vs mobile** differences and the business rules that apply.
+
+**Priorities.** The priority of each FR is set individually and is final in the registry (§5). It can differ from the priority of the user need it came from in Chapter 1 §1.7.1. For example, need N5 (chatbot) is *Should*, but FR-08-01 and FR-08-02 are *Must*: if the chatbot is delivered, it must accept English/Urdu questions and must answer only from the system's data. Other FRs (for example FR-10-03 and FR-02-04) are *Must* because a *Must* need also depends on them (N1, N3).
+
+**Common rules for every FR.**
+
+- **R-1 Language.** Every screen, message and content field is shown in the user's selected language (English or Urdu, FR-11-03). Content without an Urdu version is shown in English.
+- **R-2 Validation.** Invalid input is rejected with a message next to the field, in the selected language, and nothing is saved.
+- **R-3 Ownership.** A registered user can see and change only their own trips, budgets, expenses, favorites, bookings and histories.
+- **R-4 Published data only.** Users see only published content and verified heritage records (NFR-05).
+- **R-5 Guest prompt.** When a guest chooses a feature that needs an account, the system asks the guest to log in or register and then returns them to the same screen.
+
+### 2.3.2 MOD-01 Account & Profile Management
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-01-01 | The system shall let a guest register an account with name, email, password, age, travel interests and preferred language. The email shall be unique, the password at least 8 characters with at least one letter and one digit, and the age between 13 and 100. The password shall be stored only as a hash | Registration form | New account; confirmation and login screen with the email filled in | M | B |
+| FR-01-02 | The system shall let a registered user log in with email and password and log out, using the **same account on web and mobile**. After login the user shall receive an access token and a refresh token; the client shall renew the access token silently while the refresh token is valid. A blocked account shall not be able to log in | Email, password | Signed-in session; home screen. On logout, tokens removed from the device and revoked | M | B |
+| FR-01-03 | The system shall let a user request a password reset by email. The system shall send a single-use link valid for 30 minutes and shall show the same message whether or not the email is registered. After a reset, all existing sessions of the account shall be signed out | Email; new password | Reset email; new password set | S | B |
+| FR-01-04 | The system shall let a registered user view and update their name, age, travel interests and preferred language (English/Urdu), and delete their account. Deleting the account shall delete the user's trips, expenses, favorites and chat history | Profile form | Updated profile; account deleted on request | M | B |
+| FR-01-05 | The system shall let a guest browse destinations, places, services, packages, maps, guide videos, reviews, safety information and weather, and use the AI Camera and the chatbot, without logging in. Nothing shall be saved for a guest (TD-12, TD-19) | – | Public content and AI results | S | B |
+
+*Web:* tokens in httpOnly secure cookies; registration and profile as web pages. *Mobile:* tokens in Expo SecureStore; the user stays signed in after restarting the app until the refresh token expires (TD-05). A "continue as guest" option is on the welcome screen.
+
+### 2.3.3 MOD-02 Destinations & Places
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-02-01 | The system shall let any user search destinations and places by keyword (name, city or interest), matching names in both English and Urdu, and tolerating minor spelling differences | Keyword | List of matching places (name, image, city, category, average rating), 20 per page | M | B |
+| FR-02-02 | The system shall let any user filter places by one or more interest categories and by city, and clear the filters | Category, city | Filtered list | M | B |
+| FR-02-03 | The system shall show the details of a place: description, images, location on a small map, opening times, estimated entry cost in PKR, average rating, and links to heritage information, guide videos, reviews and directions | Selected place | Place details screen | M | B |
+| FR-02-04 | The system shall let a registered user add a place to favorites, remove it, and view the list of favorites | Place; add/remove | Updated favorites list | M | B |
+
+*Web:* search bar with a side filter panel and a grid of cards; detail page with gallery. *Mobile:* search screen with filter chips, scrollable cards, swipeable gallery. If nothing matches, the system says so and suggests popular places or removing filters.
+
+### 2.3.4 MOD-03 Trip Planner (Itinerary)
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-03-01 | The system shall let a registered user create a trip with a title, origin city, destination, start date, duration (1–14 days) or end date, number of travellers, total budget in PKR and interests (pre-filled from the profile). The end date shall not be before the start date and the budget shall be positive | Trip wizard | Trip saved as **Draft** | M | B |
+| FR-03-02 | The system shall automatically generate a day-by-day itinerary for a trip from the destination, duration, budget and interests. Each day shall list stops with a planned time, and the itinerary shall respect the budget and the opening times of places. If the budget is too low for a minimum plan, the system shall show the shortfall and suggest a higher budget, a shorter trip or budget packages (FR-04-04) | Trip | Itinerary with stops per day and cost per day and per category | M | B |
+| FR-03-03 | The system shall let a registered user add, remove and reorder the stops of an itinerary, and move a stop to another day. After each change the system shall recalculate times and costs and warn about conflicts (place closed, time overlap) | Edited stop list | Updated itinerary and totals; warnings | S | B |
+| FR-03-04 | The system shall let a registered user save a generated itinerary (trip status **Planned**), list their trips ("My Trips"), open a trip, rename it and delete it after confirmation | Trip actions | My Trips list; trip details | M | B |
+
+*Web:* multi-step wizard; itinerary shown side by side with the map; drag-and-drop editing. *Mobile:* step-by-step wizard screens; day tabs; long-press to reorder stops. If the AI service is unavailable, the itinerary is built from places ranked by rating and category only, and the user is told (NFR-06).
+
+### 2.3.5 MOD-04 Budget Planner & Expense Tracker
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-04-01 | The system shall estimate the cost of a trip in PKR by category (transport, accommodation, food, activities) and in total, from the origin, destination, duration, number of travellers and planned stops, using the admin-maintained cost data. A category with no cost data shall be shown as "not available", not guessed | Trip | Category-wise and total estimate | M | B |
+| FR-04-02 | The system shall let a registered user set a total budget for a trip, optionally set a limit per category, or accept the estimate as the budget | Budget amounts | Saved budget; budget vs estimate | M | B |
+| FR-04-03 | The system shall let a registered user record, edit and delete expenses (amount > 0, category, date, optional note) and shall show spent and remaining amounts in total and per category. When spending reaches the alert threshold (default 90 % of the budget, adjustable between 50 % and 100 %) or exceeds the budget or a category limit, the system shall show an **overspend alert** with the amount concerned | Expense | Updated totals; overspend alert | M | B |
+| FR-04-04 | The system shall generate budget-based travel options for a destination, duration, number of travellers and budget: up to three options (economy, standard, comfort) combining transport, accommodation and matching tour packages, keeping only options within the budget, or the closest option with the price difference if none fits | Destination, days, travellers, budget | Up to three package options with estimated prices | S | B |
+
+*Web:* budget dashboard with budget-vs-spent charts and a category breakdown; the alert is a banner. *Mobile:* a quick "Add expense" button, compact progress bars, and the alert as a pop-up with haptic feedback. Expense entry needs a connection; if the device is offline the user is asked to retry.
+
+### 2.3.6 MOD-05 Restaurants, Activities, Rentals & Tour Packages
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-05-01 | The system shall list restaurants, cafés and local food places at a destination with name, cuisine or type, estimated price per person in PKR, location, timings, contact and average rating, filterable by type and maximum price | Destination; filters | Restaurant list and details | M | B |
+| FR-05-02 | The system shall list fun activities at a destination with description, estimated price, duration, location and average rating, filterable by interest and price | Destination; filters | Activity list and details | M | B |
+| FR-05-03 | The system shall list vehicle rental options at a destination with vehicle type, estimated price per day in PKR and contact details | Destination | Rental list | S | B |
+| FR-05-04 | The system shall list tour packages with destination, duration, inclusions, estimated price per person and operator contact, filterable by maximum price and number of days | Filters | Package list and details | S | B |
+
+*Web:* listing pages with filters and sorting. *Mobile:* listing screens with "call" and "open in maps" quick actions. Prices are estimates maintained by admins; the system does not take orders or payments (C-9).
+
+### 2.3.7 MOD-06 Maps & Nearby Places
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-06-01 | The system shall show places, restaurants, activities and other services as markers on an interactive map that can be panned and zoomed; selecting a marker shall show a summary card that links to the details. The map shall show the OpenStreetMap attribution | Map view | Map with markers and summary cards | M | B |
+| FR-06-02 | The system shall find published places, restaurants and activities within a radius of a location (default 5 km, adjustable from 1 to 25 km) and show them on the map and in a list sorted by distance, filterable by type. The location is the device GPS on mobile, and the browser location or a point chosen on the map on web. If location is denied, the user can choose a point or a city | Location, radius, types | Nearby markers and distance-sorted list | M | B |
+| FR-06-03 | The system shall show the route, distance and estimated travel time between the user's location and a place, and between the stops of an itinerary day. If routing is unavailable, the system shall show the straight-line distance (and, on mobile, an "open in maps" option) | Start and end points, or a trip day | Route line, distance, time | S | B |
+
+*Web:* MapLibre GL JS map. *Mobile:* MapLibre React Native map with the live position on the route.
+
+### 2.3.8 MOD-07 AI Camera: Heritage Recognition
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-07-01 | The system shall let any user capture a photo or choose an existing image for recognition: native camera or gallery on mobile, webcam or file upload on web. Only JPEG, PNG or WebP images up to 5 MB shall be accepted. If camera permission is denied, the system shall explain why it is needed and offer an upload instead | Photo or image file | Image submitted for recognition | M | B |
+| FR-07-02 | The system shall identify whether the image shows a supported landmark and return the landmark name with a confidence score (0–100 %). A result shall be accepted only when the confidence and its margin over the next candidate reach the configured thresholds (initially 0.70 and 0.15, TD-15) | Image | Landmark and confidence score, or "not recognized" | M | B |
+| FR-07-03 | For an accepted result, the system shall show the verified heritage information of the landmark from the database: name, location, built period, history, significance, key facts and sources, in the selected language. The AI shall not generate any of this text | Recognized landmark | Heritage result card/panel | M | B |
+| FR-07-04 | When the confidence is below the threshold, the landmark is not supported, or no verified record exists, the system shall clearly say that the landmark was not recognized or is not supported, give photo tips (light, whole building in frame) and show the list of supported landmarks | Unaccepted result | "Not recognized / not supported" message with tips | M | B |
+| FR-07-05 | From a recognition result, the system shall let the user open the place details (FR-02-03) and show the place on the map (FR-06-01) | Result | Place details or map | S | B |
+
+*Mobile (main platform for this feature):* full-screen camera, then a full-screen result card. *Web:* upload or webcam capture with a result panel. **Privacy:** the photo is processed in memory and discarded; it is stored (without location metadata) only if the user ticks "help improve recognition" (NFR-10, TD-17). A registered user's recognition result (not the photo) is logged; nothing is logged for a guest.
+
+### 2.3.9 MOD-08 AI Tourism Chatbot
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-08-01 | The system shall let any user ask travel questions in natural language in English or Urdu (up to 500 characters), and shall reply in the language of the question | Question text | Answer in the same language | M | B |
+| FR-08-02 | The chatbot shall answer only from the system's published tourism data and verified heritage records, retrieved for each question (RAG), and shall link to the places it mentions. When no relevant record exists, it shall say that the information is not available instead of inventing an answer. It shall politely decline questions that are not about travel | Question | Grounded answer with source links, or "not available" | M | B |
+| FR-08-03 | The chatbot shall help with trip planning: given a destination, duration, budget and interests in the question, it shall suggest places and an approximate cost and offer to open the trip wizard (FR-03-01) with these values | Planning question | Suggested places, approximate cost, link to the wizard | S | B |
+| FR-08-04 | The system shall keep the chat history of a registered user, list past sessions and let the user reopen and delete them. No history shall be kept for a guest | Chat sessions | History list; reopened session | C | B |
+
+*Web:* chat panel/page. *Mobile:* chat screen with quick-reply chips. If the assistant does not answer within the time limit (NFR-01), the system shows "the assistant is unavailable, please try again".
+
+### 2.3.10 MOD-09 Personalized Recommendations
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-09-01 | The system shall recommend places and activities to a registered user, ranked by match with the user's or trip's interests, rating, popularity and fit with the budget, for a destination and duration. A guest, or a new user without interests, shall receive popular, highly rated places instead | Interests, budget, destination, duration | Ranked recommendations with the reason (e.g. "matches: history") | M | B |
+| FR-09-02 | The system shall show recommendations on the home screen | User context | "Recommended for you" section (web) / "For you" carousel (mobile) | S | B |
+
+### 2.3.11 MOD-10 Guide Videos, Reviews/Ratings & Booking Records
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-10-01 | The system shall let any user watch guide videos linked to a destination or place in an embedded (web) or in-app (mobile) player, and shall show a message if a video is unavailable | Video | Playing video | S | B |
+| FR-10-02 | The system shall let a registered user rate a place or service from 1 to 5 stars with an optional comment (up to 1000 characters). One user shall have at most one review per item; a second attempt offers to edit the existing review | Rating, comment | Stored review; updated average rating | S | B |
+| FR-10-03 | The system shall show the visible reviews and the average rating (with the number of reviews) of each place and service. Reviews hidden by an admin shall not be shown or counted | Place or service | Review list and average | M | B |
+| FR-10-04 | The system shall let a registered user create, view, update and cancel booking records (item, date, number of people, optional reference, linked trip) with status Planned, Confirmed, Cancelled or Completed. The date shall not be in the past at creation. No payment or real reservation shall be made | Booking record form | Stored record; "My Bookings" list | S | B |
+
+### 2.3.12 MOD-11 Safety, Emergency, Weather & Language
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-11-01 | The system shall show safety and emergency information for a destination: helplines, hospitals, police stations and tourist police with phone numbers and locations, plus general safety tips. If the destination has no entries, national helplines shall be shown. On mobile a number can be called with one tap | Destination | Safety and emergency screen | M | B |
+| FR-11-02 | The system shall show the current weather and a 5-day forecast for a destination, and "weather unavailable" if the weather service cannot be reached | Destination | Weather widget/card | S | B |
+| FR-11-03 | The system shall let any user switch the interface and content language between English and Urdu at any time. Urdu shall use a right-to-left layout and an Urdu font. The choice shall be kept on the device and, for a registered user, saved in the profile | Language choice | Interface and content in the chosen language | M | B |
+
+*Web:* EN/UR toggle in the header. *Mobile:* EN/UR choice on first launch and in Settings; safety numbers are cached so they can be seen without a signal.
+
+### 2.3.13 MOD-12 Admin Content Management (Admin console, web only)
+
+| ID | Requirement | Input | Output | Pri. | Plat. |
+|---|---|---|---|---|---|
+| FR-12-01 | The system shall let an admin log in to the Admin console; only accounts with the Admin role shall reach any admin screen or admin API, and every admin action shall be checked on the server | Email, password | Admin dashboard, or refusal for non-admin accounts | M | A |
+| FR-12-02 | The system shall let an admin create, update, delete (archive) and restore places and their heritage records in English and Urdu, with sources. A new or edited heritage record shall be **Pending Verification** until a **different** admin verifies it (TD-20); the verifying admin may also reject it with a reason. Only verified records shall be shown to users, the AI Camera and the chatbot; while an edit is pending, the previous verified version stays visible | Place and heritage forms; verify/reject | Stored record with its verification status | M | A |
+| FR-12-03 | The system shall let an admin create, update and delete restaurants, activities, rentals, accommodation, tour packages and the cost data used for estimates (transport fares, food cost per day, entry fees) | Forms | Stored records | M | A |
+| FR-12-04 | The system shall let an admin create, update and delete guide videos (title, link, destination/place) and safety and emergency entries per destination | Forms | Stored records | S | A |
+| FR-12-05 | The system shall let an admin hide and restore reviews, and activate or block user accounts; a blocked user shall not be able to log in | Review or user; action | Updated review visibility or account status | S | A |
+| FR-12-06 | The system shall let an admin upload reference images for each supported landmark (for model training and testing) and start a rebuild of the chatbot knowledge index from published and verified records. If the rebuild fails, the previous index shall stay active and the error shall be shown | Images; rebuild command | Stored images; rebuilt index or error | S | A |
+
+The Admin console is not available in the mobile app (TD-04). Admin create, update, delete and verify actions are logged with the admin and the time (NFR-05).
+
+### 2.3.14 Summary of functional requirements
+
+| Module | FRs | Must | Should | Could | Platform |
+|---|---|---|---|---|---|
+| MOD-01 | 5 | 3 | 2 | 0 | B |
+| MOD-02 | 4 | 4 | 0 | 0 | B |
+| MOD-03 | 4 | 3 | 1 | 0 | B |
+| MOD-04 | 4 | 3 | 1 | 0 | B |
+| MOD-05 | 4 | 2 | 2 | 0 | B |
+| MOD-06 | 3 | 2 | 1 | 0 | B |
+| MOD-07 | 5 | 4 | 1 | 0 | B |
+| MOD-08 | 4 | 2 | 1 | 1 | B |
+| MOD-09 | 2 | 1 | 1 | 0 | B |
+| MOD-10 | 4 | 1 | 3 | 0 | B |
+| MOD-11 | 3 | 2 | 1 | 0 | B |
+| MOD-12 | 6 | 3 | 3 | 0 | A |
+| **Total** | **48** | **30** | **17** | **1** | |
