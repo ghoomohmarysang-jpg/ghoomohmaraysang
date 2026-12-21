@@ -1,0 +1,18 @@
+flowchart TD
+    S(["Start"]) --> L["Admin logs in to the web Admin console (UC-29)"]
+    L --> O["Open Places & Heritage table"]
+    O --> CH{"Action?"}
+    CH -- Create / Update --> F["Enter or edit place and heritage fields:<br/>name, location, history, significance,<br/>key facts, sources, images (EN + UR)"]
+    F --> V{"Required fields complete<br/>and source given?"}
+    V -- No --> E["Show missing fields"] --> F
+    V -- Yes --> SB["Save; record status = Pending Verification"]
+    SB --> RV["Admin reviews facts against the source"]
+    RV --> OK{"Facts verified?"}
+    OK -- No --> RJ["Reject with reason; record returns to Draft"] --> F
+    OK -- Yes --> PB["Mark Verified; record becomes visible<br/>to users, AI Camera results and chatbot"]
+    PB --> IDX["Prompt to refresh chatbot knowledge index (UC-34)"]
+    CH -- Delete --> DC{"Confirm delete?"}
+    DC -- Yes --> AR["Archive record; hidden from users"]
+    DC -- No --> O
+    IDX --> EN(["End"])
+    AR --> EN

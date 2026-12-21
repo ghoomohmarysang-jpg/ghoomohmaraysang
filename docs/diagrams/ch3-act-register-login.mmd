@@ -1,0 +1,17 @@
+flowchart TD
+    S(["Start"]) --> HAS{"Has an account?"}
+    HAS -- No --> F1["User opens Register screen/page<br/>and enters name, email, password,<br/>age, travel interests"]
+    F1 --> V1{"Input valid and<br/>email not in use?"}
+    V1 -- No --> E1["System shows field errors"] --> F1
+    V1 -- Yes --> C1["System hashes password,<br/>creates account and profile"]
+    C1 --> LOG
+    HAS -- Yes --> LOG["User enters email and password"]
+    LOG --> V2{"Credentials valid<br/>and account active?"}
+    V2 -- "No, forgot password" --> RP["UC-03: request reset link by email,<br/>set new password"] --> LOG
+    V2 -- "No" --> E2["System shows 'invalid email or password'"] --> LOG
+    V2 -- Yes --> T["System issues access + refresh tokens"]
+    T --> PL{"Platform?"}
+    PL -- Web --> W["Tokens stored in httpOnly cookies;<br/>redirect to home page"]
+    PL -- Mobile --> M["Tokens stored in Expo SecureStore;<br/>open Home tab, stay signed in"]
+    W --> EN(["End"])
+    M --> EN

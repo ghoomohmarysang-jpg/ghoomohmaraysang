@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor U as Registered User (ACT-2)
+    participant S as :System
+    U->>S: setBudget(tripId, total, categoryLimits)
+    S-->>U: budget saved, costEstimate by category
+    loop for each expense
+        U->>S: addExpense(tripId, amount, category, date, note)
+        alt valid
+            S-->>U: totals (spent, remaining) per category
+            opt spent exceeds budget
+                S-->>U: overspend alert
+            end
+        else invalid amount or category
+            S-->>U: validation error
+        end
+    end
+    U->>S: getBudgetSummary(tripId)
+    S-->>U: budget vs spent, category breakdown

@@ -1,0 +1,23 @@
+flowchart LR
+    RU["«actor»<br/>Registered User<br/>ACT-2"]
+    AI["«system»<br/>AI Services<br/>ACT-6"]
+    MAP["«system»<br/>Map Service<br/>ACT-4"]
+    subgraph SYS["Plan & Budget (MOD-03, MOD-04, MOD-05, MOD-09, MOD-10)"]
+        direction TB
+        UC09(["UC-09 Create trip &<br/>generate itinerary"])
+        UC10(["UC-10 Edit itinerary"])
+        UC11(["UC-11 Manage My Trips"])
+        UC12(["UC-12 Set budget &<br/>estimate cost"])
+        UC13(["UC-13 Record expense &<br/>track spending"])
+        UC14(["UC-14 View budget-based<br/>packages"])
+        UC21(["UC-21 View recommendations"])
+        UC23(["UC-23 Rate & review"])
+        UC25(["UC-25 Manage booking records"])
+    end
+    RU --- UC09 & UC11 & UC13 & UC14 & UC21 & UC23 & UC25
+    UC09 -. "«include»" .-> UC12
+    UC10 -. "«extend»" .-> UC11
+    UC14 -. "«extend»" .-> UC12
+    UC09 --- AI
+    UC21 --- AI
+    UC10 --- MAP

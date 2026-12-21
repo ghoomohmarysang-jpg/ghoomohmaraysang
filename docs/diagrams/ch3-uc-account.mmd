@@ -1,0 +1,21 @@
+flowchart LR
+    G["«actor»<br/>Guest<br/>ACT-1"]
+    RU["«actor»<br/>Registered User<br/>ACT-2"]
+    subgraph SYS["Account, Profile & Language (MOD-01, MOD-11)"]
+        direction TB
+        UC01(["UC-01 Register account"])
+        UC02(["UC-02 Log in / log out"])
+        UC03(["UC-03 Reset password"])
+        UC04(["UC-04 Manage profile &<br/>preferences"])
+        UC05(["UC-05 Browse as guest"])
+        UC28(["UC-28 Switch language EN/UR"])
+        VAL(["Validate credentials"])
+    end
+    RU -. "«generalization»" .-> G
+    G --- UC01
+    G --- UC05
+    G --- UC28
+    RU --- UC02
+    RU --- UC04
+    UC02 -. "«include»" .-> VAL
+    UC03 -. "«extend»<br/>forgot password" .-> UC02

@@ -1,0 +1,18 @@
+flowchart TD
+    S(["Start"]) --> A["User opens chat<br/>(Web: chat panel · Mobile: chat screen with quick-reply chips)"]
+    A --> Q["User types a question in English or Urdu"]
+    Q --> RT["AI Services retrieve relevant records<br/>from the tourism knowledge index"]
+    RT --> FD{"Relevant records found?"}
+    FD -- No --> NA["Answer that the information is not<br/>available and suggest related searches"]
+    FD -- Yes --> PLQ{"Trip-planning request?"}
+    PLQ -- Yes --> PP["Use budget, destination, duration<br/>and interests to draft a suggestion"]
+    PLQ -- No --> GA["Generate answer grounded only<br/>in the retrieved records"]
+    PP --> GA
+    GA --> SH["Show answer in the user's language<br/>with links to places"]
+    NA --> SH
+    SH --> LI{"Logged in?"}
+    LI -- Yes --> SVH["Save message pair to chat history"]
+    LI -- No --> NX
+    SVH --> NX{"Another question?"}
+    NX -- Yes --> Q
+    NX -- No --> EN(["End"])
