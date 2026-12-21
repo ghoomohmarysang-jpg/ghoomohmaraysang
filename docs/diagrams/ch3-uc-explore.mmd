@@ -1,0 +1,30 @@
+flowchart LR
+    G["«actor»<br/>Guest<br/>ACT-1"]
+    RU["«actor»<br/>Registered User<br/>ACT-2"]
+    MAP["«system»<br/>Map Service<br/>ACT-4"]
+    WX["«system»<br/>Weather Service<br/>ACT-5"]
+    subgraph SYS["Explore (MOD-02, MOD-05, MOD-06, MOD-10, MOD-11)"]
+        direction TB
+        UC06(["UC-06 Search & filter places"])
+        UC07(["UC-07 View place details"])
+        UC08(["UC-08 Manage favorites"])
+        UC15(["UC-15 Browse restaurants,<br/>activities & rentals"])
+        UC16(["UC-16 View map &<br/>nearby places"])
+        UC17(["UC-17 View route"])
+        UC22(["UC-22 Watch guide video"])
+        UC24(["UC-24 View reviews & ratings"])
+        UC26(["UC-26 View safety &<br/>emergency info"])
+        UC27(["UC-27 View weather"])
+    end
+    RU -. "«generalization»" .-> G
+    G --- UC06 & UC15 & UC16 & UC26 & UC27
+    G --- UC07
+    RU --- UC08
+    UC07 -. "«extend»" .-> UC06
+    UC24 -. "«extend»" .-> UC07
+    UC22 -. "«extend»" .-> UC07
+    UC08 -. "«extend»" .-> UC07
+    UC17 -. "«extend»" .-> UC16
+    UC16 --- MAP
+    UC17 --- MAP
+    UC27 --- WX

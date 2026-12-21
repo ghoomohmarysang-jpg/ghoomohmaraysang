@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor U as Registered User (ACT-2)
+    participant S as :System
+    U->>S: login(email, password)
+    alt credentials valid and account active
+        S-->>U: accessToken, refreshToken, userProfile
+    else invalid credentials or blocked account
+        S-->>U: error "invalid email or password" / "account blocked"
+    end
+    Note over U,S: Web keeps tokens in httpOnly cookies, Mobile in SecureStore (TD-05)
+    opt access token expired
+        U->>S: refreshToken(refreshToken)
+        S-->>U: new accessToken
+    end
+    U->>S: logout()
+    S-->>U: session ended

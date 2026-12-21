@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> Draft : createTrip()
+    Draft --> Planned : itinerary generated and saved
+    Draft --> Draft : edit trip details
+    Planned --> Planned : edit itinerary / budget
+    Planned --> Ongoing : start date reached
+    Ongoing --> Ongoing : record expense
+    Ongoing --> Completed : end date passed
+    Draft --> Deleted : delete
+    Planned --> Deleted : delete
+    Completed --> Deleted : delete
+    Completed --> [*]
+    Deleted --> [*]

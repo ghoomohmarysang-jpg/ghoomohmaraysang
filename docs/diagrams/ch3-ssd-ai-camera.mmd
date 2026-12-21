@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor U as Guest or Registered User
+    participant S as :System
+    participant AI as AI Services (ACT-6)
+    Note over U: Mobile: native camera or gallery · Web: webcam or file upload
+    U->>S: recognizeLandmark(image)
+    alt invalid image (type or size)
+        S-->>U: error "unsupported image"
+    else valid image
+        S->>AI: classify(image)
+        AI-->>S: landmarkClass, confidence
+        alt confidence >= threshold and verified record exists
+            S-->>U: landmark name, confidence, verified heritage info
+            opt user chooses to explore
+                U->>S: openPlace(placeId)
+                S-->>U: place details and map location
+            end
+        else below threshold or unsupported
+            S-->>U: "not recognized / not supported" with retake tips
+        end
+    end

@@ -1,0 +1,22 @@
+flowchart TD
+    S(["Start"]) --> PL{"Platform?"}
+    PL -- Mobile --> M1{"Camera or gallery?"}
+    M1 -- Camera --> M2["Ask camera permission;<br/>capture photo with native camera"]
+    M1 -- Gallery --> M3["Pick image from gallery"]
+    PL -- Web --> W1{"Webcam or upload?"}
+    W1 -- Webcam --> W2["Ask browser permission;<br/>capture frame from webcam"]
+    W1 -- Upload --> W3["Choose image file (JPG/PNG)"]
+    M2 & M3 & W2 & W3 --> CHK{"Valid image?<br/>(type, size)"}
+    CHK -- No --> ER["Show 'unsupported or too large image'"] --> PL
+    CHK -- Yes --> UP["Send image to system"]
+    UP --> AI["AI Services predict landmark class<br/>and confidence score"]
+    AI --> TH{"Confidence ≥ threshold<br/>and landmark supported?"}
+    TH -- No --> NR["Show 'not recognized / not supported'<br/>with tips to retake the photo"]
+    TH -- Yes --> HI{"Verified HeritageInfo<br/>record exists?"}
+    HI -- No --> NR
+    HI -- Yes --> RES["Show name, confidence, history,<br/>significance and key facts<br/>(Mobile: full-screen card · Web: result panel)"]
+    RES --> LG["Log result (no photo stored<br/>without consent)"]
+    NR --> LG
+    LG --> NX{"Open place details or map?"}
+    NX -- Yes --> PD["UC-07 / UC-16"] --> EN(["End"])
+    NX -- No --> EN

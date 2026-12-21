@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor A as Admin (ACT-3)
+    participant S as :System (Admin console)
+    A->>S: adminLogin(email, password)
+    S-->>A: admin session (role = Admin)
+    A->>S: createHeritageRecord(placeId, history, significance, keyFacts, sources, language)
+    S-->>A: recordId, status = Pending Verification
+    A->>S: verifyHeritageRecord(recordId, decision, reason?)
+    alt approved
+        S-->>A: status = Verified (published)
+        A->>S: refreshKnowledgeIndex()
+        S-->>A: index refreshed
+    else rejected
+        S-->>A: status = Draft, reason recorded
+    end

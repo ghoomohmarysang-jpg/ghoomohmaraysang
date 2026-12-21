@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> Planned : createBookingRecord()
+    Planned --> Confirmed : user adds confirmation reference
+    Planned --> Cancelled : user cancels
+    Confirmed --> Cancelled : user cancels
+    Confirmed --> Completed : booking date passed
+    Planned --> Planned : edit details
+    Completed --> [*]
+    Cancelled --> [*]
+    note right of Planned
+        Record only. No real payment
+        or provider integration (FR-10-04)
+    end note

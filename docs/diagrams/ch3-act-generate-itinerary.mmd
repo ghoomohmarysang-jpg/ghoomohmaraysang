@@ -1,0 +1,17 @@
+flowchart TD
+    S(["Start"]) --> A["Registered User opens trip wizard<br/>(Web: multi-step form · Mobile: step screens)"]
+    A --> B["Enter destination, dates or duration,<br/>budget and interests"]
+    B --> V{"Input valid?<br/>(end date after start, budget > 0)"}
+    V -- No --> E["Show validation errors"] --> B
+    V -- Yes --> C["System saves Trip as Draft"]
+    C --> D["System estimates cost by category<br/>(transport, accommodation, food, activities)"]
+    D --> R["AI Services rank places and activities<br/>by interests, budget and duration"]
+    R --> G["System builds day-by-day itinerary<br/>within budget and opening times"]
+    G --> OK{"Feasible plan<br/>within budget?"}
+    OK -- No --> SUG["Show shortfall and options:<br/>raise budget, shorten trip, or<br/>accept a budget package (UC-14)"]
+    SUG --> B
+    OK -- Yes --> SH["Show itinerary with cost estimate<br/>(Web: itinerary beside map · Mobile: day tabs)"]
+    SH --> ED{"User edits?"}
+    ED -- Yes --> EDT["UC-10: add, remove or reorder stops;<br/>system recalculates cost"] --> SH
+    ED -- No --> SV["User saves; Trip becomes Planned<br/>and appears in My Trips"]
+    SV --> EN(["End"])

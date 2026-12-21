@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor U as Guest or Registered User
+    participant S as :System
+    participant AI as AI Services (ACT-6)
+    U->>S: sendMessage(sessionId?, text, language)
+    S->>AI: answer(text, language, userContext)
+    Note over AI: retrieves records from the tourism knowledge index (RAG)
+    alt relevant records found
+        AI-->>S: grounded answer, linked places
+    else nothing relevant
+        AI-->>S: "information not available" + suggestions
+    end
+    S-->>U: answer, linked places
+    opt Registered User
+        Note over S: message pair saved to chat history
+        U->>S: getChatHistory()
+        S-->>U: previous sessions and messages
+    end

@@ -1,0 +1,146 @@
+classDiagram
+    direction LR
+    class User {
+        name
+        email
+        age
+        role
+        preferredLanguage
+        status
+    }
+    class UserInterest {
+        interest
+    }
+    class Category {
+        name
+    }
+    class Place {
+        name
+        city
+        description
+        location
+        openingHours
+        entryCost
+    }
+    class PlaceImage {
+        imageUrl
+        caption
+    }
+    class HeritageInfo {
+        history
+        significance
+        keyFacts
+        sources
+        language
+        verificationStatus
+    }
+    class LandmarkReferenceImage {
+        imageUrl
+        landmarkLabel
+    }
+    class Favorite {
+        savedOn
+    }
+    class Trip {
+        destination
+        startDate
+        endDate
+        interests
+        status
+    }
+    class ItineraryItem {
+        dayNumber
+        order
+        startTime
+        estimatedCost
+    }
+    class Budget {
+        totalAmount
+        categoryLimits
+        estimatedCost
+    }
+    class Expense {
+        amount
+        category
+        date
+        note
+    }
+    class Service {
+        type
+        name
+        city
+        location
+        priceRange
+        contact
+    }
+    class TourPackage {
+        name
+        durationDays
+        estimatedPrice
+        details
+    }
+    class BookingRecord {
+        bookingDate
+        referenceNote
+        status
+    }
+    class Review {
+        rating
+        comment
+        createdOn
+        moderationStatus
+    }
+    class GuideVideo {
+        title
+        videoUrl
+        language
+    }
+    class SafetyInfo {
+        city
+        helplines
+        hospitals
+        policeStations
+        advice
+    }
+    class ChatSession {
+        startedOn
+        language
+    }
+    class ChatMessage {
+        sender
+        text
+        sentOn
+    }
+    class RecognitionLog {
+        predictedLabel
+        confidence
+        recognized
+        createdOn
+    }
+
+    User "1" --> "0..*" UserInterest : has
+    User "1" --> "0..*" Favorite : saves
+    Favorite "0..*" --> "1" Place : refers to
+    User "1" --> "0..*" Trip : plans
+    Trip "1" *-- "0..*" ItineraryItem : contains
+    ItineraryItem "0..*" --> "0..1" Place : visits
+    ItineraryItem "0..*" --> "0..1" Service : uses
+    Trip "1" *-- "0..1" Budget : has
+    Budget "1" *-- "0..*" Expense : records
+    Category "1" --> "0..*" Place : classifies
+    Place "1" *-- "0..*" PlaceImage : shows
+    Place "1" -- "0..1" HeritageInfo : described by
+    Place "1" -- "0..*" LandmarkReferenceImage : trained with
+    Place "1" -- "0..*" Service : near
+    Place "1" -- "0..*" GuideVideo : featured in
+    User "1" --> "0..*" Review : writes
+    Review "0..*" --> "0..1" Place : about
+    Review "0..*" --> "0..1" Service : about
+    User "1" --> "0..*" BookingRecord : keeps
+    BookingRecord "0..*" --> "0..1" Service : for
+    BookingRecord "0..*" --> "0..1" TourPackage : for
+    BookingRecord "0..*" --> "0..1" Trip : part of
+    User "0..1" --> "0..*" ChatSession : opens
+    ChatSession "1" *-- "1..*" ChatMessage : contains
+    User "0..1" --> "0..*" RecognitionLog : triggers
+    RecognitionLog "0..*" --> "0..1" Place : identified

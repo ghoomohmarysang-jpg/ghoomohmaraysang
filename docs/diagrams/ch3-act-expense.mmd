@@ -1,0 +1,15 @@
+flowchart TD
+    S(["Start"]) --> A["Registered User opens a trip's budget<br/>(Web: budget dashboard · Mobile: quick 'Add expense' button)"]
+    A --> HB{"Budget set?"}
+    HB -- No --> SB["UC-12: set total and optional<br/>category budgets"] --> B
+    HB -- Yes --> B["Enter expense: amount, category,<br/>date, optional note"]
+    B --> V{"Amount > 0 and<br/>category valid?"}
+    V -- No --> E["Show validation error"] --> B
+    V -- Yes --> SV["System saves Expense and<br/>recalculates spent vs budget"]
+    SV --> OV{"Spent exceeds total<br/>or category budget?"}
+    OV -- Yes --> AL["Show overspend alert<br/>(Mobile: pop-up · Web: banner on dashboard)"]
+    OV -- No --> UPD["Update progress bars / charts"]
+    AL --> UPD
+    UPD --> MORE{"Add another?"}
+    MORE -- Yes --> B
+    MORE -- No --> EN(["End"])

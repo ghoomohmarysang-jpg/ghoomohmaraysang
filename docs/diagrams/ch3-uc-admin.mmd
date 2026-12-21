@@ -1,0 +1,19 @@
+flowchart LR
+    AD["«actor»<br/>Admin<br/>ACT-3"]
+    AI["«system»<br/>AI Services<br/>ACT-6"]
+    subgraph SYS["Admin console, web only (MOD-12)"]
+        direction TB
+        UC29(["UC-29 Admin log in"])
+        UC30(["UC-30 Manage places &<br/>heritage records"])
+        UC31(["UC-31 Manage services,<br/>packages & cost data"])
+        UC32(["UC-32 Manage guide videos &<br/>safety info"])
+        UC33(["UC-33 Moderate reviews &<br/>manage users"])
+        UC34(["UC-34 Manage landmark images &<br/>refresh knowledge index"])
+    end
+    AD --- UC29 & UC30 & UC31 & UC32 & UC33 & UC34
+    UC30 -. "«include»" .-> UC29
+    UC31 -. "«include»" .-> UC29
+    UC32 -. "«include»" .-> UC29
+    UC33 -. "«include»" .-> UC29
+    UC34 -. "«include»" .-> UC29
+    UC34 --- AI

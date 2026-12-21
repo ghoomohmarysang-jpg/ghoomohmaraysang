@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor U as Guest or Registered User
+    participant S as :System
+    participant MAP as Map Service (ACT-4)
+    Note over U: Mobile: device GPS · Web: browser location or a point chosen on the map
+    U->>S: getNearby(latitude, longitude, radius, category?)
+    S-->>U: places, restaurants, activities with distance
+    U->>MAP: load map tiles for the area
+    MAP-->>U: tiles
+    opt user selects a place
+        U->>S: getRoute(origin, placeId)
+        S->>MAP: route(origin, destination)
+        MAP-->>S: path, distance, duration
+        S-->>U: route, distance, duration
+    end

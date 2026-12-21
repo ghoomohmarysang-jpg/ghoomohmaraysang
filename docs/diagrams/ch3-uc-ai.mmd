@@ -1,0 +1,20 @@
+flowchart LR
+    G["«actor»<br/>Guest<br/>ACT-1"]
+    RU["«actor»<br/>Registered User<br/>ACT-2"]
+    AI["«system»<br/>AI Services<br/>ACT-6"]
+    subgraph SYS["AI Assistance (MOD-07, MOD-08)"]
+        direction TB
+        UC18(["UC-18 Recognize landmark<br/>(AI Camera)"])
+        CAP(["Capture or upload photo"])
+        UC07(["UC-07 View place details"])
+        UC19(["UC-19 Ask chatbot"])
+        UC20(["UC-20 View chat history"])
+    end
+    RU -. "«generalization»" .-> G
+    G --- UC18
+    G --- UC19
+    RU --- UC20
+    UC18 -. "«include»" .-> CAP
+    UC07 -. "«extend»<br/>landmark recognized" .-> UC18
+    UC18 --- AI
+    UC19 --- AI

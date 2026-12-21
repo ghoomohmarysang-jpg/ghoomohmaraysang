@@ -1,0 +1,51 @@
+flowchart LR
+    G["«actor»<br/>Guest<br/>ACT-1"]
+    RU["«actor»<br/>Registered User<br/>ACT-2"]
+    AD["«actor»<br/>Admin<br/>ACT-3"]
+    MAP["«system»<br/>Map Service<br/>ACT-4"]
+    WX["«system»<br/>Weather Service<br/>ACT-5"]
+    AI["«system»<br/>AI Services<br/>ACT-6"]
+
+    subgraph SYS["Ghoomo Hamary Sang (Web + Mobile + Admin console)"]
+        direction TB
+        subgraph P1["Account & Language"]
+            A1(["UC-01..05 Register, log in,<br/>reset password, profile, guest browsing"])
+            A2(["UC-28 Switch language EN/UR"])
+        end
+        subgraph P2["Explore"]
+            E1(["UC-06..08 Search, view details,<br/>favorites"])
+            E2(["UC-15 Browse local services"])
+            E3(["UC-16..17 Map, nearby, routes"])
+            E4(["UC-22, UC-24 Guide videos,<br/>reviews & ratings"])
+            E5(["UC-26..27 Safety & weather"])
+        end
+        subgraph P3["Plan & Budget"]
+            T1(["UC-09..11 Create trip, generate<br/>and edit itinerary, My Trips"])
+            T2(["UC-12..14 Budget, expenses,<br/>budget packages"])
+            T3(["UC-21 Recommendations"])
+            T4(["UC-23 Rate & review"])
+            T5(["UC-25 Booking records"])
+        end
+        subgraph P4["AI Assistance"]
+            I1(["UC-18 Recognize landmark<br/>(AI Camera)"])
+            I2(["UC-19..20 Chatbot,<br/>chat history"])
+        end
+        subgraph P5["Administration (web only)"]
+            M1(["UC-29..34 Admin login, places &<br/>heritage, services, videos, safety,<br/>moderation, AI data"])
+        end
+    end
+
+    RU -. "«generalization»" .-> G
+    G --- A1
+    G --- A2
+    G --- E1 & E2 & E3 & E4 & E5
+    G --- I1
+    G --- I2
+    RU --- T1 & T2 & T3 & T4 & T5
+    AD --- M1
+    E3 --- MAP
+    E5 --- WX
+    I1 --- AI
+    I2 --- AI
+    T1 --- AI
+    T3 --- AI

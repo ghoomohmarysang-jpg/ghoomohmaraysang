@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor U as Registered User (ACT-2)
+    participant S as :System
+    participant AI as AI Services (ACT-6)
+    U->>S: createTrip(destination, startDate, endDate, budget, interests)
+    S-->>U: tripId, status = Draft
+    U->>S: generateItinerary(tripId)
+    S->>AI: rankPlaces(destination, interests, budget, duration)
+    AI-->>S: ranked places and activities
+    alt plan fits the budget
+        S-->>U: itinerary (days, stops), costEstimate by category
+    else budget too low
+        S-->>U: shortfall, suggested options / packages
+    end
+    loop while the user edits
+        U->>S: editItinerary(tripId, add / remove / reorder stop)
+        S-->>U: updated itinerary, updated costEstimate
+    end
+    U->>S: saveTrip(tripId)
+    S-->>U: status = Planned
