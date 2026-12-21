@@ -14,7 +14,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` / `docs/chapter1-iqra-kiran-parts` |
 | 2 | Chapter 2: Software Requirement Specification | Atiqa | ⏳ | – |
 | 3 | Chapter 3: Analysis | Samreen | ✅ complete, peer-reviewed by Mariyam (re-check §3.8 when Ch2 is final) | `docs/chapter3-samreen` |
-| 4 | Chapter 4: Design | Mariyam | ✅ drafted (awaiting review; UC column to map against Ch3) | `docs/chapter4-mariyam` |
+| 4 | Chapter 4: Design | Mariyam | ✅ drafted, traced to Ch3 use cases (awaiting peer review by Iqra Kiran) | `docs/chapter4-mariyam` |
 | 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch3 + Ch4: run `python tools/build_docx.py`) | `tools/docx-build` |
 
 ## Foundation
@@ -63,7 +63,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 4.10 Web site map, mobile navigation map, 8 low-fidelity wireframes | ✅ |
 | 4.11 Traceability (modules/NFR → design) | ✅ |
 | Peer review by Iqra Kiran | ⏳ |
-| UC column against Chapter 3 (now merged) | ⏳ |
+| UC column against Chapter 3 (Tables 4.12, 4.14; 34/34 UCs covered) | ✅ |
 | Weather/routing approval | 👥 OQ-04 (TD-13 proposed) |
 | Rebuild DOCX with Ch4 | ⏳ (run `python tools/build_docx.py`; Python was not available on the drafting machine) |
 
@@ -100,6 +100,7 @@ See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-0
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Chapter 4: added a UC (Ch3) column to Table 4.12 (42 endpoints) and Table 4.14 (12 modules), covering all 34 use cases; updated the §4.1 input-status note and the §4.12 open items |
 | 2026-12-21 | Chapter 3 finished: Mariyam peer review done; TD-19 accepted; OQ-07 answered with TD-20 (second admin verifies heritage records), applied to UC-30, §3.7.3, 3 Ch3 diagrams, Ch4 §4.6/§4.7/§4.9 and `schema.sql`; Ch4 rate limits now cover guests per IP |
 | 2026-12-21 | Merged Chapter 4 into `main` with Chapter 3; removed conflict markers committed by the "docs update" merge; Ch3's guest-AI decision renumbered TD-13 → TD-19 (Ch4 had also used TD-13) |
 | 2026-12-21 | Chapter 4 drafted by Mariyam: 12 diagrams, schema.sql (26 tables), 42 endpoints, AI/security/UI design; registry §8 finalized; TD-03/TD-05 accepted; TD-13..18 added |
