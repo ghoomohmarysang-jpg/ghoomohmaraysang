@@ -57,14 +57,12 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 Pending. Scheduled for later rounds. See the checklists in `docs/team/`.
 
 ## Git branches
-`docs/source-files` and `docs/update-progress` (which contains `docs/project-structure`, Chapter 1 and the tools) are merged into `main` (PR #1, PR #2).
+**All branches are merged into `main`:** `docs/source-files` and `docs/update-progress` (PR #1, PR #2; the latter contains `docs/project-structure`, Chapter 1 and the tools), `docs/chapter1-iqra-kiran-parts` (merged by Iqra Kiran, no file changes), and the Chapter 3 branches below.
 
 | Branch | Built from | Contents | Status |
 |---|---|---|---|
-| `docs/chapter3-samreen` | `main` | Chapter 3 in 5 commits (diagrams, 3.0–3.3, 3.4–3.5, 3.6–3.7, 3.8) + registry §7, TD-13, OQ-07 | Local, ready to push |
-| `docs/update-progress-ch3` | `docs/chapter3-samreen` | This tracker, Samreen's checklist, progress report 02 | Local, ready to push |
-
-**Merge order for Chapter 3:** merge `docs/update-progress-ch3` into `main`, which already contains `docs/chapter3-samreen`.
+| `docs/chapter3-samreen` | `main` | Chapter 3 in 5 commits (diagrams, 3.0–3.3, 3.4–3.5, 3.6–3.7, 3.8) + registry §7, TD-13, OQ-07 | Merged into `main` |
+| `docs/update-progress-ch3` | `docs/chapter3-samreen` | This tracker, Samreen's checklist, progress report 02 | Merged into `main` |
 
 ### Earlier branches
 
