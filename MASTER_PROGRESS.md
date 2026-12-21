@@ -14,7 +14,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 1 | Chapter 1: Gathering & Analyzing Information | Iqra Kiran | ✅ (awaiting survey data 👥) | `docs/chapter1-iqra-kiran` / `docs/chapter1-iqra-kiran-parts` |
 | 2 | Chapter 2: Software Requirement Specification | Atiqa | ✅ complete, peer-reviewed by Samreen (OQ-01 remap if the sample arrives; OQ-08 open) | `docs/chapter2-atiqa`, `docs/chapter2-review-samreen` |
 | 3 | Chapter 3: Analysis | Samreen | ✅ complete, peer-reviewed by Mariyam (re-check §3.8 when Ch2 is final) | `docs/chapter3-samreen` |
-| 4 | Chapter 4: Design | Mariyam | ✅ drafted, traced to Ch3 use cases (awaiting peer review by Iqra Kiran) | `docs/chapter4-mariyam` |
+| 4 | Chapter 4: Design | Mariyam | ✅ complete, traced to Ch3 use cases, peer-reviewed by Iqra Kiran | `docs/chapter4-mariyam`, `docs/chapter4-review-iqra` |
 | 5 | Compiled DOCX (`output/`, regenerate per chapter) | Team | 🟡 Proposal + Ch1 (rebuild needed to include Ch2, Ch3 + Ch4: run `python tools/build_docx.py`) | `tools/docx-build` |
 
 ## Foundation
@@ -62,7 +62,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | 4.7 REST API (42 endpoints) · 4.8 AI/algorithm design · 4.9 Security (TD-05 accepted) | ✅ |
 | 4.10 Web site map, mobile navigation map, 8 low-fidelity wireframes | ✅ |
 | 4.11 Traceability (modules/NFR → design) | ✅ |
-| Peer review by Iqra Kiran | ⏳ |
+| Peer review by Iqra Kiran | ✅ five fixes: heritage workflow columns, account and chat-session delete endpoints, derived booking *Completed*, recommendation reason |
 | UC column against Chapter 3 (Tables 4.12, 4.14; 34/34 UCs covered) | ✅ |
 | Weather/routing approval | 👥 OQ-04 (TD-13 proposed) |
 | Rebuild DOCX with Ch4 | ⏳ (run `python tools/build_docx.py`; Python was not available on the drafting machine) |
@@ -90,6 +90,7 @@ Legend: ✅ Done · 🟡 In progress · ⏳ Pending · 👥 Needs team input
 | `docs/update-progress-ch3` | `docs/chapter3-samreen` | This tracker, Samreen's checklist, progress report 02 | Merged into `main` |
 | `docs/chapter4-mariyam` | `main` | Chapter 4 in 6 commits: diagrams, 4.1–4.3, 4.4–4.5, 4.6 + schema, 4.7–4.9, 4.10–4.12 + tracker | Merged into `main` |
 | `docs/chapter2-atiqa` | `main` | Chapter 2 in 5 commits (context diagram, 2.1–2.2, 2.3, 2.4–2.5, 2.6 + registry) + Ch1 peer review + trackers | Merged into `main` |
+| `docs/chapter4-review-iqra` | `main` | Iqra Kiran’s Ch4 peer review: schema/API/diagram fixes, review record, trackers | Merged into `main` |
 | `docs/chapter2-review-samreen` | `main` | Samreen’s Ch2 peer review: Ch2 v1.1 fixes, Ch3 use case updates, OQ-08, review record, trackers | Merged into `main` |
 
 ### Earlier branches
@@ -113,6 +114,7 @@ See `docs/shared/open-questions.md` (OQ-01 SRS sample, OQ-02 landmark list, OQ-0
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Iqra Kiran peer-reviewed Chapter 4: `heritage_info` status/pending_content/rejection_reason (Ch3 §3.7.3), DELETE `/users/me` and chat sessions, heritage reject endpoint, booking *Completed* derived, recommendation reason; ERD and class diagram re-rendered. All four peer reviews are now done |
 | 2026-12-21 | Samreen peer-reviewed Chapter 2: age range and trip duration aligned with the Ch4 schema (Ch2 v1.1); Ch3 UC-04/09/13/16/20 updated; §3.8 re-checked (no change); OQ-08 raised on review moderation timing |
 | 2026-12-21 | Chapter 2 (Atiqa) complete: SRS §2.1–2.7, context diagram, 48 FRs as shall-statements, NFR fit criteria, OBJ → FR traceability; registry §5–§6 final (no ID changes); Atiqa’s peer review of Chapter 1 done (3 small fixes). See docs/progress/progress-report-03.md |
 | 2026-12-21 | Chapter 4: added a UC (Ch3) column to Table 4.12 (42 endpoints) and Table 4.14 (12 modules), covering all 34 use cases; updated the §4.1 input-status note and the §4.12 open items |

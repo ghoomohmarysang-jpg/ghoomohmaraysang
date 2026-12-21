@@ -26,6 +26,7 @@ CREATE TYPE review_status    AS ENUM ('pending', 'approved', 'rejected');
 CREATE TYPE safety_type      AS ENUM ('helpline', 'police', 'hospital', 'rescue', 'tourist_police', 'advisory');
 CREATE TYPE chat_sender      AS ENUM ('user', 'assistant');
 CREATE TYPE image_split      AS ENUM ('train', 'validation', 'test');
+CREATE TYPE heritage_status  AS ENUM ('draft', 'pending_verification', 'verified', 'archived');  -- Ch3 §3.7.3
 
 -- ---------- MOD-01 Account & Profile ----------
 CREATE TABLE app_user (
@@ -138,11 +139,16 @@ CREATE TABLE heritage_info (
     key_facts        JSONB NOT NULL DEFAULT '[]',             -- [{"en": "...", "ur": "..."}]
     sources          TEXT NOT NULL,                           -- references used for verification
     submitted_by     UUID REFERENCES app_user(id) ON DELETE SET NULL,  -- admin who last submitted the content
-    is_verified      BOOLEAN NOT NULL DEFAULT FALSE,          -- only verified rows are shown (NFR-05)
+    status           heritage_status NOT NULL DEFAULT 'draft',   -- workflow state (Ch3 §3.7.3)
+    pending_content  JSONB,                                   -- edit awaiting verification; live columns keep the last verified version
+    rejection_reason VARCHAR(300),                            -- set when a second admin rejects (back to draft)
+    is_verified      BOOLEAN NOT NULL DEFAULT FALSE,          -- a verified version is live; only these rows are shown (NFR-05)
     verified_by      UUID REFERENCES app_user(id) ON DELETE SET NULL,
     verified_at      TIMESTAMPTZ,
     -- four-eyes check (TD-20): a second admin must verify
-    CONSTRAINT heritage_verifier_differs CHECK (verified_by IS NULL OR submitted_by IS NULL OR verified_by <> submitted_by)
+    CONSTRAINT heritage_verifier_differs CHECK (verified_by IS NULL OR submitted_by IS NULL OR verified_by <> submitted_by),
+    -- an archived record is never shown to users
+    CONSTRAINT heritage_archived_hidden CHECK (status <> 'archived' OR NOT is_verified)
 );
 
 CREATE TABLE landmark_reference_image (
@@ -316,7 +322,7 @@ CREATE TABLE booking_record (
     booking_date     DATE NOT NULL,
     reference        VARCHAR(80),                             -- e.g. hotel confirmation number (no payment)
     amount_pkr       NUMERIC(10,2),
-    status           booking_status NOT NULL DEFAULT 'planned',
+    status           booking_status NOT NULL DEFAULT 'planned',   -- 'completed' is derived: booking_date < current_date and status <> 'cancelled' (Ch3 §3.7.2)
     notes            VARCHAR(300),
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
